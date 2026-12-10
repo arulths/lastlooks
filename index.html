@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>vqc | Pre-delivery video QC for editors</title>
+    <link rel="icon" type="image/png" href="./icon.png" />
+    <link rel="apple-touch-icon" href="./icon.png" />
+    <meta
+      name="description"
+      content="100% offline pre-delivery video QC for editors. Drop a finished export to catch flash black frames, frozen renders, dead stereo channels, clipping, and loudness issues before sending to clients."
+    />
+    <meta property="og:title" content="vqc | Catch export mistakes before your client does" />
+    <meta
+      property="og:description"
+      content="Drop a finished .mov or .mp4 to catch flash frames, dead stereo channels, true-peak clipping, and loudness issues locally in seconds. Export exact-frame Resolve or Premiere markers."
+    />
+    <meta property="og:type" content="website" />
+    <script type="module" crossorigin src="./assets/index-DVjN8kKB.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Op87zQyy.css">
+    <script defer src="https://cloud.umami.is/script.js" data-website-id="f1a974d6-bd6b-4ad3-b3d9-4e5b6aeb9daf"></script>
+  </head>
+  <body>
+    <header class="nav">
+      <div class="container nav-inner">
+        <a href="#" class="brand">
+          <img src="./icon.png" alt="vqc icon" width="28" height="28" style="display: block;" />
+          <span>vqc</span>
+        </a>
+        <nav class="nav-links">
+          <a href="#checks">What it checks</a>
+          <a href="#guide">Quick-start</a>
+          <a href="#feedback">Feedback</a>
+          <a href="#download" class="nav-cta">Download</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero + Split Dropdown Download -->
+      <section class="hero" id="download">
+        <div class="container">
+          <h1>Catch export mistakes before your client does.</h1>
+          <p class="hero-sub">
+            Drop a finished video into <span class="mono" style="color: var(--ink)">vqc</span> to check for flash black frames, frozen renders, dead stereo channels, true-peak clipping, and loudness levels. Preview ±2s loops right in the app, then export exact-frame markers into Resolve or Premiere.
+          </p>
+
+          <div class="hero-tag">
+            <span class="hero-dot"></span>
+            <span>Free public beta · v0.1.0-alpha.4 · macOS &amp; Windows · 100% offline</span>
+          </div>
+
+          <div class="download-box">
+            <div class="download-primary-row">
+              <!-- Split Download Button with All-Builds Dropdown -->
+              <div class="download-split" id="download-split">
+                <a
+                  id="primary-download"
+                  class="btn-primary split-main"
+                  href="https://github.com/arulths/vqc-app/releases/latest/download/vqc_0.1.0_aarch64.dmg"
+                  data-platform="macArm"
+                  data-placement="primary"
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" y1="15" x2="12" y2="3" />
+                  </svg>
+                  <span id="primary-download-label">Download for Mac (Apple Silicon)</span>
+                </a>
+                <button
+                  type="button"
+                  id="download-menu-toggle"
+                  class="btn-primary split-caret"
+                  aria-label="Choose another platform build"
+                  aria-haspopup="true"
+                  aria-expanded="false"
+                >
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9" />
+                  </svg>
+                </button>
+
+                <div class="download-menu" id="download-menu" role="menu" hidden>
+                  <a
+                    role="menuitem"
+                    href="https://github.com/arulths/vqc-app/releases/latest/download/vqc_0.1.0_aarch64.dmg"
+                    data-platform="macArm"
+                    data-placement="menu"
+                  >
+                    <span class="menu-title">Mac (Apple Silicon M1-M4)</span>
+                    <span class="mono menu-meta">.dmg · 25 MB</span>
+                  </a>
+                  <a
+                    role="menuitem"
+                    href="https://github.com/arulths/vqc-app/releases/latest/download/vqc_0.1.0_x64.dmg"
+                    data-platform="macIntel"
+                    data-placement="menu"
+                  >
+                    <span class="menu-title">Mac (Intel)</span>
+                    <span class="mono menu-meta">.dmg · 27 MB</span>
+                  </a>
+                  <a
+                    role="menuitem"
+                    href="https://github.com/arulths/vqc-app/releases/latest/download/vqc_0.1.0_x64-setup.exe"
+                    data-platform="windows"
+                    data-placement="menu"
+                  >
+                    <span class="menu-title">Windows (10/11 64-bit)</span>
+                    <span class="mono menu-meta">.exe · 86 MB</span>
+                  </a>
+                </div>
+              </div>
+
+              <a href="#guide" id="guide-cta" class="btn-secondary">Read 1-min guide</a>
+            </div>
+
+            <p class="beta-note">
+              Free during beta, no account required. <a href="#feedback">Share a real catch or false positive</a> to lock in 50% off v1.0 (one-time purchase, no subscription).
+            </p>
+
+            <details class="install-note" id="install-note">
+              <summary>First-launch note for early beta builds (macOS &amp; Windows)</summary>
+              <ul>
+                <li>
+                  <strong>macOS:</strong> This early test build isn’t Apple-notarized yet. After dragging <code>vqc</code> to Applications, if macOS blocks the first open, go to <strong>System Settings → Privacy &amp; Security → Open Anyway</strong> (or run <code>xattr -cr /Applications/vqc.app</code> in Terminal).
+                </li>
+                <li>
+                  <strong>Windows:</strong> On the SmartScreen prompt, click <strong>More info → Run anyway</strong>. Everything needed to scan videos is bundled inside the installer, so no extra setup is required.
+                </li>
+              </ul>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- 15s Demo Video Slot + Interactive App Preview -->
+      <section class="preview-section" aria-label="Application preview">
+        <div class="container">
+          <div class="preview-toolbar" id="preview-switcher" hidden>
+            <div class="segmented" role="tablist" aria-label="Preview mode">
+              <button
+                type="button"
+                role="tab"
+                id="tab-video"
+                class="seg-btn active"
+                aria-selected="true"
+                aria-controls="demo-video-shell"
+              >
+                15s demo video
+              </button>
+              <button
+                type="button"
+                role="tab"
+                id="tab-preview"
+                class="seg-btn"
+                aria-selected="false"
+                aria-controls="app-window-preview"
+              >
+                Interactive preview
+              </button>
+            </div>
+            <span class="preview-hint mono">100% local scan · zero cloud upload</span>
+          </div>
+
+          <!-- Drop apps/web/public/demo.mp4 (and optional demo-poster.png) to activate automatically -->
+          <div class="demo-video-shell" id="demo-video-shell" hidden>
+            <video
+              id="demo-video"
+              class="demo-video"
+              controls
+              playsinline
+              preload="metadata"
+            ></video>
+            <div class="demo-caption">
+              <span>Real offline scan: dropping a <span class="mono">.mov</span>, catching a flash gap and dead channel, and exporting Resolve markers.</span>
+              <span class="mono">00:15</span>
+            </div>
+          </div>
+
+          <div class="app-window" id="app-window-preview">
+            <div class="app-bar">
+              <div class="app-bar-left">
+                <div class="win-dots"><span></span><span></span><span></span></div>
+                <span class="app-chip app-filename">Client_Highlight_v1.mov</span>
+                <span class="mono app-specs">1920×1080 · 59.94 fps · 01:00:00;00</span>
+              </div>
+              <div class="app-bar-right">
+                <span class="app-chip app-preset-chip">YouTube / Social</span>
+                <span class="status-chip"><span class="dot err"></span>1 issue to fix · 2 to review</span>
+              </div>
+            </div>
+
+            <div class="app-body">
+              <div class="app-rail">
+                <div class="rail-list" id="preview-rail-list" role="listbox" aria-label="Sample QC findings">
+                  <button type="button" class="rail-item" data-finding="peak" role="option" aria-selected="false">
+                    <div class="rail-row">
+                      <span class="rail-title"><span class="dot err"></span>Audio Clipping (True Peak)</span>
+                      <span class="mono badge-err">+0.4 dB</span>
+                    </div>
+                    <div class="rail-meta">
+                      <span>Entire file</span>
+                      <span>Fix</span>
+                    </div>
+                  </button>
+                  <button type="button" class="rail-item selected" data-finding="black" role="option" aria-selected="true">
+                    <div class="rail-row">
+                      <span class="rail-title"><span class="dot warn"></span>Black Video Gap</span>
+                      <span class="mono badge-warn">0.6s</span>
+                    </div>
+                    <div class="rail-meta">
+                      <span class="mono">01:00:45;07</span>
+                      <span>Review</span>
+                    </div>
+                  </button>
+                  <button type="button" class="rail-item" data-finding="silence" role="option" aria-selected="false">
+                    <div class="rail-row">
+                      <span class="rail-title"><span class="dot warn"></span>Audio Silence Gap</span>
+                      <span class="mono badge-warn">2.3s</span>
+                    </div>
+                    <div class="rail-meta">
+                      <span class="mono">01:00:43;29</span>
+                      <span>Review</span>
+                    </div>
+                  </button>
+                </div>
+
+                <div class="audio-card">
+                  <div class="audio-row">
+                    <span style="font-weight: 500;">Audio levels</span>
+                    <span class="mono" style="color: var(--faint);">Target -14 ±2 LUFS</span>
+                  </div>
+                  <div class="audio-row">
+                    <span style="color: var(--muted);">Loudness</span>
+                    <span class="mono" style="color: var(--pass); font-weight: 500;">-12.4 LUFS</span>
+                  </div>
+                  <div class="meter-track">
+                    <div class="meter-zone"></div>
+                    <div class="meter-pin"></div>
+                  </div>
+                  <div class="audio-row">
+                    <span style="color: var(--muted);">True peak</span>
+                    <span class="mono" style="color: var(--err); font-weight: 500;">+0.42 dBTP</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="app-stage">
+                <div class="stage-head">
+                  <div class="stage-copy">
+                    <h3 class="stage-title" id="stage-title">Black Video Gap</h3>
+                    <p class="stage-desc" id="stage-desc">0.58s black section at 01:00:45;07. Check if this is an intentional fade or missing B-roll.</p>
+                  </div>
+                  <span class="mono tc-chip" id="stage-tc">01:00:45;07</span>
+                </div>
+
+                <div class="strip-card">
+                  <div class="strip-head">
+                    <span id="stage-strip-label">Loop clip (±2s) · 3-frame strip</span>
+                    <span class="mono" id="stage-strip-range">01:00:45;07 → 01:00:45;42</span>
+                  </div>
+                  <div class="strip-frames" id="stage-frames">
+                    <div class="frame-box frame-live">
+                      <span class="mono">Frame −1</span>
+                      <span>Active cut</span>
+                    </div>
+                    <div class="frame-box frame-black">
+                      <span class="mono">Flagged</span>
+                      <span>Pure black</span>
+                    </div>
+                    <div class="frame-box frame-black">
+                      <span class="mono">Frame +1</span>
+                      <span>Pure black</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="fix-box">
+                  <div class="fix-label">Recommended fix</div>
+                  <div id="stage-fix">Press <kbd>Space</kbd> to loop ±2s with audio, or press <kbd>D</kbd> to dismiss if this cut is intentional.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="app-timeline">
+              <div class="audio-row" style="color: var(--muted);">
+                <span>Timeline · <span class="mono">01:00:00;00</span> · Click any finding above to inspect</span>
+                <span class="mono">67.0s</span>
+              </div>
+              <div class="timeline-track">
+                <button type="button" class="tl-pin" data-finding="silence" aria-label="Jump to Audio Silence Gap" style="left: 65%; background: var(--warn);"></button>
+                <button type="button" class="tl-pin active" data-finding="black" aria-label="Jump to Black Video Gap" style="left: 68%; background: var(--warn);"></button>
+                <button type="button" class="tl-pin" data-finding="peak" aria-label="Jump to Audio Clipping" style="left: 94%; background: var(--err);"></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- What it catches -->
+      <section class="section" id="checks">
+        <div class="container">
+          <h2>What it checks</h2>
+          <p class="section-lead">
+            Objective technical mistakes that are easy to miss after staring at a timeline for hours, without flagging normal fades or end cards.
+          </p>
+
+          <div class="checks-grid">
+            <div class="check-card">
+              <h3>Flash black frames &amp; gaps</h3>
+              <p>Catches accidental 1-3 frame timeline gaps and stray black tails while automatically filtering normal head and tail fades.</p>
+            </div>
+            <div class="check-card">
+              <h3>Frozen renders &amp; broken comps</h3>
+              <p>Spots stalled frames mid-timeline. Working on a slide deck or screen demo? Switch to the Slides / Screencast target to ignore static slides.</p>
+            </div>
+            <div class="check-card">
+              <h3>Loudness &amp; true-peak clipping</h3>
+              <p>Measures integrated LUFS and inter-sample true peaks against YouTube (-14 LUFS), Client Review (-16), EBU R128 (-23), and ATSC A/85 (-24).</p>
+            </div>
+            <div class="check-card">
+              <h3>Dead stereo channels &amp; phase</h3>
+              <p>Catches mono interview mics left panned to one ear and inverted stereo channels that sound hollow or disappear on phone speakers.</p>
+            </div>
+            <div class="check-card">
+              <h3>VFR &amp; export spec mismatches</h3>
+              <p>Flags variable frame rate drift, accidental 44.1 kHz audio in 48 kHz masters, and truncated or missing audio tracks.</p>
+            </div>
+            <div class="check-card">
+              <h3>Exact-frame NLE markers</h3>
+              <p>Exports DaVinci Resolve (.edl) and Premiere Pro (.csv) markers that respect embedded timeline offsets like <span class="mono">01:00:00;00</span> drop-frame.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick-start guide -->
+      <section class="section" id="guide">
+        <div class="container">
+          <h2>Quick-start guide</h2>
+          <p class="section-lead">
+            Takes under a minute on a typical highlight film or client spot. Every video saves as its own session so you can compare multiple cuts.
+          </p>
+
+          <div class="steps-grid">
+            <div class="step-card">
+              <div class="step-num mono">1</div>
+              <h3>Drop a finished export</h3>
+              <p>Drag any <span class="mono">.mov</span>, <span class="mono">.mp4</span>, <span class="mono">.mxf</span>, or <span class="mono">.mkv</span> onto the window and choose your delivery target. Works directly on local drives or NAS shares.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-num mono">2</div>
+              <h3>Check flagged moments in-app</h3>
+              <p>Step through findings with <kbd>↑</kbd><kbd>↓</kbd> and hit <kbd>Space</kbd> to play a ±2s audio/video loop right inside the app. Hit <kbd>D</kbd> to dismiss anything that was an intentional edit.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-num mono">3</div>
+              <h3>Export markers to your NLE</h3>
+              <p>Press <kbd>E</kbd> to save a DaVinci Resolve <span class="mono">.edl</span> or Premiere <span class="mono">.csv</span>. Dismissed items are excluded automatically so only real fixes land on your timeline.</p>
+            </div>
+          </div>
+
+          <div class="shortcuts-bar">
+            <strong style="color: var(--ink);">Keyboard shortcuts</strong>
+            <div class="shortcuts-list">
+              <span><kbd>↑↓</kbd> Step findings</span>
+              <span><kbd>Space</kbd> Loop ±2s clip</span>
+              <span><kbd>D</kbd> Dismiss / restore</span>
+              <span><kbd>C</kbd> Copy timecode</span>
+              <span><kbd>E</kbd> Export markers</span>
+            </div>
+          </div>
+
+          <div class="ai-note">
+            <div>
+              <strong>Using AI editing workflows?</strong> Open <strong>Local AI</strong> inside the app to connect <span class="mono" style="color: var(--ink)">vqc</span> as a local MCP server alongside DaVinci Resolve 21.1 MCP, Premiere MCP, Claude Desktop, Cursor, or local Ollama/LM Studio agents.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Beta Feedback & v1.0 Waitlist -->
+      <section class="section" id="feedback">
+        <div class="container">
+          <h2>Beta feedback &amp; v1.0 updates</h2>
+          <p class="section-lead">
+            The fastest way to make vqc better is running it on a finished project you already delivered and letting me know what happened.
+          </p>
+
+          <div class="engage-grid">
+            <!-- False-positive & bug reporting via GitHub Issues -->
+            <div class="engage-card">
+              <h3>Report a false positive or bug</h3>
+              <p class="engage-desc">
+                Did vqc flag an intentional fade, miss a real mistake, or hit an install snag? Open a pre-filled report on GitHub.
+              </p>
+
+              <div class="feedback-links">
+                <a
+                  id="report-false-positive"
+                  class="feedback-row"
+                  href="https://github.com/arulths/vqc-app/issues/new"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-feedback-kind="false_positive"
+                  data-placement="section"
+                >
+                  <div>
+                    <div class="feedback-title">Report a false positive</div>
+                    <div class="feedback-sub">Flagged an intentional fade, slide, or quiet moment</div>
+                  </div>
+                  <span class="mono feedback-arrow" aria-hidden="true">→</span>
+                </a>
+
+                <a
+                  id="report-real-catch"
+                  class="feedback-row"
+                  href="https://github.com/arulths/vqc-app/issues/new"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-feedback-kind="real_catch"
+                  data-placement="section"
+                >
+                  <div>
+                    <div class="feedback-title">Share something it caught</div>
+                    <div class="feedback-sub">Tell me what vqc found on an already-delivered export</div>
+                  </div>
+                  <span class="mono feedback-arrow" aria-hidden="true">→</span>
+                </a>
+
+                <a
+                  id="report-bug"
+                  class="feedback-row"
+                  href="https://github.com/arulths/vqc-app/issues/new"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-feedback-kind="bug"
+                  data-placement="section"
+                >
+                  <div>
+                    <div class="feedback-title">Report a bug or install issue</div>
+                    <div class="feedback-sub">Gatekeeper, SmartScreen, codec quirk, or marker drift</div>
+                  </div>
+                  <span class="mono feedback-arrow" aria-hidden="true">→</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Optional v1.0 email waitlist -->
+            <div class="engage-card" id="waitlist">
+              <h3>Get notified for v1.0</h3>
+              <p class="engage-desc">
+                vqc is free during beta. Drop your email for signed v1.0 release notes and early-bird one-time pricing.
+              </p>
+
+              <form class="waitlist-form" id="waitlist-form" novalidate>
+                <input type="text" name="_gotcha" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+                <label class="field">
+                  <span class="field-label">Email address</span>
+                  <input
+                    type="email"
+                    id="waitlist-email"
+                    name="email"
+                    required
+                    autocomplete="email"
+                    placeholder="you@studio.com"
+                  />
+                </label>
+
+                <label class="field">
+                  <span class="field-label">Primary NLE <span class="field-opt">(optional)</span></span>
+                  <select id="waitlist-nle" name="nle">
+                    <option value="">Select your main editor</option>
+                    <option value="davinci_resolve">DaVinci Resolve</option>
+                    <option value="premiere_pro">Adobe Premiere Pro</option>
+                    <option value="final_cut_pro">Final Cut Pro</option>
+                    <option value="avid_media_composer">Avid Media Composer</option>
+                    <option value="cli_mcp">CLI / Local LLM (MCP)</option>
+                    <option value="other">Other</option>
+                  </select>
+                </label>
+
+                <button type="submit" class="btn-primary waitlist-submit" id="waitlist-submit">
+                  Notify me at v1.0
+                </button>
+
+                <p class="waitlist-status" id="waitlist-status" role="status" aria-live="polite" hidden></p>
+              </form>
+
+              <div class="waitlist-fallback" id="waitlist-fallback" hidden>
+                <p class="engage-desc" style="margin-bottom: 12px;">
+                  Email signup is being wired up. For now, watch the public releases repo to get notified when signed v1.0 builds drop.
+                </p>
+                <a
+                  class="btn-secondary"
+                  href="https://github.com/arulths/vqc-app/releases"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Follow releases on GitHub
+                </a>
+              </div>
+
+              <p class="privacy-footnote">
+                The desktop app makes zero network calls and never sees your email or footage.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>vqc · v0.1.0-alpha.4 · Runs 100% offline on macOS &amp; Windows</span>
+        <div class="footer-links">
+          <a href="https://github.com/arulths/vqc-app/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+          <a id="footer-report-link" href="https://github.com/arulths/vqc-app/issues/new" target="_blank" rel="noopener noreferrer" data-feedback-kind="false_positive" data-placement="footer">Report false positive</a>
+          <a href="#waitlist">v1.0 updates</a>
+          <span class="footer-privacy">Built by Stephan</span>
+        </div>
+      </div>
+    </footer>
+
+  </body>
+</html>
