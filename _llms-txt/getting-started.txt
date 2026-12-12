@@ -1,0 +1,87 @@
+<SYSTEM>Getting started: install LastLooks, run a first scan, read the results</SYSTEM>
+
+# Introduction
+
+> What LastLooks is, what is shipped versus Preview, and what data leaves your computer.
+
+LastLooks is an offline QC tool: it scans a finished `.mov`, `.mp4`, `.mxf` or `.mkv` export for technical mistakes and exports frame-accurate timeline markers for your editor. The engine makes no network calls. ## What it checks [Section titled “What it checks”](#what-it-checks) * Black flash frames and black gaps (normal head/tail fades ignored). * Frozen frames (the Slides / Screencast target ignores static slides). * Integrated loudness and true peak against a delivery target. * Dead stereo channel and phase inversion. * Variable frame rate (VFR), audio sample-rate mismatch, missing or truncated audio. Full list: [All checks](/docs/checks/). ## Two products [Section titled “Two products”](#two-products) | | LastLooks | LastLooks AI | | ---------- | ------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | | What it is | Desktop app, `lastlooks` CLI and local MCP server (`lastlooks mcp`) | Plugins for Claude (first), ChatGPT, Gemini and other assistants over the same `lastlooks mcp` server | | Status | Shipped (public beta) | Preview | | Network | None | Your AI app calls the local server; returned frames go to that provider under your plan | | Finds | Technical signal and spec problems | The same, plus judgement: spelling, wrong names or prices, missing disclaimers, placeholder graphics, wrong logo, script/voice-over mismatch | ## Shipped vs Preview [Section titled “Shipped vs Preview”](#shipped-vs-preview) * **Shipped** (public beta v0.1.0-alpha.5, free): desktop app for macOS (Apple Silicon, Intel) and Windows; 11 checks and 5 delivery targets; Resolve marker EDL (tested by hand in Resolve 21.2 free); Premiere CSV (import not yet verified); `lastlooks` CLI and `lastlooks mcp` server with 4 tools (build from source, see [Install](/docs/start/install/)). * **Preview**: watch folders and batch scan, delivery checklist and client profiles, version compare and reference matching, evidence tools for AI and new MCP tools, LastLooks AI plugins. Details: [Feature status](/docs/reference/status/). ## Privacy model [Section titled “Privacy model”](#privacy-model) * Files are read locally with a bundled FFmpeg; results are written locally. Nothing is uploaded. * No account, no engine telemetry, no API key. * An AI app connected to `lastlooks mcp` receives what the tools return (JSON reports and, from `qc_inspect_timestamp`, a small 3-frame JPEG). That goes to its provider under your plan. LastLooks ships no LLM client, stores no API keys and bills no tokens. ## Next [Section titled “Next”](#next) [Install](/docs/start/install/) · [Quickstart: desktop app](/docs/start/quickstart-app/) · [Quickstart: CLI](/docs/start/quickstart-cli/) · [MCP server](/docs/ai/mcp-server/)
+
+# Install
+
+> Download and open the LastLooks desktop app on macOS or Windows, and build the lastlooks CLI.
+
+Download the installer and open it. Mac builds are signed and notarized; Windows asks for a one-time approval. FFmpeg and FFprobe are bundled. The beta, v0.1.0-alpha.5, is free and needs no account. ## Downloads [Section titled “Downloads”](#downloads) | Platform | File | Direct link | | ----------------------------------- | ------------------------------- | ------------------------------------------------------------------------------------------------------- | | macOS, Apple Silicon (M1 and later) | `LastLooks_0.1.0_aarch64.dmg` | [Download](https://github.com/arulths/lastlooks/releases/latest/download/LastLooks_0.1.0_aarch64.dmg) | | macOS, Intel | `LastLooks_0.1.0_x64.dmg` | [Download](https://github.com/arulths/lastlooks/releases/latest/download/LastLooks_0.1.0_x64.dmg) | | Windows 10/11, 64-bit | `LastLooks_0.1.0_x64-setup.exe` | [Download](https://github.com/arulths/lastlooks/releases/latest/download/LastLooks_0.1.0_x64-setup.exe) | ## macOS [Section titled “macOS”](#macos) 1. Open the `.dmg` and drag **LastLooks** into **Applications**. 2. Open it. ## Windows [Section titled “Windows”](#windows) 1. Run `LastLooks_0.1.0_x64-setup.exe`. 2. On the SmartScreen prompt, click **More info**, then **Run anyway**. 3. Finish the installer and open LastLooks from the Start menu. ## The lastlooks CLI and MCP server [Section titled “The lastlooks CLI and MCP server”](#the-lastlooks-cli-and-mcp-server) The CLI and MCP server are one binary, `lastlooks`. The installers do not include it and no standalone download exists yet. Build it from source with Rust 1.85+ (edition 2024): 
+```bash
+cargo build --release -p vqc-cli
+./target/release/lastlooks --version
+```
+ It finds `ffmpeg` and `ffprobe` in this order: 1. `VQC_FFMPEG_PATH` and `VQC_FFPROBE_PATH` environment variables. 2. Next to the `lastlooks` executable, or in `.tools/bin` next to it. 3. `.tools/bin` in the current directory, its parent, or its grandparent. 4. System `PATH`. If none is found, scans fail with `FFmpeg/FFprobe not found`. ## Uninstall [Section titled “Uninstall”](#uninstall) * macOS: drag `LastLooks.app` from Applications to the Trash. * Windows: **Settings > Apps > Installed apps > LastLooks > Uninstall**.
+
+# Quickstart: desktop app
+
+> Scan a video in the desktop app, review findings with the keyboard, and export markers.
+
+Pick a delivery target, drop an export on the window, review findings with the keyboard, press **E** to export markers. ## 1. Scan a file [Section titled “1. Scan a file”](#1-scan-a-file) 1. Under **Delivery target**, pick where the video is going ([thresholds](/docs/checks/presets/)): | Button in the app | Preset | Use it for | | ----------------- | -------------------------------------------- | -------------------------------------------------------------------- | | YouTube | YouTube / Social (`youtube`) | Web and creator masters (-14 LUFS) | | Client Review | Client Review / Agency Cut (`client_review`) | Review copies with relaxed loudness (-16 LUFS) | | EBU R128 | Broadcast EBU R128 (`broadcast_r128`) | European broadcast (-23 LUFS) | | ATSC A/85 | Broadcast ATSC A/85 (`broadcast_a85`) | US broadcast (-24 LKFS) | | Slides | Slides / Screencast (`screencast`) | Decks and screen recordings; static slides are not flagged as frozen | 2. Drop a `.mov`, `.mp4`, `.mxf` or `.mkv` file on the window, or click **Choose Video File**. Each scan is saved under **Recent sessions**. ## 2. Read the result [Section titled “2. Read the result”](#2-read-the-result) The header shows the verdict: **Pass** (no errors or warnings), **Warn** (warnings, no errors) or **Fail** (at least one error). Findings tabs: **All**, **Fix** (errors), **Review** (warnings and info), **Hidden** (dismissed items, plus auto-filtered ones such as a head fade, with the reason). The timeline shows each finding; click a finding or pin to inspect it. ## 3. Check each finding [Section titled “3. Check each finding”](#3-check-each-finding) Interval findings offer **Loop clip (±2s)** (plays two seconds either side, with audio) and a **3-frame strip** (previous, flagged, next). File-wide findings such as loudness show measured values instead. | Key | Action | | --------------- | -------------------------------------------------------------- | | Up / Down arrow | Previous / next finding | | Space | Play or pause the ±2s loop | | D | Dismiss the finding as intentional, or restore a dismissed one | | C | Copy the finding’s SMPTE timecode | | E | Open the export window | | Esc | Close the export window or the Local AI drawer | ## 4. Export markers [Section titled “4. Export markers”](#4-export-markers) Press **E**: | Tab | File | Notes | | ---------------------- | ----------------------- | ------------------------------------- | | DaVinci Resolve (.edl) | `<name>_lastlooks.edl` | Tested by hand in Resolve 21.2 free | | Premiere Pro (.csv) | `<name>_lastlooks.csv` | Premiere import not yet verified | | JSON Report (.json) | `<name>_lastlooks.json` | The full report, active findings only | Dismissed findings are never exported. File-wide findings (loudness, true peak, VFR, spec, missing audio) have no timeline position, so they are not markers. The window shows the start it will use, for example `Start TC: 01:00:00:00 NDF`; click **Change** to set another. Files with no embedded timecode require one first ([Files without timecode](/docs/workflows/files-without-timecode/)). Click **Save .edl** (or **Save .csv**, **Save .json**) or **Copy**, then see [Markers in DaVinci Resolve](/docs/workflows/markers-to-resolve/).
+
+# Quickstart: CLI
+
+> Scan, export markers, get JSON and inspect frames with the lastlooks CLI.
+
+`lastlooks scan <file> --preset <target>` checks an export; add `--export-markers <path>` for NLE markers and `--json` for machine output. Exit code: `0` pass/warn, `1` errors found, `2` scan failed. Get the binary: [Install](/docs/start/install/#the-lastlooks-cli-and-mcp-server). ## Scan a file [Section titled “Scan a file”](#scan-a-file) 
+```bash
+lastlooks scan ./Spot_30s_EN_16x9_v3.mov --preset youtube
+```
+ Presets: `youtube`, `client_review`, `broadcast_r128`, `broadcast_a85`, `screencast`. Without `--preset`: the `.videoqc.json` preset next to the file, else `youtube`. Output (illustrative): 
+```text
+[FAIL] Issues found — fix before delivery  (Spot_30s_EN_16x9_v3.mov)
+100% Local Scan | Preset: youtube | Time: 6.42s | Suppressed false alarms: 2
+Media: 1920x1080 @ 23.976fps (NDF) | Start TC: 01:00:00:00 (from file) | Duration: 30.03s | Audio: Stereo (48000 Hz)
+Audio Levels: -13.2 LUFS (target -14.0 LUFS) | True Peak: -0.41 dBTP (max -1.0 dBTP)
+
+
+Summary: 2 error(s), 0 warning(s), 0 info
+------------------------------------------------------------------------
+[ERROR] iss_001 | FILE-LEVEL   | Audio True-Peak Clipping
+        Audio true peak hits -0.41 dBTP, exceeding the -1.0 dBTP ceiling (risk of clipping/distortion).
+        Fix: Add a true-peak limiter on your master bus set to -1.0 dBTP.
+[ERROR] iss_002 | 01:00:12:04 -> 01:00:12:05 | Flash Black Frame
+        1-frame black flash at 01:00:12:04 — almost certainly an accidental timeline gap.
+        Fix: Jump to this timecode in your NLE and close the gap between clips.
+------------------------------------------------------------------------
+```
+ ## Export markers [Section titled “Export markers”](#export-markers) 
+```bash
+lastlooks scan ./Spot_30s_EN_16x9_v3.mov --preset youtube \
+  --export-markers ./Spot_30s_EN_16x9_v3_markers.edl --marker-format resolve_edl
+```
+ * `--marker-format`: `resolve_edl` (default) or `premiere_csv` (Premiere import not yet verified). * `--marker-min-severity warning` writes errors and warnings; `error` writes errors only. * No embedded timecode: add `--start-tc`, or no markers are written and the exit code is `2`. Quote drop-frame values (`;`): 
+```bash
+lastlooks scan ./Spot_30s_EN_16x9_v3.mp4 --start-tc '01:00:00;00' \
+  --export-markers ./markers.edl
+```
+ Next: [Markers in DaVinci Resolve](/docs/workflows/markers-to-resolve/). ## Get JSON [Section titled “Get JSON”](#get-json) 
+```bash
+lastlooks scan ./Spot_30s_EN_16x9_v3.mov --preset broadcast_r128 --json > report.json
+```
+ Matches `qc-scan-report.schema.json` ([Report JSON](/docs/reference/report-json/)). `--include-suppressed` adds filtered candidates with reasons. ## Inspect a frame [Section titled “Inspect a frame”](#inspect-a-frame) JPEG of the previous, flagged and next frame: 
+```bash
+lastlooks inspect ./Spot_30s_EN_16x9_v3.mov --tc 01:00:12:04 --out ./check.jpg
+lastlooks inspect ./Spot_30s_EN_16x9_v3.mov --sec 12.17 --out ./check.jpg
+```
+ ## List presets [Section titled “List presets”](#list-presets) 
+```bash
+lastlooks presets
+lastlooks presets --json
+```
+ ## Use it in a script [Section titled “Use it in a script”](#use-it-in-a-script) 
+```bash
+#!/usr/bin/env bash
+# Fail a delivery script when any export has errors.
+for f in ./exports/*.mov; do
+  lastlooks scan "$f" --preset client_review --json > "${f%.*}.qc.json"
+  code=$?
+  if [ "$code" -eq 1 ]; then echo "FAIL: $f"; fi
+  if [ "$code" -eq 2 ]; then echo "SCAN ERROR: $f"; fi
+done
+```
+ All flags: [CLI reference](/docs/reference/cli/).

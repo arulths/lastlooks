@@ -1,0 +1,353 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar data-astro-cid-g5ptsecz><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>MCP server | LastLooks Docs</title><link rel="canonical" href="https://lastlooks.ca/docs/ai/mcp-server/"/><link rel="sitemap" href="/sitemap-index.xml"/><link rel="shortcut icon" href="/icon.png" type="image/png"/><meta name="generator" content="Astro v7.5.1"/><meta name="generator" content="Starlight v0.43.3"/><meta property="og:title" content="MCP server"/><meta property="og:type" content="article"/><meta property="og:url" content="https://lastlooks.ca/docs/ai/mcp-server/"/><meta property="og:locale" content="en"/><meta property="og:description" content="Connect the local lastlooks MCP server to Claude, Cursor or any MCP app, plus each tool's arguments and results."/><meta property="og:site_name" content="LastLooks Docs"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="Connect the local lastlooks MCP server to Claude, Cursor or any MCP app, plus each tool's arguments and results."/><link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt"><link rel="alternate" type="text/markdown" title="Markdown source" href="/docs/ai/mcp-server.md"><script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"MCP server","description":"Connect the local lastlooks MCP server to Claude, Cursor or any MCP app, plus each tool's arguments and results.","url":"https://lastlooks.ca/docs/ai/mcp-server/","mainEntityOfPage":"https://lastlooks.ca/docs/ai/mcp-server/","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://lastlooks.ca/#website","name":"LastLooks","url":"https://lastlooks.ca/"},"about":{"@type":"SoftwareApplication","@id":"https://lastlooks.ca/#software","name":"LastLooks"},"encoding":{"@type":"MediaObject","encodingFormat":"text/markdown","contentUrl":"https://lastlooks.ca/docs/ai/mcp-server.md"}}</script><script defer src="https://cloud.umami.is/script.js" data-website-id="f1a974d6-bd6b-4ad3-b3d9-4e5b6aeb9daf"></script><script>
+  document.documentElement.dataset.theme = "dark";
+</script><link rel="stylesheet" href="/_astro/print.C9eyqPGL.css" media="print"><link rel="stylesheet" href="/_astro/structured-data.D_v5U9yY.css"><link rel="stylesheet" href="/_astro/common.Cz383d8W.css"><script type="module" src="/_astro/page.cNngjUgL.js"></script></head><body data-astro-cid-g5ptsecz><a class="sl-skip-link" href="#_top" data-astro-cid-qb7clj6f>Skip to content</a><div class="page sl-flex" data-astro-cid-yntsjkba><header class="header" data-astro-cid-yntsjkba><div class="header" data-astro-cid-by6fddyj><div class="title-wrapper sl-flex" data-astro-cid-by6fddyj><a href="/" class="site-title sl-flex" data-astro-cid-6rvad3va><img alt src="/_astro/icon.BoMtWgn6.png" width="256" height="256" data-astro-cid-6rvad3va><span translate="no" data-astro-cid-6rvad3va>LastLooks Docs</span></a></div><div class="sl-flex print:hidden" data-astro-cid-by6fddyj><site-search data-translations="{&quot;placeholder&quot;:&quot;Search&quot;}" data-astro-cid-b5kgnn7o="true"><button data-open-modal disabled aria-label="Search" aria-keyshortcuts="Control+K" data-astro-cid-b5kgnn7o><svg data-astro-cid-b5kgnn7o="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg><span class="sl-hidden md:sl-block" aria-hidden="true" data-astro-cid-b5kgnn7o>Search</span><kbd class="sl-hidden md:sl-flex" style="display: none" data-astro-cid-b5kgnn7o><kbd data-astro-cid-b5kgnn7o>Ctrl</kbd><kbd data-astro-cid-b5kgnn7o>K</kbd></kbd></button><dialog style="padding: 0" aria-label="Search" data-astro-cid-b5kgnn7o><div class="dialog-frame sl-flex" data-astro-cid-b5kgnn7o><button data-close-modal class="sl-flex md:sl-hidden" data-astro-cid-b5kgnn7o>Cancel</button><div class="search-container" data-astro-cid-b5kgnn7o><div id="starlight__search" data-astro-cid-b5kgnn7o></div></div></div></dialog></site-search><script>
+	(() => {
+		const openBtn = document.querySelector('button[data-open-modal]');
+		const shortcut = openBtn?.querySelector('kbd');
+		if (!openBtn || !(shortcut instanceof HTMLElement)) return;
+		const platformKey = shortcut.querySelector('kbd');
+		if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+			platformKey.textContent = '⌘';
+			openBtn.setAttribute('aria-keyshortcuts', 'Meta+K');
+		}
+		shortcut.style.display = '';
+	})();
+</script><script type="module" src="/_astro/Search.astro_astro_type_script_index_0_lang.CIcUPm-U.js"></script></div><div class="sl-hidden md:sl-flex print:hidden right-group" data-astro-cid-by6fddyj><div class="sl-flex social-icons" data-astro-cid-by6fddyj><nav aria-label="Site" class="ll-site-links sl-flex" data-astro-cid-dsy7zfrk><a href="/" class="ll-site-link" data-astro-cid-dsy7zfrk>lastlooks.ca</a><a href="/#download" class="ll-site-link ll-site-link--primary" data-astro-cid-dsy7zfrk>Download</a></nav><a href="https://github.com/arulths/lastlooks" rel="me" class="sl-flex" data-astro-cid-n2mnl6yq><span class="sr-only" data-astro-cid-n2mnl6yq>GitHub</span><svg data-astro-cid-n2mnl6yq="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg></a></div><script type="module">var e=class extends HTMLElement{constructor(){super();let e=this.querySelector(`select`);e&&(e.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=e.currentTarget.value)}),window.addEventListener(`pageshow`,t=>{if(!t.persisted)return;let n=e.querySelector(`option[selected]`)?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}};customElements.define(`starlight-lang-select`,e);</script></div></div></header><nav class="sidebar print:hidden" aria-label="Main" data-astro-cid-yntsjkba><button popovertarget="starlight__sidebar" class="sl-menu-button sl-flex md:sl-hidden print:hidden" data-astro-cid-r2osgdlg><svg class="open-menu" data-astro-cid-r2osgdlg="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg><svg class="close-menu" data-astro-cid-r2osgdlg="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg><span class="sr-only" data-astro-cid-r2osgdlg>Menu</span></button><script type="module">var e=class extends HTMLElement{constructor(){super();let e=matchMedia(`(min-width: 50em)`),t=()=>{this.popover=e.matches?null:`auto`};t(),e.addEventListener(`change`,()=>t()),this.addEventListener(`toggle`,({newState:e})=>this.trapFocus(e===`open`))}trapFocus(e){document.querySelectorAll(`.main-frame, .sl-skip-link`).forEach(t=>{t.toggleAttribute(`inert`,e)})}};customElements.define(`sl-sidebar-pane`,e);</script><sl-sidebar-pane popover id="starlight__sidebar" class="sidebar-pane" data-astro-cid-yntsjkba="true"><div class="sidebar-content sl-flex" data-astro-cid-yntsjkba><sl-sidebar-state-persist data-hash="14xccea" data-astro-cid-ipdry5cl="true"><script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script><ul class="top-level" data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Start here</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="0"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/docs/start/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Introduction</span></a></li><li data-astro-cid-rmhv4bp6><a href="/docs/start/install/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Install</span></a></li><li data-astro-cid-rmhv4bp6><a href="/docs/start/quickstart-app/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Quickstart: desktop app</span></a></li><li data-astro-cid-rmhv4bp6><a href="/docs/start/quickstart-cli/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Quickstart: CLI</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Checks</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="1"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/docs/checks/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>All checks</span></a></li><li data-astro-cid-rmhv4bp6><a href="/docs/checks/presets/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Delivery targets (presets)</span></a></li><li data-astro-cid-rmhv4bp6><a href="/docs/checks/how-scans-work/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>How a scan works</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Workflows</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="2"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/docs/workflows/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Workflows overview</span></a></li><li data-astro-cid-rmhv4bp6><a href="/docs/workflows/markers-to-resolve/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Markers in DaVinci Resolve</span></a></li><li data-astro-cid-rmhv4bp6><a href="/docs/workflows/files-without-timecode/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Files without timecode</span></a></li><li data-astro-cid-rmhv4bp6><a href="/docs/workflows/project-config/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Project config (.videoqc.json)</span></a></li><li data-astro-cid-rmhv4bp6><a href="/docs/workflows/watch-folders/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Watch folders and batch scan</span></a></li><li data-astro-cid-rmhv4bp6><a href="/docs/workflows/delivery-checklist/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Delivery checklist and client profiles</span></a></li><li data-astro-cid-rmhv4bp6><a href="/docs/workflows/compare-versions/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Compare versions and reference matching</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>LastLooks AI</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="3"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/docs/ai/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>LastLooks AI</span></a></li><li data-astro-cid-rmhv4bp6><a href="/docs/ai/mcp-server/" aria-current="page" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>MCP server</span></a></li><li data-astro-cid-rmhv4bp6><a href="/docs/ai/for-ai-agents/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>For AI agents</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Reference</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="4"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/docs/reference/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Reference overview</span></a></li><li data-astro-cid-rmhv4bp6><a href="/docs/reference/cli/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>CLI reference</span></a></li><li data-astro-cid-rmhv4bp6><a href="/docs/reference/report-json/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Report JSON</span></a></li><li data-astro-cid-rmhv4bp6><a href="/docs/reference/config-file/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Config file (.videoqc.json)</span></a></li><li data-astro-cid-rmhv4bp6><a href="/docs/reference/marker-formats/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Marker formats</span></a></li><li data-astro-cid-rmhv4bp6><a href="/docs/reference/faq/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>FAQ</span></a></li><li data-astro-cid-rmhv4bp6><a href="/docs/reference/status/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Feature status</span></a></li></ul></details></li></ul><script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script></sl-sidebar-state-persist><div class="md:sl-hidden"><div class="mobile-preferences sl-flex" data-astro-cid-p4azlveh><div class="social-icons" data-astro-cid-p4azlveh><nav aria-label="Site" class="ll-site-links sl-flex" data-astro-cid-dsy7zfrk><a href="/" class="ll-site-link" data-astro-cid-dsy7zfrk>lastlooks.ca</a><a href="/#download" class="ll-site-link ll-site-link--primary" data-astro-cid-dsy7zfrk>Download</a></nav><a href="https://github.com/arulths/lastlooks" rel="me" class="sl-flex" data-astro-cid-n2mnl6yq><span class="sr-only" data-astro-cid-n2mnl6yq>GitHub</span><svg data-astro-cid-n2mnl6yq="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg></a></div></div></div></div></sl-sidebar-pane></nav><div class="main-frame" data-astro-cid-yntsjkba><script type="module">var e=document.getElementById(`starlight__sidebar`),t=e?.querySelector(`sl-sidebar-state-persist`),n=`sl-sidebar-state`,r=()=>{let r=[],i=t?.dataset.hash||``;try{let e=sessionStorage.getItem(n),t=JSON.parse(e||`{}`);Array.isArray(t.open)&&t.hash===i&&(r=t.open)}catch{}return{hash:i,open:r,scroll:e?.scrollTop||0}},i=e=>{try{sessionStorage.setItem(n,JSON.stringify(e))}catch{}},a=()=>i(r()),o=(e,t)=>{let n=r();n.open[t]=e,i(n)};t?.addEventListener(`click`,e=>{if(!(e.target instanceof Element))return;let t=e.target.closest(`summary`)?.closest(`details`);if(!t)return;let n=t.querySelector(`sl-sidebar-restore`),r=parseInt(n?.dataset.index||``);isNaN(r)||o(!t.open,r)}),addEventListener(`visibilitychange`,()=>{document.visibilityState===`hidden`&&a()});</script><div class="lg:sl-flex" data-astro-cid-lrzkfocr><aside class="right-sidebar-container print:hidden" data-astro-cid-lrzkfocr><div class="right-sidebar" data-astro-cid-lrzkfocr><div class="lg:sl-hidden" data-astro-cid-qok35upx><mobile-starlight-toc data-min-h="2" data-max-h="3" data-astro-cid-66cqc7ze="true"><nav aria-labelledby="starlight__on-this-page--mobile" data-astro-cid-66cqc7ze><details id="starlight__mobile-toc" data-astro-cid-66cqc7ze><summary id="starlight__on-this-page--mobile" class="sl-flex" data-astro-cid-66cqc7ze><span class="toggle sl-flex" data-astro-cid-66cqc7ze>On this page<svg class="caret" data-astro-cid-66cqc7ze="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current" data-astro-cid-66cqc7ze></span></summary><div class="dropdown" data-astro-cid-66cqc7ze><ul class="isMobile" style="--depth: 0;" data-astro-cid-jugkfwgx><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#_top" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Overview</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#requirements" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Requirements</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#config-snippet" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Config snippet</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#tools" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Tools</span></a><ul class="isMobile" style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#qc_list_presets" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>qc_list_presets</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#qc_scan_file" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>qc_scan_file</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#qc_inspect_timestamp" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>qc_inspect_timestamp</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#qc_export_markers" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>qc_export_markers</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#errors" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Errors</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#planned-tools" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Planned tools</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#test-by-hand" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Test by hand</span></a></li></ul></div></details></nav></mobile-starlight-toc><script type="module" src="/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.C3fM4Kra.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block" data-astro-cid-qok35upx><div class="sl-container" data-astro-cid-qok35upx><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul style="--depth: 0;" data-astro-cid-jugkfwgx><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#_top" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Overview</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#requirements" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Requirements</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#config-snippet" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Config snippet</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#tools" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Tools</span></a><ul style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#qc_list_presets" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>qc_list_presets</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#qc_scan_file" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>qc_scan_file</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#qc_inspect_timestamp" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>qc_inspect_timestamp</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#qc_export_markers" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>qc_export_markers</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#errors" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Errors</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#planned-tools" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Planned tools</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#test-by-hand" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Test by hand</span></a></li></ul></nav></starlight-toc><script type="module" src="/_astro/TableOfContents.astro_astro_type_script_index_0_lang.BpJaGz7G.js"></script></div></div></div></aside><div class="main-pane" data-astro-cid-lrzkfocr><main data-pagefind-body lang="en" dir="ltr" data-astro-cid-g5ptsecz><div class="content-panel" data-astro-cid-a7po4psb><div class="sl-container" data-astro-cid-a7po4psb><h1 id="_top" data-astro-cid-bebwqqxs>MCP server</h1><div class="ll-page-actions not-content" aria-label="Page source" data-astro-cid-o5cuzwyp><button type="button" class="ll-page-action" data-ll-copy-md="/docs/ai/mcp-server.md" title="Copy this page as Markdown" data-astro-cid-o5cuzwyp><svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-o5cuzwyp><rect x="9" y="9" width="13" height="13" rx="2" data-astro-cid-o5cuzwyp></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" data-astro-cid-o5cuzwyp></path></svg><span data-ll-label data-astro-cid-o5cuzwyp>Copy page</span></button><a class="ll-page-action" href="/docs/ai/mcp-server.md" type="text/markdown" title="Open the raw Markdown source of this page" data-astro-cid-o5cuzwyp><svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-o5cuzwyp><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" data-astro-cid-o5cuzwyp></path><path d="M14 2v6h6" data-astro-cid-o5cuzwyp></path></svg><span data-astro-cid-o5cuzwyp>View as Markdown</span></a></div><script type="module">async function e(e){let t=e.dataset.llCopyMd,n=e.querySelector(`[data-ll-label]`);if(!t||!n)return;let r=()=>fetch(t).then(e=>{if(!e.ok)throw Error(String(e.status));return e.text()}),i=e=>{n.textContent=e,setTimeout(()=>n.textContent=`Copy page`,1800)},a=r();a.catch(()=>{});try{if(typeof ClipboardItem<`u`&&navigator.clipboard?.write){let e=a.then(e=>new Blob([e],{type:`text/plain`}));await navigator.clipboard.write([new ClipboardItem({"text/plain":e})])}else await navigator.clipboard.writeText(await a);i(`Copied`)}catch{try{let e=document.createElement(`textarea`);e.value=await a,e.setAttribute(`readonly`,``),e.style.cssText=`position:fixed;top:0;left:0;opacity:0`,document.body.appendChild(e),e.select();let t=document.execCommand(`copy`);e.remove(),i(t?`Copied`:`Copy failed`)}catch{i(`Copy failed`)}}}document.addEventListener(`click`,t=>{let n=t.target?.closest(`[data-ll-copy-md]`);n&&e(n)});</script></div></div><div class="content-panel" data-astro-cid-a7po4psb><div class="sl-container" data-astro-cid-a7po4psb><div class="sl-markdown-content"><p><code dir="auto">lastlooks mcp</code> is a local, stateless MCP server over stdio with four tools: <code dir="auto">qc_list_presets</code>, <code dir="auto">qc_scan_file</code>, <code dir="auto">qc_inspect_timestamp</code>, <code dir="auto">qc_export_markers</code>. It makes no network calls; your AI app decides what reaches its model.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="requirements">Requirements</h2><a class="sl-anchor-link" href="#requirements"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Requirements”</span></a></div>
+<ul>
+<li>The <code dir="auto">lastlooks</code> binary (not in the beta installers; see <a href="/docs/start/install/#the-lastlooks-cli-and-mcp-server">Install</a>).</li>
+<li><code dir="auto">ffmpeg</code> and <code dir="auto">ffprobe</code> it can find (same rules as the CLI).</li>
+<li>Any MCP host that runs local stdio servers: Claude Desktop, Claude Code, Cursor and others.</li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="config-snippet">Config snippet</h2><a class="sl-anchor-link" href="#config-snippet"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Config snippet”</span></a></div>
+<p><code dir="auto">lastlooks mcp setup</code> prints an entry with the absolute path of the binary you ran:</p>
+<div class="expressive-code"><link rel="stylesheet" href="/_astro/ec.w36nc.css"><script type="module" src="/_astro/ec.0vx5m.js"></script><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="json"><code><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">{</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#096E72">"mcpServers"</span><span style="--0:#D6DEEB;--1:#403F53">: {</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7FDBCA;--1:#096E72">"lastlooks"</span><span style="--0:#D6DEEB;--1:#403F53">: {</span></div></div><div class="ec-line"><div class="code"><span class="indent">      </span><span style="--0:#7FDBCA;--1:#096E72">"command"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">/absolute/path/to/lastlooks</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">      </span><span style="--0:#7FDBCA;--1:#096E72">"args"</span><span style="--0:#D6DEEB;--1:#403F53">: [</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">mcp</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">]</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">    </span></span><span style="--0:#D6DEEB;--1:#403F53">}</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">}</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">}</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="{  &quot;mcpServers&quot;: {    &quot;lastlooks&quot;: {      &quot;command&quot;: &quot;/absolute/path/to/lastlooks&quot;,      &quot;args&quot;: [&quot;mcp&quot;]    }  }}"><div></div></button></div></figure></div>
+<p>The app’s <strong>Local AI</strong> drawer shows a similar snippet; set <code dir="auto">command</code> to the binary you built.</p>
+<table>
+<thead>
+<tr>
+<th>Host</th>
+<th>Setup</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claude Desktop</td>
+<td>Add the entry inside <code dir="auto">mcpServers</code> in <code dir="auto">~/Library/Application Support/Claude/claude_desktop_config.json</code> (macOS) or <code dir="auto">%APPDATA%\Claude\claude_desktop_config.json</code> (Windows), then quit and reopen</td>
+</tr>
+<tr>
+<td>Claude Code</td>
+<td><code dir="auto">claude mcp add lastlooks -- /absolute/path/to/lastlooks mcp</code>, then <code dir="auto">claude mcp list</code> to check</td>
+</tr>
+<tr>
+<td>Cursor</td>
+<td>Same entry in <code dir="auto">~/.cursor/mcp.json</code> (all projects) or <code dir="auto">.cursor/mcp.json</code> (one project)</td>
+</tr>
+<tr>
+<td>Other apps</td>
+<td>Point the app’s MCP settings at the binary with the argument <code dir="auto">mcp</code>. Not tested yet</td>
+</tr>
+</tbody>
+</table>
+<p>Example prompt in Claude Code: <code dir="auto">Scan /Users/me/Exports/Spot_30s_EN_16x9_v3.mov with the youtube preset and export Resolve markers</code> (calls <code dir="auto">qc_scan_file</code>, then <code dir="auto">qc_export_markers</code>).</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="tools">Tools</h2><a class="sl-anchor-link" href="#tools"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Tools”</span></a></div>
+<p>Protocol version <code dir="auto">2025-11-25</code>, server name <code dir="auto">lastlooks</code>. No state between calls: pass a report back in when a tool needs one.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="qc_list_presets"><code dir="auto">qc_list_presets</code></h3><a class="sl-anchor-link" href="#qc_list_presets"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “qc_list_presets”</span></a></div>
+<p>No arguments.</p>
+<table>
+<thead>
+<tr>
+<th>Returns</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">structuredContent.presets</code></td>
+<td>Array of preset objects (<code dir="auto">id</code>, <code dir="auto">name</code>, <code dir="auto">summary</code>, <code dir="auto">target_lufs</code>, <code dir="auto">lufs_tolerance</code>, <code dir="auto">max_true_peak_dbtp</code>, <code dir="auto">required_sample_rate</code>, timing thresholds)</td>
+</tr>
+<tr>
+<td><code dir="auto">structuredContent.checks</code></td>
+<td>Array of <code dir="auto">{ code, label, description }</code> for all 11 checks</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h3"><h3 id="qc_scan_file"><code dir="auto">qc_scan_file</code></h3><a class="sl-anchor-link" href="#qc_scan_file"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “qc_scan_file”</span></a></div>
+<p>Scans a local file and returns the report JSON (never images).</p>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Required</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">file_path</code></td>
+<td>string</td>
+<td>yes</td>
+<td>Absolute path to a <code dir="auto">.mov</code>, <code dir="auto">.mp4</code>, <code dir="auto">.mxf</code> or <code dir="auto">.mkv</code> file</td>
+</tr>
+<tr>
+<td><code dir="auto">preset</code></td>
+<td>string</td>
+<td>no</td>
+<td><code dir="auto">youtube</code>, <code dir="auto">client_review</code>, <code dir="auto">broadcast_r128</code>, <code dir="auto">broadcast_a85</code>, <code dir="auto">screencast</code> or <code dir="auto">custom</code>. Default: config preset, else <code dir="auto">youtube</code></td>
+</tr>
+<tr>
+<td><code dir="auto">checks</code></td>
+<td>string[]</td>
+<td>no</td>
+<td>Only evaluate these issue codes</td>
+</tr>
+<tr>
+<td><code dir="auto">ignore_head_tail_sec</code></td>
+<td>number ≥ 0</td>
+<td>no</td>
+<td>Overrides the head/tail black grace</td>
+</tr>
+<tr>
+<td><code dir="auto">config_path</code></td>
+<td>string</td>
+<td>no</td>
+<td>Path to a <code dir="auto">.videoqc.json</code>; otherwise one next to the file is used</td>
+</tr>
+<tr>
+<td><code dir="auto">start_timecode</code></td>
+<td>string</td>
+<td>no</td>
+<td><code dir="auto">HH:MM:SS:FF</code> (NDF) or <code dir="auto">HH:MM:SS;FF</code> (DF, 29.97/59.94 only). Overrides embedded timecode</td>
+</tr>
+<tr>
+<td><code dir="auto">include_suppressed</code></td>
+<td>boolean</td>
+<td>no</td>
+<td>Default <code dir="auto">false</code>. Adds <code dir="auto">suppressed_issues</code></td>
+</tr>
+<tr>
+<td><code dir="auto">export_markers</code></td>
+<td>object</td>
+<td>no</td>
+<td><code dir="auto">{ output_path, format, min_severity? }</code>; <code dir="auto">format</code> is <code dir="auto">resolve_edl</code> or <code dir="auto">premiere_csv</code>; <code dir="auto">min_severity</code> is <code dir="auto">error</code>, <code dir="auto">warning</code> or <code dir="auto">info</code></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Returns</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">structuredContent</code></td>
+<td>The full <a href="/docs/reference/report-json/">report</a></td>
+</tr>
+<tr>
+<td><code dir="auto">content[]</code></td>
+<td>The report as pretty-printed text. If marker export failed, the first item is <code dir="auto">Marker export failed: ...</code> and <code dir="auto">isError</code> is <code dir="auto">true</code>; the report is still included</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h3"><h3 id="qc_inspect_timestamp"><code dir="auto">qc_inspect_timestamp</code></h3><a class="sl-anchor-link" href="#qc_inspect_timestamp"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “qc_inspect_timestamp”</span></a></div>
+<p>Returns a 3-frame JPEG contact sheet (previous, target, next).</p>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Required</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">file_path</code></td>
+<td>string</td>
+<td>yes</td>
+<td>Absolute path</td>
+</tr>
+<tr>
+<td><code dir="auto">timestamp_sec</code></td>
+<td>number ≥ 0</td>
+<td>one of these two</td>
+<td>Seconds from file start. Wins if both are given</td>
+</tr>
+<tr>
+<td><code dir="auto">timecode</code></td>
+<td>string</td>
+<td>one of these two</td>
+<td>SMPTE timecode, for example <code dir="auto">01:01:42:00</code> or <code dir="auto">01:01:00;02</code></td>
+</tr>
+<tr>
+<td><code dir="auto">start_timecode</code></td>
+<td>string</td>
+<td>no</td>
+<td>Timeline start used to resolve <code dir="auto">timecode</code></td>
+</tr>
+<tr>
+<td><code dir="auto">max_width</code></td>
+<td>integer 480–1920</td>
+<td>no</td>
+<td>Default <code dir="auto">1280</code></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Returns</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">content[0]</code></td>
+<td>Text: <code dir="auto">3-frame contact sheet (frame-1 | target | frame+1) around &lt;seconds&gt;s</code></td>
+</tr>
+<tr>
+<td><code dir="auto">content[1]</code></td>
+<td>Image, <code dir="auto">image/jpeg</code>, base64</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h3"><h3 id="qc_export_markers"><code dir="auto">qc_export_markers</code></h3><a class="sl-anchor-link" href="#qc_export_markers"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “qc_export_markers”</span></a></div>
+<p>Writes a marker file from a report given inline or as a path.</p>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Required</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">report_json</code></td>
+<td>object</td>
+<td>one of these two</td>
+<td>A full report from <code dir="auto">qc_scan_file</code></td>
+</tr>
+<tr>
+<td><code dir="auto">report_path</code></td>
+<td>string</td>
+<td>one of these two</td>
+<td>Path to a saved report JSON file</td>
+</tr>
+<tr>
+<td><code dir="auto">output_path</code></td>
+<td>string</td>
+<td>yes</td>
+<td>Where to write the marker file. Use an absolute path</td>
+</tr>
+<tr>
+<td><code dir="auto">format</code></td>
+<td>string</td>
+<td>yes</td>
+<td><code dir="auto">resolve_edl</code> or <code dir="auto">premiere_csv</code> (Premiere import not yet verified)</td>
+</tr>
+<tr>
+<td><code dir="auto">start_timecode</code></td>
+<td>string</td>
+<td>no</td>
+<td>Re-labels every timecode without rescanning. Refused if the scan used <code dir="auto">ignore_ranges</code> and the start differs</td>
+</tr>
+<tr>
+<td><code dir="auto">issue_ids</code></td>
+<td>string[]</td>
+<td>no</td>
+<td>Only these finding IDs, for example <code dir="auto">["iss_002", "iss_004"]</code></td>
+</tr>
+<tr>
+<td><code dir="auto">min_severity</code></td>
+<td>string</td>
+<td>no</td>
+<td><code dir="auto">error</code>, <code dir="auto">warning</code> or <code dir="auto">info</code></td>
+</tr>
+</tbody>
+</table>
+<p>Returns <code dir="auto">structuredContent</code>: <code dir="auto">{ "output_path": "...", "format": "resolve_edl", "exported_markers": 3 }</code>. Refused when <code dir="auto">file.timecode_source</code> is <code dir="auto">assumed</code>; the error says to set <code dir="auto">start_timecode</code>.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="errors">Errors</h3><a class="sl-anchor-link" href="#errors"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Errors”</span></a></div>
+<p>Tool failures return <code dir="auto">isError: true</code> with text, for example <code dir="auto">Missing required argument: file_path</code>, <code dir="auto">FFmpeg/FFprobe not found: ...</code>, <code dir="auto">Unknown MCP tool: ...</code>. Malformed JSON-RPC: <code dir="auto">-32700</code>; unknown method: <code dir="auto">-32601</code>.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="planned-tools">Planned tools</h2><a class="sl-anchor-link" href="#planned-tools"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Planned tools”</span></a></div>
+<aside aria-label="Preview" class="starlight-aside starlight-aside--caution"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path d="M12 16a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm10.67 1.47-8.05-14a3 3 0 0 0-5.24 0l-8 14A3 3 0 0 0 3.94 22h16.12a3 3 0 0 0 2.61-4.53Zm-1.73 2a1 1 0 0 1-.88.51H3.94a1 1 0 0 1-.88-.51 1 1 0 0 1 0-1l8-14a1 1 0 0 1 1.78 0l8.05 14a1 1 0 0 1 .05 1.02v-.02ZM12 8a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0V9a1 1 0 0 0-1-1Z"/></svg>Preview</p><div class="starlight-aside__content"><p>In development (F1 to F7), not in the current server. Names come from the product plan and may change; arguments are not defined yet.</p></div></aside>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Planned result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">qc_batch_scan</code></td>
+<td>Per-file verdict summary for a folder</td>
+</tr>
+<tr>
+<td><code dir="auto">qc_checklist_from_table</code></td>
+<td>Checklist JSON from a CSV, shorthand or folder inference (offline parsing)</td>
+</tr>
+<tr>
+<td><code dir="auto">qc_check_delivery</code></td>
+<td>Reconciliation report for a folder and checklist (and client profile)</td>
+</tr>
+<tr>
+<td><code dir="auto">qc_compare_versions</code></td>
+<td>Changed segments between two files, with allow-rule results</td>
+</tr>
+<tr>
+<td><code dir="auto">qc_match_reference</code></td>
+<td>Match score and frame for a reference image</td>
+</tr>
+<tr>
+<td><code dir="auto">qc_keyframes</code></td>
+<td>Compact list of shot keyframes (timecode, text likelihood, changed or not); no images</td>
+</tr>
+<tr>
+<td><code dir="auto">qc_contact_sheet</code></td>
+<td>One JPEG of up to 12 chosen frames with a timecode legend</td>
+</tr>
+<tr>
+<td><code dir="auto">qc_transcript</code></td>
+<td>Transcript with timecodes if a local source exists (a local whisper binary or a supplied <code dir="auto">.srt</code> or <code dir="auto">.vtt</code>), otherwise a clear “unavailable”</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="test-by-hand">Test by hand</h2><a class="sl-anchor-link" href="#test-by-hand"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Test by hand”</span></a></div>
+<p>One JSON-RPC message per line on stdin:</p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="bash"><code><div class="ec-line"><div class="code"><span style="--0:#C5E478;--1:#3B61B0">printf</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#D9F5DD;--1:#111111">'</span><span style="--0:#ECC48D;--1:#984E4D">%s\n</span><span style="--0:#D9F5DD;--1:#111111">'</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#D9F5DD;--1:#111111">'</span><span style="--0:#ECC48D;--1:#984E4D">{"jsonrpc":"2.0","id":1,"method":"tools/list"}</span><span style="--0:#D9F5DD;--1:#111111">'</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#7FDBCA;--1:#096E72">|</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">lastlooks</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">mcp</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="printf &#x27;%s\n&#x27; &#x27;{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:1,&quot;method&quot;:&quot;tools/list&quot;}&#x27; | lastlooks mcp"><div></div></button></div></figure></div>
+</div><footer class="sl-flex" data-astro-cid-ddtxxk7k><div class="meta sl-flex" data-astro-cid-ddtxxk7k></div><div class="pagination-links print:hidden" dir="ltr" data-astro-cid-b5raizh3><a href="/docs/ai/" rel="prev" data-astro-cid-b5raizh3><svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg><span data-astro-cid-b5raizh3>Previous<br data-astro-cid-b5raizh3><span class="link-title" data-astro-cid-b5raizh3>LastLooks AI</span></span></a><a href="/docs/ai/for-ai-agents/" rel="next" data-astro-cid-b5raizh3><svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg><span data-astro-cid-b5raizh3>Next<br data-astro-cid-b5raizh3><span class="link-title" data-astro-cid-b5raizh3>For AI agents</span></span></a></div></footer></div></div></main></div></div></div></div></body></html>

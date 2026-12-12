@@ -1,0 +1,467 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vqc.local/schemas/qc-scan-report.schema.json",
+  "title": "VQC Scan Report",
+  "description": "Structured deterministic QC scan report returned by vqc CLI (--json) and MCP tool qc_scan_file (structuredContent).",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "rules_version",
+    "file",
+    "preset",
+    "verdict",
+    "summary",
+    "audio_metrics",
+    "issues"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "examples": [
+        "1.0.0"
+      ]
+    },
+    "rules_version": {
+      "type": "string",
+      "examples": [
+        "2026.11"
+      ]
+    },
+    "file": {
+      "type": "object",
+      "required": [
+        "path",
+        "container",
+        "video_codec",
+        "pix_fmt",
+        "resolution",
+        "fps",
+        "drop_frame",
+        "start_timecode",
+        "is_vfr",
+        "duration_sec",
+        "audio_streams",
+        "audio_topology",
+        "audio_sample_rate",
+        "audio_channels"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "container": {
+          "type": "string"
+        },
+        "video_codec": {
+          "type": "string"
+        },
+        "pix_fmt": {
+          "type": "string"
+        },
+        "resolution": {
+          "type": "string",
+          "pattern": "^\\d+x\\d+$"
+        },
+        "fps": {
+          "type": "string"
+        },
+        "drop_frame": {
+          "type": "boolean"
+        },
+        "start_timecode": {
+          "type": "string",
+          "pattern": "^\\d{2}:\\d{2}:\\d{2}[:;]\\d{2}$"
+        },
+        "timecode_source": {
+          "type": "string",
+          "enum": ["embedded", "config", "user_set", "assumed"],
+          "description": "Where start_timecode came from. Markers can't be exported while it is assumed."
+        },
+        "embedded_timecode": {
+          "type": ["string", "null"],
+          "description": "The file's own start timecode, even when an override is in use."
+        },
+        "uses_ignore_ranges": {
+          "type": "boolean",
+          "description": "If true, changing the start timecode needs a new scan."
+        },
+        "is_vfr": {
+          "type": "boolean"
+        },
+        "duration_sec": {
+          "type": "number",
+          "minimum": 0
+        },
+        "audio_streams": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "audio_topology": {
+          "type": "string",
+          "enum": [
+            "none",
+            "mono",
+            "stereo",
+            "dual_mono",
+            "multichannel"
+          ]
+        },
+        "audio_sample_rate": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "audio_channels": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "color_range": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "tv",
+            "pc",
+            "unknown",
+            null
+          ]
+        },
+        "color_transfer": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "active_crop": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "required": [
+            "width",
+            "height",
+            "x",
+            "y"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "width": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "height": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "x": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "y": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      }
+    },
+    "preset": {
+      "type": "string",
+      "enum": [
+        "youtube",
+        "client_review",
+        "broadcast_r128",
+        "broadcast_a85",
+        "screencast",
+        "custom"
+      ]
+    },
+    "verdict": {
+      "type": "string",
+      "enum": [
+        "pass",
+        "warn",
+        "fail"
+      ]
+    },
+    "summary": {
+      "type": "object",
+      "required": [
+        "error_count",
+        "warning_count",
+        "info_count",
+        "suppressed_false_positives",
+        "scan_time_ms"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "error_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "warning_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "info_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "suppressed_false_positives": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "scan_time_ms": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "audio_metrics": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "required": [
+        "integrated_lufs",
+        "loudness_range_lu",
+        "true_peak_dbtp",
+        "target_lufs",
+        "max_true_peak_dbtp"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "integrated_lufs": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "loudness_range_lu": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "true_peak_dbtp": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "target_lufs": {
+          "type": "number"
+        },
+        "max_true_peak_dbtp": {
+          "type": "number"
+        }
+      }
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/issue"
+      }
+    },
+    "suppressed_issues": {
+      "type": "array",
+      "description": "Optional list of raw detections suppressed by the Rules Engine (populated when --include-suppressed / include_suppressed=true).",
+      "items": {
+        "type": "object",
+        "required": [
+          "code",
+          "scope",
+          "start_sec",
+          "end_sec",
+          "timecode_in",
+          "timecode_out",
+          "suppression_reason"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "$ref": "#/$defs/issue_code"
+          },
+          "scope": {
+            "$ref": "#/$defs/issue_scope"
+          },
+          "start_sec": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "end_sec": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "timecode_in": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "timecode_out": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "suppression_reason": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "issue_code": {
+      "type": "string",
+      "enum": [
+        "vfr_detected",
+        "stream_duration_mismatch",
+        "delivery_spec_violation",
+        "flash_frame_black",
+        "black_gap",
+        "freeze_frame",
+        "silence_gap",
+        "dead_audio_channel",
+        "loudness_out_of_range",
+        "true_peak_exceeded",
+        "phase_cancellation"
+      ]
+    },
+    "issue_scope": {
+      "type": "string",
+      "enum": [
+        "file",
+        "interval",
+        "point"
+      ]
+    },
+    "issue": {
+      "type": "object",
+      "required": [
+        "id",
+        "code",
+        "scope",
+        "severity",
+        "confidence",
+        "start_sec",
+        "end_sec",
+        "duration_sec",
+        "start_frame",
+        "duration_frames",
+        "timecode_in",
+        "timecode_out",
+        "marker_color",
+        "message",
+        "suggested_action"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "code": {
+          "$ref": "#/$defs/issue_code"
+        },
+        "scope": {
+          "$ref": "#/$defs/issue_scope"
+        },
+        "severity": {
+          "type": "string",
+          "enum": [
+            "error",
+            "warning",
+            "info"
+          ]
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "start_sec": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "end_sec": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "duration_sec": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "start_frame": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "duration_frames": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "timecode_in": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "timecode_out": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "marker_color": {
+          "type": "string",
+          "enum": [
+            "Red",
+            "Yellow",
+            "Blue",
+            "Cyan",
+            "Green",
+            "Purple"
+          ]
+        },
+        "message": {
+          "type": "string"
+        },
+        "suggested_action": {
+          "type": "string"
+        },
+        "details": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      }
+    }
+  }
+}

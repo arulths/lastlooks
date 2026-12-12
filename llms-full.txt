@@ -1,0 +1,1916 @@
+<SYSTEM>This is the full developer documentation for LastLooks</SYSTEM>
+
+# Introduction
+
+> What LastLooks is, what is shipped versus Preview, and what data leaves your computer.
+
+LastLooks is an offline QC tool: it scans a finished `.mov`, `.mp4`, `.mxf` or `.mkv` export for technical mistakes and exports frame-accurate timeline markers for your editor. The engine makes no network calls.
+
+## What it checks
+
+[Section titled “What it checks”](#what-it-checks)
+
+* Black flash frames and black gaps (normal head/tail fades ignored).
+* Frozen frames (the Slides / Screencast target ignores static slides).
+* Integrated loudness and true peak against a delivery target.
+* Dead stereo channel and phase inversion.
+* Variable frame rate (VFR), audio sample-rate mismatch, missing or truncated audio.
+
+Full list: [All checks](/docs/checks/).
+
+## Two products
+
+[Section titled “Two products”](#two-products)
+
+|            | LastLooks                                                           | LastLooks AI                                                                                                                                 |
+| ---------- | ------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| What it is | Desktop app, `lastlooks` CLI and local MCP server (`lastlooks mcp`) | Plugins for Claude (first), ChatGPT, Gemini and other assistants over the same `lastlooks mcp` server                                        |
+| Status     | Shipped (public beta)                                               | Preview                                                                                                                                      |
+| Network    | None                                                                | Your AI app calls the local server; returned frames go to that provider under your plan                                                      |
+| Finds      | Technical signal and spec problems                                  | The same, plus judgement: spelling, wrong names or prices, missing disclaimers, placeholder graphics, wrong logo, script/voice-over mismatch |
+
+## Shipped vs Preview
+
+[Section titled “Shipped vs Preview”](#shipped-vs-preview)
+
+* **Shipped** (public beta v0.1.0-alpha.5, free): desktop app for macOS (Apple Silicon, Intel) and Windows; 11 checks and 5 delivery targets; Resolve marker EDL (tested by hand in Resolve 21.2 free); Premiere CSV (import not yet verified); `lastlooks` CLI and `lastlooks mcp` server with 4 tools (build from source, see [Install](/docs/start/install/)).
+* **Preview**: watch folders and batch scan, delivery checklist and client profiles, version compare and reference matching, evidence tools for AI and new MCP tools, LastLooks AI plugins.
+
+Details: [Feature status](/docs/reference/status/).
+
+## Privacy model
+
+[Section titled “Privacy model”](#privacy-model)
+
+* Files are read locally with a bundled FFmpeg; results are written locally. Nothing is uploaded.
+* No account, no engine telemetry, no API key.
+* An AI app connected to `lastlooks mcp` receives what the tools return (JSON reports and, from `qc_inspect_timestamp`, a small 3-frame JPEG). That goes to its provider under your plan. LastLooks ships no LLM client, stores no API keys and bills no tokens.
+
+## Next
+
+[Section titled “Next”](#next)
+
+[Install](/docs/start/install/) · [Quickstart: desktop app](/docs/start/quickstart-app/) · [Quickstart: CLI](/docs/start/quickstart-cli/) · [MCP server](/docs/ai/mcp-server/)
+
+# Install
+
+> Download and open the LastLooks desktop app on macOS or Windows, and build the lastlooks CLI.
+
+Download the installer and open it. Mac builds are signed and notarized; Windows asks for a one-time approval. FFmpeg and FFprobe are bundled. The beta, v0.1.0-alpha.5, is free and needs no account.
+
+## Downloads
+
+[Section titled “Downloads”](#downloads)
+
+| Platform                            | File                            | Direct link                                                                                             |
+| ----------------------------------- | ------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| macOS, Apple Silicon (M1 and later) | `LastLooks_0.1.0_aarch64.dmg`   | [Download](https://github.com/arulths/lastlooks/releases/latest/download/LastLooks_0.1.0_aarch64.dmg)   |
+| macOS, Intel                        | `LastLooks_0.1.0_x64.dmg`       | [Download](https://github.com/arulths/lastlooks/releases/latest/download/LastLooks_0.1.0_x64.dmg)       |
+| Windows 10/11, 64-bit               | `LastLooks_0.1.0_x64-setup.exe` | [Download](https://github.com/arulths/lastlooks/releases/latest/download/LastLooks_0.1.0_x64-setup.exe) |
+
+## macOS
+
+[Section titled “macOS”](#macos)
+
+1. Open the `.dmg` and drag **LastLooks** into **Applications**.
+2. Open it.
+
+## Windows
+
+[Section titled “Windows”](#windows)
+
+1. Run `LastLooks_0.1.0_x64-setup.exe`.
+2. On the SmartScreen prompt, click **More info**, then **Run anyway**.
+3. Finish the installer and open LastLooks from the Start menu.
+
+## The lastlooks CLI and MCP server
+
+[Section titled “The lastlooks CLI and MCP server”](#the-lastlooks-cli-and-mcp-server)
+
+The CLI and MCP server are one binary, `lastlooks`. The installers do not include it and no standalone download exists yet. Build it from source with Rust 1.85+ (edition 2024):
+
+```bash
+cargo build --release -p vqc-cli
+./target/release/lastlooks --version
+```
+
+It finds `ffmpeg` and `ffprobe` in this order:
+
+1. `VQC_FFMPEG_PATH` and `VQC_FFPROBE_PATH` environment variables.
+2. Next to the `lastlooks` executable, or in `.tools/bin` next to it.
+3. `.tools/bin` in the current directory, its parent, or its grandparent.
+4. System `PATH`.
+
+If none is found, scans fail with `FFmpeg/FFprobe not found`.
+
+## Uninstall
+
+[Section titled “Uninstall”](#uninstall)
+
+* macOS: drag `LastLooks.app` from Applications to the Trash.
+* Windows: **Settings > Apps > Installed apps > LastLooks > Uninstall**.
+
+# Quickstart: desktop app
+
+> Scan a video in the desktop app, review findings with the keyboard, and export markers.
+
+Pick a delivery target, drop an export on the window, review findings with the keyboard, press **E** to export markers.
+
+## 1. Scan a file
+
+[Section titled “1. Scan a file”](#1-scan-a-file)
+
+1. Under **Delivery target**, pick where the video is going ([thresholds](/docs/checks/presets/)):
+
+   | Button in the app | Preset                                       | Use it for                                                           |
+   | ----------------- | -------------------------------------------- | -------------------------------------------------------------------- |
+   | YouTube           | YouTube / Social (`youtube`)                 | Web and creator masters (-14 LUFS)                                   |
+   | Client Review     | Client Review / Agency Cut (`client_review`) | Review copies with relaxed loudness (-16 LUFS)                       |
+   | EBU R128          | Broadcast EBU R128 (`broadcast_r128`)        | European broadcast (-23 LUFS)                                        |
+   | ATSC A/85         | Broadcast ATSC A/85 (`broadcast_a85`)        | US broadcast (-24 LKFS)                                              |
+   | Slides            | Slides / Screencast (`screencast`)           | Decks and screen recordings; static slides are not flagged as frozen |
+
+2. Drop a `.mov`, `.mp4`, `.mxf` or `.mkv` file on the window, or click **Choose Video File**.
+
+Each scan is saved under **Recent sessions**.
+
+## 2. Read the result
+
+[Section titled “2. Read the result”](#2-read-the-result)
+
+The header shows the verdict: **Pass** (no errors or warnings), **Warn** (warnings, no errors) or **Fail** (at least one error).
+
+Findings tabs: **All**, **Fix** (errors), **Review** (warnings and info), **Hidden** (dismissed items, plus auto-filtered ones such as a head fade, with the reason). The timeline shows each finding; click a finding or pin to inspect it.
+
+## 3. Check each finding
+
+[Section titled “3. Check each finding”](#3-check-each-finding)
+
+Interval findings offer **Loop clip (±2s)** (plays two seconds either side, with audio) and a **3-frame strip** (previous, flagged, next). File-wide findings such as loudness show measured values instead.
+
+| Key             | Action                                                         |
+| --------------- | -------------------------------------------------------------- |
+| Up / Down arrow | Previous / next finding                                        |
+| Space           | Play or pause the ±2s loop                                     |
+| D               | Dismiss the finding as intentional, or restore a dismissed one |
+| C               | Copy the finding’s SMPTE timecode                              |
+| E               | Open the export window                                         |
+| Esc             | Close the export window or the Local AI drawer                 |
+
+## 4. Export markers
+
+[Section titled “4. Export markers”](#4-export-markers)
+
+Press **E**:
+
+| Tab                    | File                    | Notes                                 |
+| ---------------------- | ----------------------- | ------------------------------------- |
+| DaVinci Resolve (.edl) | `<name>_lastlooks.edl`  | Tested by hand in Resolve 21.2 free   |
+| Premiere Pro (.csv)    | `<name>_lastlooks.csv`  | Premiere import not yet verified      |
+| JSON Report (.json)    | `<name>_lastlooks.json` | The full report, active findings only |
+
+Dismissed findings are never exported. File-wide findings (loudness, true peak, VFR, spec, missing audio) have no timeline position, so they are not markers.
+
+The window shows the start it will use, for example `Start TC: 01:00:00:00 NDF`; click **Change** to set another. Files with no embedded timecode require one first ([Files without timecode](/docs/workflows/files-without-timecode/)).
+
+Click **Save .edl** (or **Save .csv**, **Save .json**) or **Copy**, then see [Markers in DaVinci Resolve](/docs/workflows/markers-to-resolve/).
+
+# Quickstart: CLI
+
+> Scan, export markers, get JSON and inspect frames with the lastlooks CLI.
+
+`lastlooks scan <file> --preset <target>` checks an export; add `--export-markers <path>` for NLE markers and `--json` for machine output. Exit code: `0` pass/warn, `1` errors found, `2` scan failed. Get the binary: [Install](/docs/start/install/#the-lastlooks-cli-and-mcp-server).
+
+## Scan a file
+
+[Section titled “Scan a file”](#scan-a-file)
+
+```bash
+lastlooks scan ./Spot_30s_EN_16x9_v3.mov --preset youtube
+```
+
+Presets: `youtube`, `client_review`, `broadcast_r128`, `broadcast_a85`, `screencast`. Without `--preset`: the `.videoqc.json` preset next to the file, else `youtube`.
+
+Output (illustrative):
+
+```text
+[FAIL] Issues found — fix before delivery  (Spot_30s_EN_16x9_v3.mov)
+100% Local Scan | Preset: youtube | Time: 6.42s | Suppressed false alarms: 2
+Media: 1920x1080 @ 23.976fps (NDF) | Start TC: 01:00:00:00 (from file) | Duration: 30.03s | Audio: Stereo (48000 Hz)
+Audio Levels: -13.2 LUFS (target -14.0 LUFS) | True Peak: -0.41 dBTP (max -1.0 dBTP)
+
+
+Summary: 2 error(s), 0 warning(s), 0 info
+------------------------------------------------------------------------
+[ERROR] iss_001 | FILE-LEVEL   | Audio True-Peak Clipping
+        Audio true peak hits -0.41 dBTP, exceeding the -1.0 dBTP ceiling (risk of clipping/distortion).
+        Fix: Add a true-peak limiter on your master bus set to -1.0 dBTP.
+[ERROR] iss_002 | 01:00:12:04 -> 01:00:12:05 | Flash Black Frame
+        1-frame black flash at 01:00:12:04 — almost certainly an accidental timeline gap.
+        Fix: Jump to this timecode in your NLE and close the gap between clips.
+------------------------------------------------------------------------
+```
+
+## Export markers
+
+[Section titled “Export markers”](#export-markers)
+
+```bash
+lastlooks scan ./Spot_30s_EN_16x9_v3.mov --preset youtube \
+  --export-markers ./Spot_30s_EN_16x9_v3_markers.edl --marker-format resolve_edl
+```
+
+* `--marker-format`: `resolve_edl` (default) or `premiere_csv` (Premiere import not yet verified).
+* `--marker-min-severity warning` writes errors and warnings; `error` writes errors only.
+* No embedded timecode: add `--start-tc`, or no markers are written and the exit code is `2`. Quote drop-frame values (`;`):
+
+```bash
+lastlooks scan ./Spot_30s_EN_16x9_v3.mp4 --start-tc '01:00:00;00' \
+  --export-markers ./markers.edl
+```
+
+Next: [Markers in DaVinci Resolve](/docs/workflows/markers-to-resolve/).
+
+## Get JSON
+
+[Section titled “Get JSON”](#get-json)
+
+```bash
+lastlooks scan ./Spot_30s_EN_16x9_v3.mov --preset broadcast_r128 --json > report.json
+```
+
+Matches `qc-scan-report.schema.json` ([Report JSON](/docs/reference/report-json/)). `--include-suppressed` adds filtered candidates with reasons.
+
+## Inspect a frame
+
+[Section titled “Inspect a frame”](#inspect-a-frame)
+
+JPEG of the previous, flagged and next frame:
+
+```bash
+lastlooks inspect ./Spot_30s_EN_16x9_v3.mov --tc 01:00:12:04 --out ./check.jpg
+lastlooks inspect ./Spot_30s_EN_16x9_v3.mov --sec 12.17 --out ./check.jpg
+```
+
+## List presets
+
+[Section titled “List presets”](#list-presets)
+
+```bash
+lastlooks presets
+lastlooks presets --json
+```
+
+## Use it in a script
+
+[Section titled “Use it in a script”](#use-it-in-a-script)
+
+```bash
+#!/usr/bin/env bash
+# Fail a delivery script when any export has errors.
+for f in ./exports/*.mov; do
+  lastlooks scan "$f" --preset client_review --json > "${f%.*}.qc.json"
+  code=$?
+  if [ "$code" -eq 1 ]; then echo "FAIL: $f"; fi
+  if [ "$code" -eq 2 ]; then echo "SCAN ERROR: $f"; fi
+done
+```
+
+All flags: [CLI reference](/docs/reference/cli/).
+
+# LastLooks AI
+
+> What the planned LastLooks AI plugins add, who decides what, and how privacy and tokens are handled.
+
+Preview
+
+LastLooks AI is in development and not available yet; details may change. The [MCP server](/docs/ai/mcp-server/) it builds on is shipped.
+
+LastLooks AI is planned plugins for Claude (first), ChatGPT, Gemini and other assistants over the local `lastlooks mcp` server. Your assistant adds judgement (a misspelled name in a lower third) on top of the engine’s checks. Only the thin plugin layer differs per app; any MCP-capable app can already use the shipped tools.
+
+## What it adds
+
+[Section titled “What it adds”](#what-it-adds)
+
+| Found by                                  | Examples                                                                                                                                              |
+| ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The engine (LastLooks, shipped)           | Black flashes, freezes, dead channels, phase, loudness, true peak, VFR, spec mismatches                                                               |
+| The engine (Preview)                      | Missing or unexpected deliverables, wrong duration or aspect, unintended changes between versions, end card not matching the approved image           |
+| Your AI assistant (LastLooks AI, Preview) | Spelling mistakes, wrong names, prices or language, missing disclaimers, placeholder graphics, watermarks, wrong logo, script and voice-over mismatch |
+
+## The assistant judges, the engine decides
+
+[Section titled “The assistant judges, the engine decides”](#the-assistant-judges-the-engine-decides)
+
+* The assistant turns a free-form request (“check this folder against the client’s email”) into a saved checklist of deliverables and rules, once, and shows it to you first.
+* The engine checks every file against it. Rescans cost no tokens; sign-off rests on a file and a checklist, not a model’s opinion.
+* Timecodes, durations, loudness, specs and verdicts always come from the engine.
+
+## Privacy
+
+[Section titled “Privacy”](#privacy)
+
+* The binary makes no network calls, with or without a plugin.
+* If you connect an assistant, tool output (JSON, and frames for visual checks) goes to that provider under your plan and its terms.
+* LastLooks ships no LLM client, stores no API keys and bills no tokens.
+* Unattended pipelines that call a model without you would need a built-in API client; not part of this build.
+
+## Token budget
+
+[Section titled “Token budget”](#token-budget)
+
+The tools limit what they send:
+
+1. Offline checks first; no vision tokens on signal problems.
+2. One keyframe per shot plus the last frame (end cards); near-duplicates collapsed (pHash distance 6 or less).
+3. Frames likely to contain text ranked first (edge density).
+4. Contact sheets: up to 12 frames per image, 512 px wide or less, timecodes in a text legend, not burnt in.
+5. With a baseline version, only changed shots.
+6. Compact JSON, short keys, findings only.
+7. Skills read the text-only `qc_keyframes` list before requesting images.
+
+## Planned pieces
+
+[Section titled “Planned pieces”](#planned-pieces)
+
+| Piece                                                                                                                                                | Feature | Status                                                           |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------- | ------- | ---------------------------------------------------------------- |
+| Evidence for AI: shot keyframes, near-duplicate removal, text-likely ranking, labelled contact sheets, changed-shots-only, optional local transcript | F6      | Preview                                                          |
+| New MCP tools (`qc_keyframes`, `qc_contact_sheet`, `qc_transcript`, and others)                                                                      | F7      | Preview; see [planned tools](/docs/ai/mcp-server/#planned-tools) |
+| Plugins and skills per AI app (Claude first; ChatGPT, Gemini and others planned)                                                                     | F8      | Preview                                                          |
+
+# For AI agents
+
+> Rules for LLM agents reading these docs or calling the LastLooks MCP tools.
+
+LastLooks is offline pre-delivery video QC; binary and MCP server: `lastlooks`. Agents: use the machine-readable docs, call `qc_scan_file` first and act only on the report, never guess a start timecode, and cite the page URL with the report’s `rules_version`.
+
+## Machine-readable docs
+
+[Section titled “Machine-readable docs”](#machine-readable-docs)
+
+| URL                                   | Content                                                                                                                                              |
+| ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `https://lastlooks.ca/llms.txt`       | Index of the docs with one line per page                                                                                                             |
+| `https://lastlooks.ca/llms-full.txt`  | All docs pages in one Markdown file                                                                                                                  |
+| `https://lastlooks.ca/llms-small.txt` | A shorter version of the full file                                                                                                                   |
+| `https://lastlooks.ca/docs/<slug>.md` | Raw Markdown of one page: drop the trailing slash, add `.md`. `/docs/checks/presets/` → `/docs/checks/presets.md`; `/docs/start/` → `/docs/start.md` |
+
+Pages marked **Preview** describe features in development; never tell a user they can use them today.
+
+## Facts to rely on
+
+[Section titled “Facts to rely on”](#facts-to-rely-on)
+
+* Shipped: desktop app (macOS, Windows); CLI `scan`, `inspect`, `presets`, `mcp`, `mcp setup`; MCP tools `qc_list_presets`, `qc_scan_file`, `qc_inspect_timestamp`, `qc_export_markers`.
+* Placeholders returning `not implemented yet`: `lastlooks watch`, `lastlooks manifest`, `lastlooks diff`.
+* Preset IDs: `youtube`, `client_review`, `broadcast_r128`, `broadcast_a85`, `screencast` (`custom` in config and MCP).
+* Issue codes: `vfr_detected`, `stream_duration_mismatch`, `delivery_spec_violation`, `flash_frame_black`, `black_gap`, `freeze_frame`, `silence_gap`, `dead_audio_channel`, `loudness_out_of_range`, `true_peak_exceeded`, `phase_cancellation`.
+* Marker formats: `resolve_edl` (tested in DaVinci Resolve 21.2 free), `premiere_csv` (Premiere import not yet verified).
+
+## Recommended tool call order
+
+[Section titled “Recommended tool call order”](#recommended-tool-call-order)
+
+1. `qc_list_presets` only to choose or explain a preset.
+2. `qc_scan_file` with an absolute `file_path` and the preset the delivery needs. Returns JSON, no images.
+3. Read `verdict`, `summary`, `issues`. Report errors first; quote `timecode_in`, `message` and `suggested_action` as given.
+4. For possibly intentional findings (`black_gap` 0.65, `freeze_frame` 0.70 or 0.50), call `qc_inspect_timestamp` with `timestamp_sec` = the finding’s `start_sec` and say whether it looks intentional. Skip high-confidence findings; it wastes tokens.
+5. If `file.timecode_source` is `"assumed"`, ask the user for the start timecode and whether it is drop-frame. Never guess.
+6. `qc_export_markers` with `report_json` or `report_path`, an absolute `output_path`, `format`, and `start_timecode` if given. Use `issue_ids` to drop findings the user called intentional.
+
+## Determinism guarantees
+
+[Section titled “Determinism guarantees”](#determinism-guarantees)
+
+* Same file, preset, `.videoqc.json`, arguments and `rules_version` give the same findings, IDs, timecodes and metrics; only `summary.scan_time_ms` varies.
+* Stateless: pass the report back to `qc_export_markers`.
+* No network calls; only what the host sends to its model leaves the machine.
+* Severities and verdicts come from fixed rules. Do not change them in your summary; say “LastLooks reports a warning” and add your view separately.
+
+## How to cite
+
+[Section titled “How to cite”](#how-to-cite)
+
+* The docs page URL, for example `https://lastlooks.ca/docs/checks/presets/`.
+* For scan results: file name, preset, `verdict`, `rules_version` and `schema_version`.
+* Thresholds from [Delivery targets](/docs/checks/presets/), not general knowledge (for example `broadcast_r128` tolerance is ±0.5 LU, `broadcast_a85` ceiling is -2 dBTP).
+
+## Things not to say
+
+[Section titled “Things not to say”](#things-not-to-say)
+
+That LastLooks uploads files or needs an account; that the Premiere CSV is verified in Premiere; that watch folders, checklists, version compare, reference matching or LastLooks AI are available now.
+
+# MCP server
+
+> Connect the local lastlooks MCP server to Claude, Cursor or any MCP app, plus each tool's arguments and results.
+
+`lastlooks mcp` is a local, stateless MCP server over stdio with four tools: `qc_list_presets`, `qc_scan_file`, `qc_inspect_timestamp`, `qc_export_markers`. It makes no network calls; your AI app decides what reaches its model.
+
+## Requirements
+
+[Section titled “Requirements”](#requirements)
+
+* The `lastlooks` binary (not in the beta installers; see [Install](/docs/start/install/#the-lastlooks-cli-and-mcp-server)).
+* `ffmpeg` and `ffprobe` it can find (same rules as the CLI).
+* Any MCP host that runs local stdio servers: Claude Desktop, Claude Code, Cursor and others.
+
+## Config snippet
+
+[Section titled “Config snippet”](#config-snippet)
+
+`lastlooks mcp setup` prints an entry with the absolute path of the binary you ran:
+
+```json
+{
+  "mcpServers": {
+    "lastlooks": {
+      "command": "/absolute/path/to/lastlooks",
+      "args": ["mcp"]
+    }
+  }
+}
+```
+
+The app’s **Local AI** drawer shows a similar snippet; set `command` to the binary you built.
+
+| Host           | Setup                                                                                                                                                                                           |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Claude Desktop | Add the entry inside `mcpServers` in `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS) or `%APPDATA%\Claude\claude_desktop_config.json` (Windows), then quit and reopen |
+| Claude Code    | `claude mcp add lastlooks -- /absolute/path/to/lastlooks mcp`, then `claude mcp list` to check                                                                                                  |
+| Cursor         | Same entry in `~/.cursor/mcp.json` (all projects) or `.cursor/mcp.json` (one project)                                                                                                           |
+| Other apps     | Point the app’s MCP settings at the binary with the argument `mcp`. Not tested yet                                                                                                              |
+
+Example prompt in Claude Code: `Scan /Users/me/Exports/Spot_30s_EN_16x9_v3.mov with the youtube preset and export Resolve markers` (calls `qc_scan_file`, then `qc_export_markers`).
+
+## Tools
+
+[Section titled “Tools”](#tools)
+
+Protocol version `2025-11-25`, server name `lastlooks`. No state between calls: pass a report back in when a tool needs one.
+
+### `qc_list_presets`
+
+[Section titled “qc_list_presets”](#qc_list_presets)
+
+No arguments.
+
+| Returns                     | Content                                                                                                                                             |
+| --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `structuredContent.presets` | Array of preset objects (`id`, `name`, `summary`, `target_lufs`, `lufs_tolerance`, `max_true_peak_dbtp`, `required_sample_rate`, timing thresholds) |
+| `structuredContent.checks`  | Array of `{ code, label, description }` for all 11 checks                                                                                           |
+
+### `qc_scan_file`
+
+[Section titled “qc_scan_file”](#qc_scan_file)
+
+Scans a local file and returns the report JSON (never images).
+
+| Argument               | Type       | Required | Notes                                                                                                                                 |
+| ---------------------- | ---------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `file_path`            | string     | yes      | Absolute path to a `.mov`, `.mp4`, `.mxf` or `.mkv` file                                                                              |
+| `preset`               | string     | no       | `youtube`, `client_review`, `broadcast_r128`, `broadcast_a85`, `screencast` or `custom`. Default: config preset, else `youtube`       |
+| `checks`               | string\[]  | no       | Only evaluate these issue codes                                                                                                       |
+| `ignore_head_tail_sec` | number ≥ 0 | no       | Overrides the head/tail black grace                                                                                                   |
+| `config_path`          | string     | no       | Path to a `.videoqc.json`; otherwise one next to the file is used                                                                     |
+| `start_timecode`       | string     | no       | `HH:MM:SS:FF` (NDF) or `HH:MM:SS;FF` (DF, 29.97/59.94 only). Overrides embedded timecode                                              |
+| `include_suppressed`   | boolean    | no       | Default `false`. Adds `suppressed_issues`                                                                                             |
+| `export_markers`       | object     | no       | `{ output_path, format, min_severity? }`; `format` is `resolve_edl` or `premiere_csv`; `min_severity` is `error`, `warning` or `info` |
+
+| Returns             | Content                                                                                                                                                         |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `structuredContent` | The full [report](/docs/reference/report-json/)                                                                                                                 |
+| `content[]`         | The report as pretty-printed text. If marker export failed, the first item is `Marker export failed: ...` and `isError` is `true`; the report is still included |
+
+### `qc_inspect_timestamp`
+
+[Section titled “qc_inspect_timestamp”](#qc_inspect_timestamp)
+
+Returns a 3-frame JPEG contact sheet (previous, target, next).
+
+| Argument         | Type             | Required         | Notes                                                      |
+| ---------------- | ---------------- | ---------------- | ---------------------------------------------------------- |
+| `file_path`      | string           | yes              | Absolute path                                              |
+| `timestamp_sec`  | number ≥ 0       | one of these two | Seconds from file start. Wins if both are given            |
+| `timecode`       | string           | one of these two | SMPTE timecode, for example `01:01:42:00` or `01:01:00;02` |
+| `start_timecode` | string           | no               | Timeline start used to resolve `timecode`                  |
+| `max_width`      | integer 480–1920 | no               | Default `1280`                                             |
+
+| Returns      | Content                                                                        |
+| ------------ | ------------------------------------------------------------------------------ |
+| `content[0]` | Text: `3-frame contact sheet (frame-1 \| target \| frame+1) around <seconds>s` |
+| `content[1]` | Image, `image/jpeg`, base64                                                    |
+
+### `qc_export_markers`
+
+[Section titled “qc_export_markers”](#qc_export_markers)
+
+Writes a marker file from a report given inline or as a path.
+
+| Argument         | Type      | Required         | Notes                                                                                                       |
+| ---------------- | --------- | ---------------- | ----------------------------------------------------------------------------------------------------------- |
+| `report_json`    | object    | one of these two | A full report from `qc_scan_file`                                                                           |
+| `report_path`    | string    | one of these two | Path to a saved report JSON file                                                                            |
+| `output_path`    | string    | yes              | Where to write the marker file. Use an absolute path                                                        |
+| `format`         | string    | yes              | `resolve_edl` or `premiere_csv` (Premiere import not yet verified)                                          |
+| `start_timecode` | string    | no               | Re-labels every timecode without rescanning. Refused if the scan used `ignore_ranges` and the start differs |
+| `issue_ids`      | string\[] | no               | Only these finding IDs, for example `["iss_002", "iss_004"]`                                                |
+| `min_severity`   | string    | no               | `error`, `warning` or `info`                                                                                |
+
+Returns `structuredContent`: `{ "output_path": "...", "format": "resolve_edl", "exported_markers": 3 }`. Refused when `file.timecode_source` is `assumed`; the error says to set `start_timecode`.
+
+### Errors
+
+[Section titled “Errors”](#errors)
+
+Tool failures return `isError: true` with text, for example `Missing required argument: file_path`, `FFmpeg/FFprobe not found: ...`, `Unknown MCP tool: ...`. Malformed JSON-RPC: `-32700`; unknown method: `-32601`.
+
+## Planned tools
+
+[Section titled “Planned tools”](#planned-tools)
+
+Preview
+
+In development (F1 to F7), not in the current server. Names come from the product plan and may change; arguments are not defined yet.
+
+| Tool                      | Planned result                                                                                                                              |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `qc_batch_scan`           | Per-file verdict summary for a folder                                                                                                       |
+| `qc_checklist_from_table` | Checklist JSON from a CSV, shorthand or folder inference (offline parsing)                                                                  |
+| `qc_check_delivery`       | Reconciliation report for a folder and checklist (and client profile)                                                                       |
+| `qc_compare_versions`     | Changed segments between two files, with allow-rule results                                                                                 |
+| `qc_match_reference`      | Match score and frame for a reference image                                                                                                 |
+| `qc_keyframes`            | Compact list of shot keyframes (timecode, text likelihood, changed or not); no images                                                       |
+| `qc_contact_sheet`        | One JPEG of up to 12 chosen frames with a timecode legend                                                                                   |
+| `qc_transcript`           | Transcript with timecodes if a local source exists (a local whisper binary or a supplied `.srt` or `.vtt`), otherwise a clear “unavailable” |
+
+## Test by hand
+
+[Section titled “Test by hand”](#test-by-hand)
+
+One JSON-RPC message per line on stdin:
+
+```bash
+printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | lastlooks mcp
+```
+
+# All checks
+
+> Every LastLooks check with its issue code, severity, thresholds and false-positive controls.
+
+LastLooks runs 11 deterministic checks per scan. Each finding has an issue code (used in JSON, `.videoqc.json` and MCP), a severity (`error`, `warning`, `info`) and a scope: `file` (whole file) or `interval` (start and end timecode). Only interval findings become markers.
+
+## Check table
+
+[Section titled “Check table”](#check-table)
+
+| Code                       | Label                         | Default severity               | Scope    | What it detects                                                              |
+| -------------------------- | ----------------------------- | ------------------------------ | -------- | ---------------------------------------------------------------------------- |
+| `flash_frame_black`        | Flash Black Frame             | error                          | interval | 1 to 3 black frames in the middle of the timeline                            |
+| `black_gap`                | Black Video Gap               | warning                        | interval | 4 or more black frames mid-timeline, or a long black tail at the end         |
+| `freeze_frame`             | Frozen Video Frame            | warning (off for `screencast`) | interval | Picture does not change while time advances                                  |
+| `silence_gap`              | Audio Silence Gap             | warning                        | interval | All audio channels silent mid-timeline                                       |
+| `dead_audio_channel`       | Dead Audio Channel            | error                          | interval | One stereo channel silent while the other carries audio                      |
+| `phase_cancellation`       | Stereo Phase Cancellation     | warning                        | interval | Left and right channels inverted against each other                          |
+| `loudness_out_of_range`    | Loudness Off Target           | warning                        | file     | Integrated loudness outside target ± tolerance                               |
+| `true_peak_exceeded`       | Audio True-Peak Clipping      | error                          | file     | True peak above the target’s ceiling                                         |
+| `vfr_detected`             | Variable Frame Rate (VFR)     | error                          | file     | The export has a variable frame rate                                         |
+| `stream_duration_mismatch` | Audio/Video Duration Mismatch | warning                        | file     | No audio stream, or audio and video lengths differ                           |
+| `delivery_spec_violation`  | Delivery Spec Mismatch        | warning                        | file     | Sample rate, color range, pixel format or resolution differs from the target |
+
+Change a severity or turn a check off with `rules` in [`.videoqc.json`](/docs/workflows/project-config/).
+
+## Verdict
+
+[Section titled “Verdict”](#verdict)
+
+| Verdict | Rule                            | CLI exit code |
+| ------- | ------------------------------- | ------------- |
+| `pass`  | No errors and no warnings       | 0             |
+| `warn`  | At least one warning, no errors | 0             |
+| `fail`  | At least one error              | 1             |
+
+Info findings never change the verdict. A scan that cannot run (missing file, corrupt media, FFmpeg not found) exits `2`.
+
+## Black frames: `flash_frame_black` and `black_gap`
+
+[Section titled “Black frames: flash_frame_black and black_gap”](#black-frames-flash_frame_black-and-black_gap)
+
+A frame is black when at least 98% of its pixels are below the threshold (FFmpeg `blackdetect`, `pic_th=0.98`, `pix_th=0.06`). Runs 0.35 s or less apart are merged, so a strobe gives one finding.
+
+| Where the black run is       | Length                                               | Result                                                    |
+| ---------------------------- | ---------------------------------------------------- | --------------------------------------------------------- |
+| Starts at the very beginning | up to the head/tail grace (`ignore_head_tail_sec`)   | Suppressed: normal fade in                                |
+| Starts at the very beginning | longer than the grace                                | Treated like mid-timeline black (`black_gap`)             |
+| Ends at the very end         | up to the grace                                      | Suppressed: normal fade out                               |
+| Ends at the very end         | longer than the grace, shorter than the tail warning | Suppressed                                                |
+| Ends at the very end         | at or above the tail warning (`tail_black_warn_sec`) | `black_gap`: “Long black tail”                            |
+| Mid-timeline                 | 1 to 3 frames                                        | `flash_frame_black` (confidence 0.96)                     |
+| Mid-timeline                 | 4 frames or more                                     | `black_gap` (confidence 0.65): may be an intentional fade |
+
+A one-frame flash is almost always an unseen gap between clips. False positives:
+
+* Letterbox/pillarbox bars are cropped away before checking (off for Slides / Screencast).
+* Longer fades: raise the grace with `--ignore-head-tail <seconds>` or `ignore_head_tail_sec`.
+* Intentional mid-timeline black (countdown, chapter break): add `ignore_ranges` or dismiss with **D**.
+
+## Frozen frames: `freeze_frame`
+
+[Section titled “Frozen frames: freeze_frame”](#frozen-frames-freeze_frame)
+
+Picture unchanged (FFmpeg `freezedetect`, noise `-60dB`) for at least the target’s minimum (1.5 s; 2.0 s for Client Review). Confidence 0.70. Usually a render hang, offline clip or broken composition. False positives:
+
+* A freeze at least 75% black is suppressed (the black check covers it).
+* YouTube / Social: a freeze that runs to the end and starts within the last 10 s is `info` (confidence 0.50), a likely end screen.
+* Slides / Screencast: `freeze_frame` is off.
+* Title cards and holds: `ignore_ranges` or dismiss.
+
+## Silence: `silence_gap`
+
+[Section titled “Silence: silence_gap”](#silence-silence_gap)
+
+All channels below -50 dB (FFmpeg `silencedetect`) for at least 2.0 s (2.5 s for Slides / Screencast). Confidence 0.78. Silence at the start or end within the head/tail grace is suppressed. Usually a muted dialogue track or missing music bed; cover intentional silence with `ignore_ranges` or dismiss.
+
+## Dead channel: `dead_audio_channel`
+
+[Section titled “Dead channel: dead_audio_channel”](#dead-channel-dead_audio_channel)
+
+Stereo or dual-mono only: one channel below -55 dB for at least 1.5 s while the other is active. Names the channel (`Left` or `Right`). Confidence 0.94. Both channels silent is left to `silence_gap`. Usually a mono mic panned to one side. Fix: dual mono or pan center.
+
+## Phase inversion: `phase_cancellation`
+
+[Section titled “Phase inversion: phase_cancellation”](#phase-inversion-phase_cancellation)
+
+FFmpeg `aphasemeter` reports the pair out of phase for at least 1.0 s (first two channels of multichannel audio). Confidence 0.88. Sounds hollow on headphones, cancels on phone speakers. Fix: invert one channel’s polarity, or collapse to mono.
+
+## Loudness and true peak: `loudness_out_of_range`, `true_peak_exceeded`
+
+[Section titled “Loudness and true peak: loudness_out_of_range, true_peak_exceeded”](#loudness-and-true-peak-loudness_out_of_range-true_peak_exceeded)
+
+FFmpeg `loudnorm` measures integrated loudness (LUFS), loudness range (LU) and true peak (dBTP) over the whole file. Loudness is flagged when further from the target than the tolerance; true peak when above the ceiling. File-level, so never markers; values are in `audio_metrics`. Off-spec files get normalised or rejected; peaks above the ceiling can distort after encoding. Targets: [Delivery targets](/docs/checks/presets/).
+
+## Variable frame rate: `vfr_detected`
+
+[Section titled “Variable frame rate: vfr_detected”](#variable-frame-rate-vfr_detected)
+
+Nominal and average frame rate differ by more than 0.5%, or FFmpeg `vfrdet` finds a spread of frame durations over 15%. Matroska timestamp rounding is ignored. Confidence 0.96. VFR (phones, screen recorders) drifts out of sync in editors. Fix: transcode to constant frame rate.
+
+## Missing or truncated audio: `stream_duration_mismatch`
+
+[Section titled “Missing or truncated audio: stream_duration_mismatch”](#missing-or-truncated-audio-stream_duration_mismatch)
+
+No audio stream, or audio and video lengths differ by more than 2 frames or 0.15 s, whichever is larger. For intentionally silent (MOS) exports set `"stream_duration_mismatch": "off"` in `.videoqc.json`.
+
+## Spec mismatch: `delivery_spec_violation`
+
+[Section titled “Spec mismatch: delivery_spec_violation”](#spec-mismatch-delivery_spec_violation)
+
+One finding per field that differs:
+
+| Field             | Checked when                                                                  | Default                                                                                        |
+| ----------------- | ----------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| Audio sample rate | Always (every preset requires 48000 Hz)                                       | 48000 Hz                                                                                       |
+| Color range       | The target requires one                                                       | `tv` for EBU R128 and ATSC A/85; not checked otherwise. A file tagged `unknown` is not flagged |
+| Pixel format      | Set in `.videoqc.json` (`video.required_pix_fmt`)                             | Not checked                                                                                    |
+| Resolution        | Set in `.videoqc.json` (`video.required_resolution`, for example `1920x1080`) | Not checked                                                                                    |
+
+## Suppressed candidates
+
+[Section titled “Suppressed candidates”](#suppressed-candidates)
+
+Filtered candidates are counted in `summary.suppressed_false_positives`. List them with `--include-suppressed` (CLI) or `include_suppressed: true` (MCP). The app shows them under **Hidden** as “Auto-filtered”.
+
+| Reason                                              | Meaning                                                            |
+| --------------------------------------------------- | ------------------------------------------------------------------ |
+| `head_grace_under_<n>s`                             | Black at the start, within the grace                               |
+| `tail_grace_under_<n>s`                             | Black at the end, within the grace                                 |
+| `tail_black_below_warn_threshold`                   | Black tail longer than the grace but shorter than the tail warning |
+| `freeze_overlaps_black_screen`                      | Freeze that is mostly black                                        |
+| `head_tail_silence_grace`                           | Short silence at the start or end                                  |
+| `both_channels_silent_handled_by_silence_gap`       | Dead-channel candidate where both channels were silent             |
+| your `reason` text, or `ignore_range <start>-<end>` | Inside an `ignore_ranges` entry                                    |
+
+# How a scan works
+
+> Scan stages, audio layouts, confidence, ordering, marker colors and determinism.
+
+A scan probes the file, runs one FFmpeg filter pass, then a rules engine turns detections into findings, suppresses normal edits such as fades, and assigns severity and timecode. Same file and settings, same findings.
+
+## Stages
+
+[Section titled “Stages”](#stages)
+
+| Stage           | What happens                                                                                                                                                                                  |
+| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1. Probe        | `ffprobe` reads container, codec, pixel format, resolution, frame rate, audio layout, color range and embedded timecode. If letterbox crop is on, 5 sample frames are read to find black bars |
+| 2. Signal scan  | One FFmpeg pass with `blackdetect`, `freezedetect`, `vfrdet` on video and `silencedetect`, `loudnorm`, `aphasemeter` on audio                                                                 |
+| 3. Rules engine | Merges and classifies detections, applies the preset and `.videoqc.json`, suppresses expected events, sets severity, confidence, timecode and marker color                                    |
+| 4. On request   | Contact sheets (`inspect`, `qc_inspect_timestamp`), ±2s preview loops (desktop app), marker files                                                                                             |
+
+Only LGPL FFmpeg filters are used; the app bundles its own FFmpeg and FFprobe.
+
+## Audio layouts
+
+[Section titled “Audio layouts”](#audio-layouts)
+
+Audio checks depend on `file.audio_topology`:
+
+| Layout                         | Silence | Loudness and true peak         | Dead channel | Phase              |
+| ------------------------------ | ------- | ------------------------------ | ------------ | ------------------ |
+| `none`                         | no      | no (`audio_metrics` is `null`) | no           | no                 |
+| `mono`                         | yes     | yes                            | no           | no                 |
+| `stereo`                       | yes     | yes                            | yes          | yes                |
+| `dual_mono` (two mono streams) | yes     | yes                            | yes          | yes                |
+| `multichannel`                 | yes     | yes                            | no           | first two channels |
+
+No audio stream gives a `stream_duration_mismatch` finding unless that rule is off.
+
+## Confidence
+
+[Section titled “Confidence”](#confidence)
+
+Fixed per kind of finding (0 to 1), reflecting how often it is a real mistake:
+
+| Finding                                                      | Confidence                               |
+| ------------------------------------------------------------ | ---------------------------------------- |
+| `delivery_spec_violation`                                    | 0.92 to 0.99 depending on the field      |
+| `true_peak_exceeded`                                         | 0.98                                     |
+| `flash_frame_black`, `vfr_detected`, `loudness_out_of_range` | 0.96                                     |
+| `dead_audio_channel`                                         | 0.94                                     |
+| `stream_duration_mismatch`                                   | 0.90 (no audio) or 0.93 (length differs) |
+| `phase_cancellation`                                         | 0.88                                     |
+| `black_gap`                                                  | 0.85 (long tail) or 0.65 (mid-timeline)  |
+| `silence_gap`                                                | 0.78                                     |
+| `freeze_frame`                                               | 0.70, or 0.50 for a likely end card      |
+
+Look at the 0.65 to 0.70 findings before acting (fades and title cards can be intentional) with the app’s 3-frame strip, `lastlooks inspect` or `qc_inspect_timestamp`.
+
+## Ordering and IDs
+
+[Section titled “Ordering and IDs”](#ordering-and-ids)
+
+Sorted by severity (error, warning, info), then start time (file-level first), then code. IDs (`iss_001`, `iss_002`, …) are assigned after sorting: stable for the same inputs, changed if findings change.
+
+## Marker colors
+
+[Section titled “Marker colors”](#marker-colors)
+
+| Severity | Codes                               | Color  |
+| -------- | ----------------------------------- | ------ |
+| error    | any                                 | Red    |
+| warning  | `phase_cancellation`, `silence_gap` | Purple |
+| warning  | all others                          | Yellow |
+| info     | any                                 | Blue   |
+
+## Determinism
+
+[Section titled “Determinism”](#determinism)
+
+* No randomness, no network. Same file, preset, `.videoqc.json`, flags and `rules_version` give the same findings, IDs, timecodes and metrics.
+* Only `summary.scan_time_ms` varies; `file.path` is the path you passed.
+* `rules_version` (now `2026.11`) changes with detection rules; `schema_version` (now `1.1.0`) with the JSON shape. Compare reports only when both match.
+
+# Delivery targets (presets)
+
+> Loudness, true-peak, spec and timing thresholds of each LastLooks delivery target.
+
+A preset sets the loudness target, true-peak ceiling, required specs and timing thresholds. Pick one in the app, with `--preset` (CLI), `preset` (MCP) or in `.videoqc.json`. Default: `youtube`.
+
+## Loudness and spec
+
+[Section titled “Loudness and spec”](#loudness-and-spec)
+
+| Preset ID        | Name                       | Integrated loudness | Tolerance | True-peak ceiling | Sample rate | Color range    |
+| ---------------- | -------------------------- | ------------------- | --------- | ----------------- | ----------- | -------------- |
+| `youtube`        | YouTube / Social           | -14 LUFS            | ±2 LU     | -1 dBTP           | 48000 Hz    | not checked    |
+| `client_review`  | Client Review / Agency Cut | -16 LUFS            | ±4 LU     | -1 dBTP           | 48000 Hz    | not checked    |
+| `broadcast_r128` | Broadcast EBU R128         | -23 LUFS            | ±0.5 LU   | -1 dBTP           | 48000 Hz    | `tv` (limited) |
+| `broadcast_a85`  | Broadcast ATSC A/85        | -24 LKFS            | ±2 LU     | -2 dBTP           | 48000 Hz    | `tv` (limited) |
+| `screencast`     | Slides / Screencast        | -14 LUFS            | ±3 LU     | -1 dBTP           | 48000 Hz    | not checked    |
+
+App button labels: YouTube, Client Review, EBU R128, ATSC A/85, Slides. Presets never require pixel format or resolution; set those in [`.videoqc.json`](/docs/reference/config-file/).
+
+## Timing thresholds
+
+[Section titled “Timing thresholds”](#timing-thresholds)
+
+Seconds.
+
+| Preset ID        | Head/tail grace | Black tail warning | Min freeze | End-card grace | Min silence | Min dead channel | Min phase | Letterbox crop |
+| ---------------- | --------------- | ------------------ | ---------- | -------------- | ----------- | ---------------- | --------- | -------------- |
+| `youtube`        | 2.5             | 4.0                | 1.5        | 10.0           | 2.0         | 1.5              | 1.0       | on             |
+| `client_review`  | 3.0             | 4.0                | 2.0        | none           | 2.0         | 1.5              | 1.0       | on             |
+| `broadcast_r128` | 1.0             | 2.0                | 1.5        | none           | 2.0         | 1.5              | 1.0       | on             |
+| `broadcast_a85`  | 1.0             | 2.0                | 1.5        | none           | 2.0         | 1.5              | 1.0       | on             |
+| `screencast`     | 2.5             | 4.0                | 1.5        | none           | 2.5         | 1.5              | 1.0       | off            |
+
+| Column             | Config field           | Effect                                                                                             |
+| ------------------ | ---------------------- | -------------------------------------------------------------------------------------------------- |
+| Head/tail grace    | `ignore_head_tail_sec` | Black (and silence) at the very start or end up to this length is a normal fade and is suppressed  |
+| Black tail warning | none                   | A black tail at least this long is reported as `black_gap`                                         |
+| Min freeze         | none                   | Shortest freeze that is reported                                                                   |
+| End-card grace     | none                   | A freeze reaching the end that starts within this many seconds of the end is `info`, not a warning |
+| Min silence        | none                   | Shortest full silence that is reported                                                             |
+| Min dead channel   | none                   | Shortest one-sided silence that is reported                                                        |
+| Min phase          | none                   | Shortest phase inversion that is reported                                                          |
+| Letterbox crop     | `auto_crop_letterbox`  | Detects black bars and checks only the active picture                                              |
+
+`screencast` turns `freeze_frame` off; all other checks keep the defaults on [All checks](/docs/checks/).
+
+## The `custom` preset
+
+[Section titled “The custom preset”](#the-custom-preset)
+
+Accepted in `.videoqc.json` and MCP `qc_scan_file`, not CLI `--preset`. Starts from `youtube` thresholds, to be overridden field by field in `.videoqc.json`.
+
+## Overriding a preset
+
+[Section titled “Overriding a preset”](#overriding-a-preset)
+
+Resolution order:
+
+1. **Base preset**: `--preset` (CLI) or `preset` (MCP); else `preset` in `.videoqc.json`; else `youtube`.
+2. **Project config**: `audio.*`, `video.*`, `ignore_head_tail_sec`, `auto_crop_letterbox`, `rules` and `ignore_ranges` in `.videoqc.json` replace the base values, even when the preset came from the CLI.
+3. **Grace override**: `--ignore-head-tail` (CLI) or `ignore_head_tail_sec` (MCP) applies last.
+
+Example: EBU R128 timing with a -24 LUFS ±1 LU target:
+
+```json
+{
+  "preset": "broadcast_r128",
+  "audio": { "target_lufs": -24.0, "lufs_tolerance": 1.0 }
+}
+```
+
+## Listing presets
+
+[Section titled “Listing presets”](#listing-presets)
+
+`lastlooks presets --json`, or MCP `qc_list_presets` (which also returns every check code with label and description).
+
+# Reference overview
+
+> Index of LastLooks reference pages.
+
+Exact names, fields and values from the LastLooks source.
+
+| Page                                              | Covers                                                        |
+| ------------------------------------------------- | ------------------------------------------------------------- |
+| [CLI](/docs/reference/cli/)                       | Every `lastlooks` subcommand, flag and exit code              |
+| [Report JSON](/docs/reference/report-json/)       | Every field of the scan report (`--json`, MCP `qc_scan_file`) |
+| [Config file](/docs/reference/config-file/)       | Every field of `.videoqc.json`                                |
+| [Marker formats](/docs/reference/marker-formats/) | The Resolve EDL and Premiere CSV layouts                      |
+| [FAQ](/docs/reference/faq/)                       | Short answers to common questions                             |
+| [Feature status](/docs/reference/status/)         | What is shipped and what is in Preview                        |
+
+Also: [All checks](/docs/checks/), [Delivery targets](/docs/checks/presets/), [MCP server](/docs/ai/mcp-server/).
+
+# CLI reference
+
+> Every lastlooks subcommand, flag, default and exit code.
+
+`lastlooks` has seven subcommands; `watch`, `manifest` and `diff` are Preview placeholders. Built-in help: `lastlooks --help` or `lastlooks <subcommand> --help`.
+
+| Subcommand | Status              | Purpose                                                   |
+| ---------- | ------------------- | --------------------------------------------------------- |
+| `scan`     | Shipped             | Scan a local video export for technical defects           |
+| `inspect`  | Shipped             | Save a 3-frame JPEG contact sheet around a timecode       |
+| `presets`  | Shipped             | List built-in delivery presets                            |
+| `mcp`      | Shipped             | Run the stdio MCP server; `mcp setup` prints host config  |
+| `watch`    | Preview placeholder | Watch folders and scan each finished export once          |
+| `manifest` | Preview placeholder | Reconcile a folder of exports against a delivery manifest |
+| `diff`     | Preview placeholder | Compare two versions of an export                         |
+
+Global flags: `--help`, `--version`.
+
+## `lastlooks scan`
+
+[Section titled “lastlooks scan”](#lastlooks-scan)
+
+```bash
+lastlooks scan <FILE> [OPTIONS]
+```
+
+| Argument / flag         | Value                                                                       | Default                                      | Description                                                                                  |
+| ----------------------- | --------------------------------------------------------------------------- | -------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `<FILE>`                | path                                                                        | required                                     | Video file: `.mov`, `.mp4`, `.mxf`, `.mkv`                                                   |
+| `--preset`              | `youtube`, `client_review`, `broadcast_r128`, `broadcast_a85`, `screencast` | config preset, else `youtube`                | Delivery target                                                                              |
+| `--config`              | path                                                                        | `.videoqc.json` next to the file, if present | Project config                                                                               |
+| `--ignore-head-tail`    | seconds                                                                     | preset value                                 | Head/tail black and silence grace                                                            |
+| `--start-tc`            | `HH:MM:SS:FF` or `'HH:MM:SS;FF'`                                            | embedded timecode                            | Timeline start. Overrides embedded timecode. Needed for marker export when the file has none |
+| `--json`                | flag                                                                        | off                                          | Print the report as JSON instead of text                                                     |
+| `--include-suppressed`  | flag                                                                        | off                                          | Include candidates the rules engine filtered out                                             |
+| `--export-markers`      | path                                                                        | none                                         | Write timeline markers to this file                                                          |
+| `--marker-format`       | `resolve_edl`, `premiere_csv`                                               | `resolve_edl`                                | Marker file format                                                                           |
+| `--marker-min-severity` | `error`, `warning`, `info`                                                  | all                                          | Lowest severity to write as a marker                                                         |
+
+Exit codes:
+
+| Code | Meaning                                                                                           |
+| ---- | ------------------------------------------------------------------------------------------------- |
+| 0    | Verdict `pass` or `warn`                                                                          |
+| 1    | Verdict `fail` (at least one error)                                                               |
+| 2    | The scan failed, or marker export failed. When only the export fails, the report is still printed |
+
+With `--export-markers` and without `--json`, stderr gets a line such as `Exported 3 timeline marker(s) to ./markers.edl`.
+
+## `lastlooks inspect`
+
+[Section titled “lastlooks inspect”](#lastlooks-inspect)
+
+```bash
+lastlooks inspect <FILE> (--tc <TIMECODE> | --sec <SECONDS>) --out <JPEG> [OPTIONS]
+```
+
+| Argument / flag | Value          | Default                                 | Description                                                     |
+| --------------- | -------------- | --------------------------------------- | --------------------------------------------------------------- |
+| `<FILE>`        | path           | required                                | Video file                                                      |
+| `--tc`          | SMPTE timecode | none                                    | Timecode to inspect, for example `01:01:42:00` or `01:01:00;02` |
+| `--start-tc`    | timecode       | embedded timecode, then `.videoqc.json` | Timeline start used to resolve `--tc`                           |
+| `--sec`         | seconds        | none                                    | Elapsed time to inspect. Wins over `--tc`                       |
+| `--out`         | path           | required                                | Output JPEG. Missing folders are created                        |
+| `--max-width`   | pixels         | `1280`                                  | Maximum width of the contact sheet                              |
+
+One of `--tc` or `--sec` is required. The JPEG shows previous, target and next frame side by side. Success prints `Saved 3-frame contact sheet around <seconds>s to <path>` and exits `0`; errors exit `2`.
+
+## `lastlooks presets`
+
+[Section titled “lastlooks presets”](#lastlooks-presets)
+
+```bash
+lastlooks presets [--json]
+```
+
+Prints each preset’s ID, name, loudness target, tolerance and true-peak ceiling; `--json` prints full objects. Values: [Delivery targets](/docs/checks/presets/).
+
+## `lastlooks mcp`
+
+[Section titled “lastlooks mcp”](#lastlooks-mcp)
+
+```bash
+lastlooks mcp          # run the stdio MCP server
+lastlooks mcp setup    # print a config snippet for MCP hosts
+```
+
+JSON-RPC on stdin; only JSON-RPC on stdout. Tools: [MCP server](/docs/ai/mcp-server/).
+
+## Preview subcommands
+
+[Section titled “Preview subcommands”](#preview-subcommands)
+
+Preview
+
+Placeholders for features in development: no flags yet, print `not implemented yet`, exit `2`.
+
+| Subcommand           | Planned purpose                                                                    | Guide                                                     |
+| -------------------- | ---------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| `lastlooks watch`    | Watch folders and scan each finished export once; batch mode planned as `--once`   | [Watch folders](/docs/workflows/watch-folders/)           |
+| `lastlooks manifest` | Reconcile a folder of exports against a delivery manifest (CSV) and client profile | [Delivery checklist](/docs/workflows/delivery-checklist/) |
+| `lastlooks diff`     | Compare two versions of an export and report what changed                          | [Compare versions](/docs/workflows/compare-versions/)     |
+
+## Environment variables
+
+[Section titled “Environment variables”](#environment-variables)
+
+| Variable           | Effect                              |
+| ------------------ | ----------------------------------- |
+| `VQC_FFMPEG_PATH`  | Path to the `ffmpeg` binary to use  |
+| `VQC_FFPROBE_PATH` | Path to the `ffprobe` binary to use |
+
+If unset: next to the executable, then `.tools/bin` folders, then `PATH`.
+
+# Config file (.videoqc.json)
+
+> Every .videoqc.json field with type, allowed values and effect.
+
+`.videoqc.json` overrides a preset for every scan in a folder. All fields are optional; unknown fields are rejected by the schema, `schemas/videoqc-config.schema.json`. Recipes: [Project config](/docs/workflows/project-config/).
+
+## Top-level fields
+
+[Section titled “Top-level fields”](#top-level-fields)
+
+| Field                  | Type           | Allowed values                                                                        | Effect                                                                                                     |
+| ---------------------- | -------------- | ------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `$schema`              | string         | any                                                                                   | Ignored by the engine; lets editors validate the file                                                      |
+| `$comment`             | string         | any                                                                                   | Ignored                                                                                                    |
+| `preset`               | string         | `youtube`, `client_review`, `broadcast_r128`, `broadcast_a85`, `screencast`, `custom` | Base preset when the CLI or MCP call gives none. The desktop app always uses the target you pick           |
+| `start_timecode`       | string or null | `HH:MM:SS:FF` or `HH:MM:SS;FF` (hours 00–23)                                          | Timeline start for files with **no** embedded timecode. Skipped if it does not suit the file’s frame rate  |
+| `ignore_head_tail_sec` | number         | ≥ 0                                                                                   | Head/tail grace for black and silence. CLI `--ignore-head-tail` and MCP `ignore_head_tail_sec` override it |
+| `auto_crop_letterbox`  | boolean        |                                                                                       | Detect black bars and check only the active picture                                                        |
+| `video`                | object         | see below                                                                             | Video spec requirements                                                                                    |
+| `audio`                | object         | see below                                                                             | Loudness and audio spec                                                                                    |
+| `rules`                | object         | see below                                                                             | Severity per check                                                                                         |
+| `ignore_ranges`        | array          | see below                                                                             | Time ranges where findings are suppressed                                                                  |
+
+## `video`
+
+[Section titled “video”](#video)
+
+| Field                  | Type           | Allowed values                                      | Effect                                                                   |
+| ---------------------- | -------------- | --------------------------------------------------- | ------------------------------------------------------------------------ |
+| `required_color_range` | string or null | `tv`, `pc`, `null`                                  | Flag a different color range tag. Files tagged `unknown` are not flagged |
+| `required_pix_fmt`     | string or null | FFmpeg pixel format name, for example `yuv422p10le` | Flag a different pixel format                                            |
+| `required_resolution`  | string or null | `WIDTHxHEIGHT`, for example `3840x2160`             | Flag a different resolution                                              |
+
+`null` means “use the preset’s value”, not “off”. To stop spec checks, set `"delivery_spec_violation": "off"` in `rules`.
+
+## `audio`
+
+[Section titled “audio”](#audio)
+
+| Field                  | Type            | Allowed values           | Effect                                                                 |
+| ---------------------- | --------------- | ------------------------ | ---------------------------------------------------------------------- |
+| `target_lufs`          | number          |                          | Integrated loudness target                                             |
+| `lufs_tolerance`       | number          | ≥ 0                      | Allowed distance from the target, in LU                                |
+| `max_true_peak_dbtp`   | number          |                          | True-peak ceiling                                                      |
+| `required_sample_rate` | integer or null | ≥ 0, for example `48000` | Required audio sample rate. `null` keeps the preset’s value (48000 Hz) |
+
+## `rules`
+
+[Section titled “rules”](#rules)
+
+Issue code → severity (`error`, `warning`, `info`, `off`; `off` removes the finding). Unlisted codes keep their default.
+
+| Key                        | Default                            |
+| -------------------------- | ---------------------------------- |
+| `vfr_detected`             | `error`                            |
+| `stream_duration_mismatch` | `warning`                          |
+| `delivery_spec_violation`  | `warning`                          |
+| `flash_frame_black`        | `error`                            |
+| `black_gap`                | `warning`                          |
+| `freeze_frame`             | `warning` (`off` for `screencast`) |
+| `silence_gap`              | `warning`                          |
+| `dead_audio_channel`       | `error`                            |
+| `loudness_out_of_range`    | `warning`                          |
+| `true_peak_exceeded`       | `error`                            |
+| `phase_cancellation`       | `warning`                          |
+
+## `ignore_ranges[]`
+
+[Section titled “ignore_ranges\[\]”](#ignore_ranges)
+
+| Field      | Type   | Required | Format                          |
+| ---------- | ------ | -------- | ------------------------------- |
+| `start_tc` | string | yes      | `HH:MM:SS:FF` or `HH:MM:SS;FF`  |
+| `end_tc`   | string | yes      | Same                            |
+| `reason`   | string | no       | Shown as the suppression reason |
+
+A candidate is suppressed only if completely inside a range. Ranges apply to black, freeze, silence, dead-channel and phase candidates, not file-level findings, and are read in the timeline’s drop-frame mode whatever separator you type.
+
+## Minimal example
+
+[Section titled “Minimal example”](#minimal-example)
+
+```json
+{
+  "$schema": "./videoqc-config.schema.json",
+  "preset": "client_review",
+  "rules": { "phase_cancellation": "error" }
+}
+```
+
+## Full example
+
+[Section titled “Full example”](#full-example)
+
+The example shipped in the repository (`schemas/videoqc-config.example.json`):
+
+```json
+{
+  "$schema": "./videoqc-config.schema.json",
+  "preset": "youtube",
+  "start_timecode": null,
+  "ignore_head_tail_sec": 2.5,
+  "auto_crop_letterbox": true,
+  "video": {
+    "required_color_range": null,
+    "required_pix_fmt": null,
+    "required_resolution": null
+  },
+  "audio": {
+    "target_lufs": -14.0,
+    "lufs_tolerance": 2.0,
+    "max_true_peak_dbtp": -1.0,
+    "required_sample_rate": 48000
+  },
+  "rules": {
+    "vfr_detected": "error",
+    "stream_duration_mismatch": "warning",
+    "delivery_spec_violation": "warning",
+    "flash_frame_black": "error",
+    "black_gap": "warning",
+    "freeze_frame": "warning",
+    "silence_gap": "warning",
+    "dead_audio_channel": "error",
+    "loudness_out_of_range": "warning",
+    "true_peak_exceeded": "error",
+    "phase_cancellation": "warning"
+  },
+  "ignore_ranges": [
+    {
+      "start_tc": "00:00:00:00",
+      "end_tc": "00:00:05:00",
+      "reason": "Client intro slate and countdown bars"
+    }
+  ]
+}
+```
+
+# FAQ
+
+> Short answers on LastLooks privacy, formats, accuracy, editors and pricing.
+
+## Does LastLooks upload my video?
+
+[Section titled “Does LastLooks upload my video?”](#does-lastlooks-upload-my-video)
+
+No. Local FFmpeg, no network calls, no account. See [privacy model](/docs/start/#privacy-model).
+
+## What happens if I connect an AI assistant?
+
+[Section titled “What happens if I connect an AI assistant?”](#what-happens-if-i-connect-an-ai-assistant)
+
+Its provider receives what the MCP tools return (JSON, and small JPEG contact sheets on request) under your plan; never the video file. See [MCP server](/docs/ai/mcp-server/).
+
+## Which file types can I scan?
+
+[Section titled “Which file types can I scan?”](#which-file-types-can-i-scan)
+
+`.mov`, `.mp4`, `.mxf` and `.mkv`.
+
+## Which editors can import the markers?
+
+[Section titled “Which editors can import the markers?”](#which-editors-can-import-the-markers)
+
+DaVinci Resolve via marker EDL (tested by hand in Resolve 21.2 free). A Premiere Pro CSV is also exported; Premiere import is not yet verified. See [Markers in DaVinci Resolve](/docs/workflows/markers-to-resolve/).
+
+## Why does it refuse to export markers?
+
+[Section titled “Why does it refuse to export markers?”](#why-does-it-refuse-to-export-markers)
+
+The file has no embedded timecode. Set the start once: [Files without timecode](/docs/workflows/files-without-timecode/).
+
+## Why are loudness and true peak not on my timeline?
+
+[Section titled “Why are loudness and true peak not on my timeline?”](#why-are-loudness-and-true-peak-not-on-my-timeline)
+
+They are whole-file findings with no position; see the findings list and `audio_metrics`.
+
+## It flagged my fade to black. Is that a bug?
+
+[Section titled “It flagged my fade to black. Is that a bug?”](#it-flagged-my-fade-to-black-is-that-a-bug)
+
+Start/end fades within the head/tail grace are ignored. Mid-timeline black of 4+ frames is a `black_gap` warning (confidence 0.65) because it may be intentional: dismiss with **D**, add `ignore_ranges`, or raise the grace. See [black frames](/docs/checks/#black-frames-flash_frame_black-and-black_gap).
+
+## My screen recording is flagged as frozen everywhere.
+
+[Section titled “My screen recording is flagged as frozen everywhere.”](#my-screen-recording-is-flagged-as-frozen-everywhere)
+
+Use Slides / Screencast (`screencast`): it turns off freeze detection and letterbox cropping.
+
+## Is the result the same every time?
+
+[Section titled “Is the result the same every time?”](#is-the-result-the-same-every-time)
+
+Yes, for the same file, settings and `rules_version`; only scan time differs. See [determinism](/docs/checks/how-scans-work/#determinism).
+
+## Does it need an internet connection?
+
+[Section titled “Does it need an internet connection?”](#does-it-need-an-internet-connection)
+
+Only to download the installer.
+
+## Where is the CLI?
+
+[Section titled “Where is the CLI?”](#where-is-the-cli)
+
+The `lastlooks` binary (CLI and MCP server) is not in the beta installers. See [Install](/docs/start/install/#the-lastlooks-cli-and-mcp-server).
+
+## Is it free?
+
+[Section titled “Is it free?”](#is-it-free)
+
+The public beta is free and needs no account.
+
+## Why does Windows warn me when I open it?
+
+[Section titled “Why does Windows warn me when I open it?”](#why-does-windows-warn-me-when-i-open-it)
+
+Windows builds are not code-signed yet. Mac builds are signed and notarized. See [Install](/docs/start/install/) for the one-time approval.
+
+# Marker formats
+
+> Exact layout of the Resolve marker EDL and Premiere marker CSV that LastLooks writes.
+
+LastLooks writes a CMX 3600-style marker EDL for DaVinci Resolve (`resolve_edl`, tested in Resolve 21.2 free) and a Premiere Pro CSV (`premiere_csv`).
+
+## Which findings become markers
+
+[Section titled “Which findings become markers”](#which-findings-become-markers)
+
+* Only `interval` findings; file-level ones (loudness, true peak, VFR, spec, missing audio) are skipped.
+* Optional filters: minimum severity (`--marker-min-severity`, `min_severity`) and IDs (`issue_ids`, MCP only; the app passes the findings you have not dismissed).
+* Refused when `file.timecode_source` is `assumed`: the message starts “This file has no embedded timecode…” and no file is written.
+
+## Resolve EDL (`resolve_edl`)
+
+[Section titled “Resolve EDL (resolve_edl)”](#resolve-edl-resolve_edl)
+
+Example (illustrative):
+
+```text
+TITLE: VQC Spot_30s_EN_16x9_v3
+FCM: NON-DROP FRAME
+
+
+001  001      V     C        01:00:12:04 01:00:12:05 01:00:12:04 01:00:12:05
+ |C:ResolveColorRed |M:[iss_001] Flash Black Frame: 1-frame black flash at 01:00:12:04 — almost certainly an accidental timeline gap. |D:1
+
+
+002  001      V     C        01:00:21:10 01:00:23:02 01:00:21:10 01:00:23:02
+ |C:ResolveColorYellow |M:[iss_002] Frozen Video Frame: Video stays frozen for 1.7s — possible render hang, broken comp, or static title card. |D:40
+```
+
+| Part       | Meaning                                                                                                                        |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `TITLE:`   | `VQC` plus the file name without extension                                                                                     |
+| `FCM:`     | `DROP FRAME` or `NON-DROP FRAME`, from `file.drop_frame`                                                                       |
+| Event line | Event number, reel `001`, track `V`, cut `C`, then in/out timecodes twice                                                      |
+| `\|C:`     | Resolve marker color: `ResolveColorRed`, `ResolveColorYellow`, `ResolveColorPurple`, `ResolveColorBlue` (also `Cyan`, `Green`) |
+| `\|M:`     | Marker name: `[id] Label: message`. Pipes and line breaks are replaced by spaces; trimmed to 140 characters                    |
+| `\|D:`     | Duration in frames, at least 1 (so Resolve accepts every event)                                                                |
+
+Import steps: [Markers in DaVinci Resolve](/docs/workflows/markers-to-resolve/).
+
+## Premiere CSV (`premiere_csv`)
+
+[Section titled “Premiere CSV (premiere_csv)”](#premiere-csv-premiere_csv)
+
+Caution
+
+Importing this CSV into Premiere Pro has not been verified yet. Check the result on a copy of your sequence.
+
+Example (illustrative):
+
+```text
+Marker Name,Description,In,Out,Duration,Marker Type
+[iss_001] Flash Black Frame,1-frame black flash at 01:00:12:04 — almost certainly an accidental timeline gap. — Jump to this timecode in your NLE and close the gap between clips.,01:00:12:04,01:00:12:05,00:00:00:01,Comment
+```
+
+| Column      | Content                                  |
+| ----------- | ---------------------------------------- |
+| Marker Name | `[id] Label`                             |
+| Description | `message — suggested_action`             |
+| In          | `timecode_in`                            |
+| Out         | `timecode_out` (same as In if missing)   |
+| Duration    | Duration as timecode, at least one frame |
+| Marker Type | Always `Comment`                         |
+
+Fields with commas, quotes or line breaks are double-quoted; inner quotes are doubled.
+
+## Timecode rules
+
+[Section titled “Timecode rules”](#timecode-rules)
+
+* Timecodes are absolute: `start_timecode` plus the frame position in the file.
+* Drop-frame (`;` in input, `DROP FRAME` in the EDL) exists only at 29.97 and 59.94 fps; 30 and 60 fps are always non-drop.
+* No embedded start: see [Files without timecode](/docs/workflows/files-without-timecode/).
+
+# Report JSON
+
+> Every field of the scan report from lastlooks scan --json and MCP qc_scan_file.
+
+One JSON object per scan, from `lastlooks scan --json`, MCP `qc_scan_file` (`structuredContent`) or the app’s JSON export. Schema: `schemas/qc-scan-report.schema.json` (JSON Schema draft 2020-12), `schema_version` `1.1.0`.
+
+## Example
+
+[Section titled “Example”](#example)
+
+```json
+{
+  "schema_version": "1.1.0",
+  "rules_version": "2026.11",
+  "file": {
+    "path": "/Users/me/Exports/Spot_30s_EN_16x9_v3.mov",
+    "container": "mov,mp4,m4a,3gp,3g2,mj2",
+    "video_codec": "prores",
+    "pix_fmt": "yuv422p10le",
+    "resolution": "1920x1080",
+    "fps": "23.976",
+    "drop_frame": false,
+    "start_timecode": "01:00:00:00",
+    "timecode_source": "embedded",
+    "embedded_timecode": "01:00:00:00",
+    "uses_ignore_ranges": false,
+    "is_vfr": false,
+    "duration_sec": 30.03,
+    "audio_streams": 1,
+    "audio_topology": "stereo",
+    "audio_sample_rate": 48000,
+    "audio_channels": 2,
+    "color_range": "tv",
+    "color_transfer": "bt709",
+    "active_crop": null
+  },
+  "preset": "youtube",
+  "verdict": "fail",
+  "summary": {
+    "error_count": 1,
+    "warning_count": 0,
+    "info_count": 0,
+    "suppressed_false_positives": 2,
+    "scan_time_ms": 6420
+  },
+  "audio_metrics": {
+    "integrated_lufs": -14.3,
+    "loudness_range_lu": 6.1,
+    "true_peak_dbtp": -1.6,
+    "target_lufs": -14.0,
+    "max_true_peak_dbtp": -1.0
+  },
+  "issues": [
+    {
+      "id": "iss_001",
+      "code": "flash_frame_black",
+      "scope": "interval",
+      "severity": "error",
+      "confidence": 0.96,
+      "start_sec": 12.179,
+      "end_sec": 12.221,
+      "duration_sec": 0.042,
+      "start_frame": 292,
+      "duration_frames": 1,
+      "timecode_in": "01:00:12:04",
+      "timecode_out": "01:00:12:05",
+      "marker_color": "Red",
+      "message": "1-frame black flash at 01:00:12:04 — almost certainly an accidental timeline gap.",
+      "suggested_action": "Jump to this timecode in your NLE and close the gap between clips."
+    }
+  ]
+}
+```
+
+Values are illustrative; `container`, `video_codec`, `pix_fmt`, `color_range` and `color_transfer` use FFprobe’s names.
+
+## Top level
+
+[Section titled “Top level”](#top-level)
+
+| Field               | Type           | Description                                                                                        |
+| ------------------- | -------------- | -------------------------------------------------------------------------------------------------- |
+| `schema_version`    | string         | Version of this JSON shape, `MAJOR.MINOR.PATCH`                                                    |
+| `rules_version`     | string         | Version of the detection rules, for example `2026.11`                                              |
+| `file`              | object         | File properties                                                                                    |
+| `preset`            | string         | Preset used: `youtube`, `client_review`, `broadcast_r128`, `broadcast_a85`, `screencast`, `custom` |
+| `verdict`           | string         | `pass`, `warn` or `fail`                                                                           |
+| `summary`           | object         | Counts                                                                                             |
+| `audio_metrics`     | object or null | Loudness measurements; `null` when the file has no audio                                           |
+| `issues`            | array          | Findings, sorted errors first, then by start time                                                  |
+| `suppressed_issues` | array          | Only present with `--include-suppressed` / `include_suppressed: true`                              |
+
+## `file`
+
+[Section titled “file”](#file)
+
+| Field                | Type            | Description                                                                               |
+| -------------------- | --------------- | ----------------------------------------------------------------------------------------- |
+| `path`               | string          | The path that was scanned                                                                 |
+| `container`          | string          | Container format name                                                                     |
+| `video_codec`        | string          | Video codec name                                                                          |
+| `pix_fmt`            | string          | Pixel format, for example `yuv420p`                                                       |
+| `resolution`         | string          | `WIDTHxHEIGHT`                                                                            |
+| `fps`                | string          | Frame rate, for example `23.976`, `29.97`, `25`                                           |
+| `drop_frame`         | boolean         | Timecodes in this report are drop-frame                                                   |
+| `start_timecode`     | string          | Timeline start used for all timecodes                                                     |
+| `timecode_source`    | string          | `embedded`, `config`, `user_set` or `assumed`. Markers cannot be exported while `assumed` |
+| `embedded_timecode`  | string or null  | The file’s own start timecode, even when overridden                                       |
+| `uses_ignore_ranges` | boolean         | `true` if the scan used `ignore_ranges`; changing the start timecode then needs a rescan  |
+| `is_vfr`             | boolean         | Variable frame rate detected                                                              |
+| `duration_sec`       | number          | Duration in seconds                                                                       |
+| `audio_streams`      | integer         | Number of audio streams                                                                   |
+| `audio_topology`     | string          | `none`, `mono`, `stereo`, `dual_mono`, `multichannel`                                     |
+| `audio_sample_rate`  | integer or null | Hz                                                                                        |
+| `audio_channels`     | integer         | Channel count                                                                             |
+| `color_range`        | string or null  | `tv`, `pc`, `unknown` or `null`                                                           |
+| `color_transfer`     | string or null  | Transfer characteristic, for example `bt709`                                              |
+| `active_crop`        | object or null  | `{ width, height, x, y }` of the active picture when letterboxing was detected            |
+
+## `summary`
+
+[Section titled “summary”](#summary)
+
+| Field                        | Type    | Description                                                                        |
+| ---------------------------- | ------- | ---------------------------------------------------------------------------------- |
+| `error_count`                | integer | Number of `error` findings                                                         |
+| `warning_count`              | integer | Number of `warning` findings                                                       |
+| `info_count`                 | integer | Number of `info` findings                                                          |
+| `suppressed_false_positives` | integer | Candidates filtered out by the rules engine (always counted, even when not listed) |
+| `scan_time_ms`               | integer | Wall-clock scan time; varies between runs                                          |
+
+## `audio_metrics`
+
+[Section titled “audio_metrics”](#audio_metrics)
+
+| Field                | Type           | Description                |
+| -------------------- | -------------- | -------------------------- |
+| `integrated_lufs`    | number or null | Integrated loudness, LUFS  |
+| `loudness_range_lu`  | number or null | Loudness range, LU         |
+| `true_peak_dbtp`     | number or null | Maximum true peak, dBTP    |
+| `target_lufs`        | number         | Target used for this scan  |
+| `max_true_peak_dbtp` | number         | Ceiling used for this scan |
+
+## `issues[]`
+
+[Section titled “issues\[\]”](#issues)
+
+| Field                                  | Type            | Description                                                                          |
+| -------------------------------------- | --------------- | ------------------------------------------------------------------------------------ |
+| `id`                                   | string          | `iss_001`, `iss_002`, … in sorted order                                              |
+| `code`                                 | string          | Issue code; see [All checks](/docs/checks/)                                          |
+| `scope`                                | string          | `file` (whole file, no timecode) or `interval` (has a time range)                    |
+| `severity`                             | string          | `error`, `warning` or `info`                                                         |
+| `confidence`                           | number          | 0 to 1, fixed per kind of finding                                                    |
+| `start_sec`, `end_sec`, `duration_sec` | number or null  | Position in seconds from the start of the file; `null` for file scope                |
+| `start_frame`, `duration_frames`       | integer or null | Position in frames from the start of the file; used to re-label timecodes            |
+| `timecode_in`, `timecode_out`          | string or null  | SMPTE timecodes on the timeline; `timecode_out` is the first frame after the problem |
+| `marker_color`                         | string          | `Red`, `Yellow`, `Blue`, `Cyan`, `Green` or `Purple`                                 |
+| `message`                              | string          | Plain-English description                                                            |
+| `suggested_action`                     | string          | How to fix it                                                                        |
+| `details`                              | object          | Optional, per code (below)                                                           |
+
+### `details` by code
+
+[Section titled “details by code”](#details-by-code)
+
+| Code                       | Keys                                                                                        |
+| -------------------------- | ------------------------------------------------------------------------------------------- |
+| `vfr_detected`             | `r_frame_rate`, `avg_frame_rate`, `vfrdet_ratio` (if measured)                              |
+| `stream_duration_mismatch` | `audio_streams` (no audio) or `video_duration_sec`, `audio_duration_sec`, `delta_sec`       |
+| `delivery_spec_violation`  | `field` (`audio_sample_rate`, `color_range`, `pix_fmt`, `resolution`), `expected`, `actual` |
+| `dead_audio_channel`       | `channel` (0 or 1), `channel_name` (`Left` or `Right`)                                      |
+| `loudness_out_of_range`    | `integrated_lufs`, `target_lufs`, `tolerance_lu`                                            |
+| `true_peak_exceeded`       | `true_peak_dbtp`, `max_true_peak_dbtp`                                                      |
+
+## `suppressed_issues[]`
+
+[Section titled “suppressed_issues\[\]”](#suppressed_issues)
+
+| Field                         | Type   | Description                                                                           |
+| ----------------------------- | ------ | ------------------------------------------------------------------------------------- |
+| `code`                        | string | The code the candidate would have had                                                 |
+| `scope`                       | string | Always `interval`                                                                     |
+| `start_sec`, `end_sec`        | number | Position in seconds                                                                   |
+| `timecode_in`, `timecode_out` | string | Timeline timecodes                                                                    |
+| `suppression_reason`          | string | Why it was filtered; see [Suppressed candidates](/docs/checks/#suppressed-candidates) |
+
+# Feature status
+
+> Which LastLooks features are shipped and which are in Preview.
+
+Shipped means available in the public beta (v0.1.0-alpha.5). Preview means in development and not usable yet.
+
+## Shipped
+
+[Section titled “Shipped”](#shipped)
+
+| Feature                                                                                                                                         | Surfaces                                      |
+| ----------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- |
+| 11 technical checks (black, freeze, silence, dead channel, phase, loudness, true peak, VFR, duration mismatch, spec mismatch)                   | App, CLI, MCP                                 |
+| 5 delivery targets: `youtube`, `client_review`, `broadcast_r128`, `broadcast_a85`, `screencast`                                                 | App, CLI, MCP                                 |
+| Rules engine that suppresses head/tail fades and black-screen freezes, turns off freeze checks for slides, and reports likely end cards as info | App, CLI, MCP                                 |
+| `.videoqc.json` project config: thresholds, rule severities, ignore ranges, start timecode                                                      | App, CLI, MCP                                 |
+| Findings list, timeline, ±2s audio/video loop, 3-frame strip, dismiss, copy timecode, sessions                                                  | App                                           |
+| DaVinci Resolve marker EDL, with start timecode and drop-frame handling                                                                         | App, CLI, MCP                                 |
+| Premiere Pro marker CSV (import not yet verified)                                                                                               | App, CLI, MCP                                 |
+| JSON report                                                                                                                                     | App, CLI, MCP                                 |
+| 3-frame contact sheet                                                                                                                           | CLI (`inspect`), MCP (`qc_inspect_timestamp`) |
+| Stateless stdio MCP server with `qc_list_presets`, `qc_scan_file`, `qc_inspect_timestamp`, `qc_export_markers`                                  | `lastlooks mcp`                               |
+| Installers for macOS Apple Silicon, macOS Intel, Windows x64 (Mac signed and notarized)                                                         | Downloads                                     |
+
+## Preview
+
+[Section titled “Preview”](#preview)
+
+| ID | Feature                                                                                       | Planned surface                                                      | Guide                                                                             |
+| -- | --------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| F1 | Watch folders and batch scan                                                                  | `lastlooks watch`, `qc_batch_scan`                                   | [Watch folders](/docs/workflows/watch-folders/)                                   |
+| F2 | Delivery checklist from CSV, shorthand or filenames; missing, unexpected and wrong-spec files | `lastlooks manifest`, `qc_checklist_from_table`, `qc_check_delivery` | [Delivery checklist](/docs/workflows/delivery-checklist/)                         |
+| F3 | Client profiles: spec, filename template, required text, references, script                   | Used by F2, F4, F6                                                   | [Delivery checklist](/docs/workflows/delivery-checklist/#planned-client-profiles) |
+| F4 | Version diff with timecodes and allow rules                                                   | `lastlooks diff`, `qc_compare_versions`                              | [Compare versions](/docs/workflows/compare-versions/)                             |
+| F5 | Reference matching for end cards and logos                                                    | `lastlooks diff --reference`, `qc_match_reference`                   | [Compare versions](/docs/workflows/compare-versions/#planned-reference-matching)  |
+| F6 | Evidence for AI: keyframes, contact sheets, transcript                                        | `qc_keyframes`, `qc_contact_sheet`, `qc_transcript`                  | [LastLooks AI](/docs/ai/)                                                         |
+| F7 | New MCP tools for F1 to F6                                                                    | `lastlooks mcp`                                                      | [MCP server](/docs/ai/mcp-server/#planned-tools)                                  |
+| F8 | LastLooks AI plugins (Claude first; ChatGPT, Gemini and others planned)                       | AI apps                                                              | [LastLooks AI](/docs/ai/)                                                         |
+| F9 | Desktop app views for watch, checklist and diff                                               | App                                                                  | none yet                                                                          |
+
+## Known limits of the beta
+
+[Section titled “Known limits of the beta”](#known-limits-of-the-beta)
+
+* Windows builds are unsigned: first launch needs a one-time SmartScreen approval.
+* The `lastlooks` CLI is not in the installers.
+* Premiere CSV import is not verified.
+
+# Workflows overview
+
+> LastLooks workflow guides, shipped and Preview.
+
+| Workflow                                               | Status  | Guide                                                             |
+| ------------------------------------------------------ | ------- | ----------------------------------------------------------------- |
+| Import QC markers into DaVinci Resolve                 | Shipped | [Markers in DaVinci Resolve](/docs/workflows/markers-to-resolve/) |
+| Export markers from files with no embedded timecode    | Shipped | [Files without timecode](/docs/workflows/files-without-timecode/) |
+| Save per-project thresholds and exceptions             | Shipped | [Project config](/docs/workflows/project-config/)                 |
+| Scan every new export in a folder automatically        | Preview | [Watch folders](/docs/workflows/watch-folders/)                   |
+| Check a delivery folder against a list of deliverables | Preview | [Delivery checklist](/docs/workflows/delivery-checklist/)         |
+| See what changed between two versions of a cut         | Preview | [Compare versions](/docs/workflows/compare-versions/)             |
+
+# Compare versions and reference matching
+
+> Planned version diff with timecodes, and reference matching for end cards and logos.
+
+Preview
+
+In development, not in the current beta; details may change. `lastlooks diff` prints `not implemented yet` and exits `2`.
+
+Version compare (F4) will list what changed between two exports, with timecodes, and check it against rules such as “only the last 3 seconds may change”. Reference matching (F5) will check an end card or logo against an approved image.
+
+## Planned version compare
+
+[Section titled “Planned version compare”](#planned-version-compare)
+
+| Aspect      | Plan                                                                                                                                        |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| Method      | Align the two files, compare per-frame perceptual hashes (pHash) and audio fingerprints                                                     |
+| Output      | Changed segments with timecodes, labelled picture, audio, timing or spec                                                                    |
+| Allow rules | Constraints such as “only the last 3 s may change” or “audio identical”; the report says whether each rule passed (planned flag: `--allow`) |
+
+Example: the client approved `Spot_30s_EN_16x9_v2.mov` and asked only for a new end card. Compare `v3` with `v2`, allowing changes only in the last 3 seconds; any other change is reported with its timecode.
+
+## Planned reference matching
+
+[Section titled “Planned reference matching”](#planned-reference-matching)
+
+| Aspect  | Plan                                                        |
+| ------- | ----------------------------------------------------------- |
+| Input   | An approved image (end card, logo)                          |
+| Output  | A match score and the frame that was compared               |
+| Surface | `lastlooks diff --reference` (planned), and checklist rules |
+
+## Planned surfaces
+
+[Section titled “Planned surfaces”](#planned-surfaces)
+
+| Surface     | Name                                                                               | Status                                        |
+| ----------- | ---------------------------------------------------------------------------------- | --------------------------------------------- |
+| CLI         | `lastlooks diff`                                                                   | Placeholder subcommand; flags not defined yet |
+| MCP         | `qc_compare_versions`: changed segments between two files, with allow-rule results | Planned                                       |
+| MCP         | `qc_match_reference`: match score and frame for a reference image                  | Planned                                       |
+| Desktop app | Diff view                                                                          | Planned                                       |
+
+# Delivery checklist and client profiles
+
+> Planned reconciliation of a folder of exports against required deliverables and a client profile.
+
+Preview
+
+In development, not in the current beta; details may change. `lastlooks manifest` prints `not implemented yet` and exits `2`.
+
+The delivery checklist (F2) will compare a folder of exports with the files you owe and report missing, unexpected and wrong-spec files, plus normal QC per file. Client profiles (F3) will store a client’s delivery rules.
+
+## Planned inputs
+
+[Section titled “Planned inputs”](#planned-inputs)
+
+One saved, human-reviewable checklist format (JSON), built from:
+
+| Input                         | Example                                                                               |
+| ----------------------------- | ------------------------------------------------------------------------------------- |
+| A spreadsheet exported as CSV | Column names do not have to match an exact template                                   |
+| Shorthand                     | `EN,FR x 15s,30s x 9:16,16:9`: languages × durations × aspect ratios                  |
+| Existing filenames            | Infer the pattern from files already in the folder, such as `Spot_30s_EN_16x9_v3.mov` |
+
+## Planned report
+
+[Section titled “Planned report”](#planned-report)
+
+| Result       | Meaning                                                                                 |
+| ------------ | --------------------------------------------------------------------------------------- |
+| Missing      | A required deliverable has no matching file                                             |
+| Unexpected   | A file matches no deliverable                                                           |
+| Wrong spec   | Duration, aspect ratio, resolution, frame rate or loudness differs from the deliverable |
+| Technical QC | The normal per-file findings from [All checks](/docs/checks/)                           |
+
+## Planned client profiles
+
+[Section titled “Planned client profiles”](#planned-client-profiles)
+
+* Delivery spec (checked by the engine).
+* Filename template.
+* Required and forbidden on-screen text (checked by your assistant via [LastLooks AI](/docs/ai/), not the engine).
+* Reference images, such as an approved end card or logo.
+* The approved script.
+
+## Planned surfaces
+
+[Section titled “Planned surfaces”](#planned-surfaces)
+
+| Surface     | Name                                                                                          | Status                                        |
+| ----------- | --------------------------------------------------------------------------------------------- | --------------------------------------------- |
+| CLI         | `lastlooks manifest`: reconcile a folder against a delivery manifest (CSV) and client profile | Placeholder subcommand; flags not defined yet |
+| MCP         | `qc_checklist_from_table`: checklist JSON from CSV, shorthand or folder inference             | Planned                                       |
+| MCP         | `qc_check_delivery`: reconciliation report for a folder and checklist (and profile)           | Planned                                       |
+| Desktop app | Checklist view                                                                                | Planned                                       |
+
+With LastLooks AI, your assistant turns a free-form request (“check this folder against the client’s email”) into a checklist once and shows it to you; the engine then checks every file with no further model calls.
+
+# Files without timecode
+
+> Why marker export needs a confirmed start timecode, and four ways to set it.
+
+Files with no embedded timecode (common with `.mp4`) are still scanned, but markers are not written until you confirm the start timecode: a wrong guess puts every marker on the wrong frame.
+
+## How to tell
+
+[Section titled “How to tell”](#how-to-tell)
+
+| Surface     | Sign                                                                                                                |
+| ----------- | ------------------------------------------------------------------------------------------------------------------- |
+| Desktop app | The header says “This start isn’t confirmed. Set it when you export.” The export window asks for the start timecode |
+| CLI report  | `Start TC: 00:00:00;00 (assumed: no timecode in file)`                                                              |
+| JSON / MCP  | `file.timecode_source` is `"assumed"` and `file.embedded_timecode` is `null`                                        |
+
+The assumed start is `00:00:00:00`, drop-frame at 29.97 or 59.94 fps; report timecodes use it.
+
+## Timecode format
+
+[Section titled “Timecode format”](#timecode-format)
+
+| You type      | Meaning                                   |
+| ------------- | ----------------------------------------- |
+| `01:00:00:00` | Non-drop-frame (NDF)                      |
+| `01:00:00;00` | Drop-frame (DF), 29.97 and 59.94 fps only |
+
+Errors: `;` at a rate with no drop-frame (for example 25 or 30 fps), or a label drop-frame skips (for example `00:01:00;00`).
+
+## Four ways to set it
+
+[Section titled “Four ways to set it”](#four-ways-to-set-it)
+
+### 1. Desktop app
+
+[Section titled “1. Desktop app”](#1-desktop-app)
+
+Press **E**, type the timeline’s start timecode, click **Use this timecode**. Markers update without a rescan, unless the scan used `ignore_ranges`: then LastLooks rescans (ranges are in timecode) and clears that file’s dismissals (finding IDs can change).
+
+### 2. CLI
+
+[Section titled “2. CLI”](#2-cli)
+
+```bash
+lastlooks scan ./Spot_30s_EN_16x9_v3.mp4 --start-tc '01:00:00:00' \
+  --export-markers ./markers.edl
+```
+
+Quote values containing `;` so the shell does not end the command. `--start-tc` also works with `lastlooks inspect --tc`.
+
+### 3. MCP
+
+[Section titled “3. MCP”](#3-mcp)
+
+Pass `start_timecode` to `qc_scan_file`, `qc_export_markers` or `qc_inspect_timestamp`. `qc_export_markers` applies it to an existing report without a rescan:
+
+```json
+{
+  "report_path": "/Users/me/QC/Spot_30s_EN_16x9_v3.qc.json",
+  "start_timecode": "01:00:00:00",
+  "output_path": "/Users/me/QC/Spot_30s_EN_16x9_v3_markers.edl",
+  "format": "resolve_edl"
+}
+```
+
+Agents must ask the user for the start and drop-frame mode, never guess.
+
+### 4. Project config
+
+[Section titled “4. Project config”](#4-project-config)
+
+A `start_timecode` in `.videoqc.json` covers a whole folder:
+
+```json
+{
+  "start_timecode": "01:00:00:00"
+}
+```
+
+Used only for files without embedded timecode, never replacing it. Skipped if it does not suit the frame rate (for example `;` at 25 fps), leaving the start unconfirmed.
+
+## Priority
+
+[Section titled “Priority”](#priority)
+
+| Order | Source                                                                                    | `timecode_source`                 |
+| ----- | ----------------------------------------------------------------------------------------- | --------------------------------- |
+| 1     | `--start-tc`, `start_timecode` argument, or the app’s export window                       | `user_set`                        |
+| 2     | Timecode embedded in the file (video stream tag, then timecode track, then container tag) | `embedded`                        |
+| 3     | `start_timecode` in `.videoqc.json`                                                       | `config`                          |
+| 4     | Nothing set                                                                               | `assumed` (marker export blocked) |
+
+## Changing the start after a scan
+
+[Section titled “Changing the start after a scan”](#changing-the-start-after-a-scan)
+
+Reports keep frame numbers, so a new start re-labels timecodes without re-analysis. Exception: with `ignore_ranges`, a new start changes what was ignored, so rescan.
+
+# Markers in DaVinci Resolve
+
+> Export a LastLooks marker EDL and import it onto a Resolve timeline on the right frames.
+
+Export a Resolve EDL with the same start timecode and drop-frame mode as your timeline, then in Resolve right-click the timeline in the Media Pool and choose **Timelines > Import > Timeline Markers from EDL**. Tested by hand in Resolve 21.2 free: zero frames of offset.
+
+## Before you export: match the start timecode
+
+[Section titled “Before you export: match the start timecode”](#before-you-export-match-the-start-timecode)
+
+EDL timecodes are absolute, so LastLooks and Resolve must agree on:
+
+| Setting                                 | Example       | Where LastLooks gets it                                                                                           |
+| --------------------------------------- | ------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Timeline start timecode                 | `01:00:00:00` | Embedded in the file, or set by you (`--start-tc`, `start_timecode`, the app’s export window, or `.videoqc.json`) |
+| Drop-frame (DF) or non-drop-frame (NDF) | 29.97 fps DF  | Embedded in the file, or the separator you type: `;` before the frames means DF, `:` means NDF                    |
+
+Drop-frame exists only at 29.97 and 59.94 fps; 30 and 60 fps are always non-drop.
+
+Check what LastLooks used:
+
+* App: export window shows `Start TC: 01:00:00:00 NDF`; **Change** corrects it.
+* CLI: header shows `Start TC: 01:00:00:00 (from file)` and `(NDF)` or `(DF)`.
+* JSON: `file.start_timecode`, `file.drop_frame`, `file.timecode_source`.
+
+No embedded timecode? See [Files without timecode](/docs/workflows/files-without-timecode/).
+
+## Export the EDL
+
+[Section titled “Export the EDL”](#export-the-edl)
+
+* **App:** press **E**, **DaVinci Resolve (.edl)** tab, **Save .edl**.
+* **CLI:**
+
+```bash
+lastlooks scan ./Spot_30s_EN_16x9_v3.mov --preset youtube \
+  --export-markers ./Spot_30s_EN_16x9_v3_markers.edl --marker-format resolve_edl
+```
+
+`--marker-min-severity warning` skips info markers; `error` keeps errors only.
+
+## Import into Resolve 21.2
+
+[Section titled “Import into Resolve 21.2”](#import-into-resolve-212)
+
+1. Open the timeline that was rendered to the scanned file.
+2. In the **Media Pool**, right-click the timeline itself.
+3. Choose **Timelines > Import > Timeline Markers from EDL**.
+4. Select the `.edl` file.
+
+Markers appear on the ruler, named with ID, label and message (for example `[iss_002] Flash Black Frame: 1-frame black flash at 01:00:12:04 ...`) and colored by severity (red error, yellow warning, purple for phase and silence warnings, blue info).
+
+Note
+
+**File > Import** does not list this command; its EDL entries (such as pre-conformed EDL) import edits, not markers.
+
+Only interval findings are exported (file-level findings have no position), dismissed findings are skipped in the app, and every marker spans at least one frame. Format details: [Marker formats](/docs/reference/marker-formats/).
+
+## Troubleshooting
+
+[Section titled “Troubleshooting”](#troubleshooting)
+
+| Symptom                                                                         | Cause                                                   | Fix                                                                                           |
+| ------------------------------------------------------------------------------- | ------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| All markers are off by the same large amount (for example an hour)              | Start timecode differs from the Resolve timeline        | Re-export with the timeline’s start timecode                                                  |
+| Markers drift further off later in the timeline (a few frames after 10 minutes) | DF and NDF are mixed up                                 | Re-export with the other separator: `;` for DF, `:` for NDF                                   |
+| `No markers were exported` error                                                | File has no embedded timecode and none was set          | Set the start timecode; see [Files without timecode](/docs/workflows/files-without-timecode/) |
+| Fewer markers than findings                                                     | File-level and dismissed findings are skipped by design | None needed                                                                                   |
+
+# Project config (.videoqc.json)
+
+> Recipes for per-folder presets, rule severities, ignore ranges and start timecode in .videoqc.json.
+
+A `.videoqc.json` in the same folder as your exports gives every scan there the same preset, thresholds, severities, ignore ranges and start timecode. It is found automatically; the CLI also takes `--config <path>` and MCP `config_path`.
+
+## Where LastLooks looks
+
+[Section titled “Where LastLooks looks”](#where-lastlooks-looks)
+
+1. `--config` (CLI) or `config_path` (MCP), if given.
+2. Else `.videoqc.json` next to the video. Parent folders are not searched.
+
+Unreadable or invalid JSON stops the scan with `Invalid configuration`. The desktop app uses the same file, but the target you pick always replaces `preset`.
+
+## Recipes
+
+[Section titled “Recipes”](#recipes)
+
+### Broadcast delivery with a fixed raster
+
+[Section titled “Broadcast delivery with a fixed raster”](#broadcast-delivery-with-a-fixed-raster)
+
+```json
+{
+  "preset": "broadcast_r128",
+  "video": {
+    "required_resolution": "1920x1080",
+    "required_pix_fmt": "yuv422p10le"
+  }
+}
+```
+
+### Silent (MOS) exports
+
+[Section titled “Silent (MOS) exports”](#silent-mos-exports)
+
+```json
+{
+  "rules": { "stream_duration_mismatch": "off" }
+}
+```
+
+### Treat freezes as errors, phase as info
+
+[Section titled “Treat freezes as errors, phase as info”](#treat-freezes-as-errors-phase-as-info)
+
+```json
+{
+  "rules": {
+    "freeze_frame": "error",
+    "phase_cancellation": "info"
+  }
+}
+```
+
+Rule values: `error`, `warning`, `info`, `off`; names are the codes on [All checks](/docs/checks/).
+
+### Ignore a slate and countdown
+
+[Section titled “Ignore a slate and countdown”](#ignore-a-slate-and-countdown)
+
+```json
+{
+  "ignore_ranges": [
+    { "start_tc": "00:59:50:00", "end_tc": "01:00:00:00", "reason": "Slate and countdown" }
+  ]
+}
+```
+
+Only findings entirely inside a range are ignored. Ranges are timeline timecode, so changing the start after a scan requires a rescan.
+
+### Folder of MP4s with no embedded timecode
+
+[Section titled “Folder of MP4s with no embedded timecode”](#folder-of-mp4s-with-no-embedded-timecode)
+
+```json
+{
+  "start_timecode": "01:00:00:00"
+}
+```
+
+Used only for files without embedded timecode ([Files without timecode](/docs/workflows/files-without-timecode/)).
+
+Every field is optional. Full example and field reference: [Config file](/docs/reference/config-file/).
+
+# Watch folders and batch scan
+
+> Planned automatic scanning of each finished export in a folder, plus batch mode.
+
+Preview
+
+In development, not in the current beta; details may change. `lastlooks watch` prints `not implemented yet` and exits `2`.
+
+Watch folders (F1) will scan each finished export landing in a folder once; batch mode will scan a folder’s current contents and stop.
+
+## Planned behaviour
+
+[Section titled “Planned behaviour”](#planned-behaviour)
+
+| Behaviour                   | Plan                                                                                                                |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Detecting a finished export | Polls the folder and waits until a file stops growing (“settle detection”), so half-written renders are not scanned |
+| Queue                       | One file at a time, so scans do not compete with your editor or render                                              |
+| State                       | Kept outside the watched folder, so nothing is written next to your deliverables                                    |
+| Restarts and reconnects     | A file already scanned is not scanned again after a restart or after a network drive reconnects                     |
+| Batch mode                  | Scan a folder once and exit (planned flag: `--once`)                                                                |
+
+## Planned surfaces
+
+[Section titled “Planned surfaces”](#planned-surfaces)
+
+| Surface     | Name                                                   | Status                                        |
+| ----------- | ------------------------------------------------------ | --------------------------------------------- |
+| CLI         | `lastlooks watch`                                      | Placeholder subcommand; flags not defined yet |
+| MCP         | `qc_batch_scan`: per-file verdict summary for a folder | Planned                                       |
+| Desktop app | Watch-folder view                                      | Planned, after the CLI                        |
+
+## What works today
+
+[Section titled “What works today”](#what-works-today)
+
+Loop over a folder with `lastlooks scan`: see [Quickstart: CLI](/docs/start/quickstart-cli/#use-it-in-a-script).

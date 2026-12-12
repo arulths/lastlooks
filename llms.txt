@@ -1,0 +1,71 @@
+# LastLooks
+
+> LastLooks is an offline pre-delivery QC tool for video editors. It scans a finished export (.mov/.mp4/.mxf/.mkv) for black flashes, frozen frames, dead or phase-inverted audio channels, true-peak clipping, loudness off target, VFR and spec mismatches, and exports frame-accurate NLE markers. Shipped today: a free desktop app (macOS, Windows), plus a `lastlooks` CLI and a local stdio MCP server (`lastlooks mcp`) that are built from source. LastLooks AI, a set of plugins for Claude, ChatGPT, Gemini and other assistants built on the same MCP server, is in development (Preview) and not available yet. LastLooks is model-agnostic: any MCP-capable AI app can use `lastlooks mcp`.
+
+- The engine makes no network calls. Reports are deterministic JSON (schema: https://lastlooks.ca/schemas/qc-scan-report.schema.json).
+- Current public beta: v0.1.0-alpha.5 for macOS (Apple Silicon and Intel) and Windows, free. Downloads: https://github.com/arulths/lastlooks/releases/latest
+- The installers contain only the desktop app (with FFmpeg/FFprobe). The `lastlooks` CLI and MCP server are not in the installers yet: build them from source (`cargo build --release -p vqc-cli`).
+- MCP: run `lastlooks mcp` (stdio). Tools: `qc_list_presets`, `qc_scan_file`, `qc_inspect_timestamp`, `qc_export_markers`. Claude Code: `claude mcp add lastlooks -- /absolute/path/to/lastlooks mcp`. Claude Desktop and Cursor: add `{"mcpServers":{"lastlooks":{"command":"/absolute/path/to/lastlooks","args":["mcp"]}}}` (or run `lastlooks mcp setup`). Details: https://lastlooks.ca/docs/ai/mcp-server.md
+- Markers: DaVinci Resolve EDL (tested by hand in Resolve 21.2). A Premiere Pro CSV is also written, but Premiere import is not yet verified.
+- Not available yet (**Preview**, in development): watch folders and batch scan, delivery checklists and client profiles, version compare, reference matching, AI evidence tools and new MCP tools, and LastLooks AI. The `lastlooks watch`, `manifest` and `diff` subcommands are placeholders that print `not implemented yet`. Pages about these start with a Preview notice; do not describe them as available. Status table: https://lastlooks.ca/docs/reference/status.md
+- Every docs page has a raw Markdown version: take the page URL, drop the trailing slash and add `.md` (https://lastlooks.ca/docs/start/ -> https://lastlooks.ca/docs/start.md; index pages use the folder name). The links below point at those Markdown files.
+
+## Start here
+
+- [Introduction](https://lastlooks.ca/docs/start.md): What LastLooks is, what is shipped versus Preview, and what data leaves your computer.
+- [Install](https://lastlooks.ca/docs/start/install.md): Download and open the LastLooks desktop app on macOS or Windows, and build the lastlooks CLI.
+- [Quickstart: desktop app](https://lastlooks.ca/docs/start/quickstart-app.md): Scan a video in the desktop app, review findings with the keyboard, and export markers.
+- [Quickstart: CLI](https://lastlooks.ca/docs/start/quickstart-cli.md): Scan, export markers, get JSON and inspect frames with the lastlooks CLI.
+
+## Checks
+
+- [All checks](https://lastlooks.ca/docs/checks.md): Every LastLooks check with its issue code, severity, thresholds and false-positive controls.
+- [Delivery targets (presets)](https://lastlooks.ca/docs/checks/presets.md): Loudness, true-peak, spec and timing thresholds of each LastLooks delivery target.
+- [How a scan works](https://lastlooks.ca/docs/checks/how-scans-work.md): Scan stages, audio layouts, confidence, ordering, marker colors and determinism.
+
+## Workflows
+
+- [Workflows overview](https://lastlooks.ca/docs/workflows.md): LastLooks workflow guides, shipped and Preview.
+- [Markers in DaVinci Resolve](https://lastlooks.ca/docs/workflows/markers-to-resolve.md): Export a LastLooks marker EDL and import it onto a Resolve timeline on the right frames.
+- [Files without timecode](https://lastlooks.ca/docs/workflows/files-without-timecode.md): Why marker export needs a confirmed start timecode, and four ways to set it.
+- [Project config (.videoqc.json)](https://lastlooks.ca/docs/workflows/project-config.md): Recipes for per-folder presets, rule severities, ignore ranges and start timecode in .videoqc.json.
+- [Watch folders and batch scan](https://lastlooks.ca/docs/workflows/watch-folders.md): Planned automatic scanning of each finished export in a folder, plus batch mode.
+- [Delivery checklist and client profiles](https://lastlooks.ca/docs/workflows/delivery-checklist.md): Planned reconciliation of a folder of exports against required deliverables and a client profile.
+- [Compare versions and reference matching](https://lastlooks.ca/docs/workflows/compare-versions.md): Planned version diff with timecodes, and reference matching for end cards and logos.
+
+## LastLooks AI and MCP
+
+- [LastLooks AI](https://lastlooks.ca/docs/ai.md): What the planned LastLooks AI plugins add, who decides what, and how privacy and tokens are handled.
+- [MCP server](https://lastlooks.ca/docs/ai/mcp-server.md): Connect the local lastlooks MCP server to Claude, Cursor or any MCP app, plus each tool's arguments and results.
+- [For AI agents](https://lastlooks.ca/docs/ai/for-ai-agents.md): Rules for LLM agents reading these docs or calling the LastLooks MCP tools.
+
+## Reference
+
+- [Reference overview](https://lastlooks.ca/docs/reference.md): Index of LastLooks reference pages.
+- [CLI reference](https://lastlooks.ca/docs/reference/cli.md): Every lastlooks subcommand, flag, default and exit code.
+- [Report JSON](https://lastlooks.ca/docs/reference/report-json.md): Every field of the scan report from lastlooks scan --json and MCP qc_scan_file.
+- [Config file (.videoqc.json)](https://lastlooks.ca/docs/reference/config-file.md): Every .videoqc.json field with type, allowed values and effect.
+- [Marker formats](https://lastlooks.ca/docs/reference/marker-formats.md): Exact layout of the Resolve marker EDL and Premiere marker CSV that LastLooks writes.
+- [FAQ](https://lastlooks.ca/docs/reference/faq.md): Short answers on LastLooks privacy, formats, accuracy, editors and pricing.
+- [Feature status](https://lastlooks.ca/docs/reference/status.md): Which LastLooks features are shipped and which are in Preview.
+
+## Documentation Sets
+
+- [Abridged documentation](https://lastlooks.ca/llms-small.txt): a compact version of the documentation for LastLooks, with non-essential content removed
+- [Complete documentation](https://lastlooks.ca/llms-full.txt): the full documentation for LastLooks
+- [Getting started](https://lastlooks.ca/_llms-txt/getting-started.txt): install LastLooks, run a first scan, read the results
+- [AI and MCP](https://lastlooks.ca/_llms-txt/ai-and-mcp.txt): the `lastlooks mcp` server, its tools, and LastLooks AI (plugins for Claude, ChatGPT, Gemini and others)
+- [Checks and reference](https://lastlooks.ca/_llms-txt/checks-and-reference.txt): what each check detects, presets and thresholds, CLI flags, report format
+
+## Notes
+
+- The complete documentation includes all content from the official documentation
+- The content is automatically generated from the same source as the official documentation
+
+## Optional
+
+- [Scan report JSON Schema](https://lastlooks.ca/schemas/qc-scan-report.schema.json): shape of `lastlooks scan --json` output and the `qc_scan_file` MCP result
+- [Project config JSON Schema](https://lastlooks.ca/schemas/videoqc-config.schema.json): project-level config and rule overrides
+- [Example project config](https://lastlooks.ca/schemas/videoqc-config.example.json)
+- [GitHub (releases and issues)](https://github.com/arulths/lastlooks): public repository with the website and desktop installers
+- [Sitemap](https://lastlooks.ca/sitemap-index.xml)

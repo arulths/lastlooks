@@ -1,0 +1,39 @@
+# LastLooks (https://lastlooks.ca): offline pre-delivery video QC for editors.
+#
+# Humans, search engines, AI crawlers and AI agents are all welcome.
+# For LLMs and agents, start at https://lastlooks.ca/llms.txt
+#   - Full docs in one file:  https://lastlooks.ca/llms-full.txt
+#   - Compact docs:           https://lastlooks.ca/llms-small.txt
+#   - Any docs page as Markdown: replace the trailing slash with .md
+#     (https://lastlooks.ca/docs/start/ -> https://lastlooks.ca/docs/start.md)
+#   - JSON Schemas:           https://lastlooks.ca/schemas/qc-scan-report.schema.json
+
+User-agent: *
+Allow: /
+
+# AI crawlers, assistants and agents: explicitly allowed.
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-User
+User-agent: Claude-SearchBot
+User-agent: anthropic-ai
+User-agent: claude-web
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: GoogleOther
+User-agent: Applebot
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: Amazonbot
+User-agent: meta-externalagent
+User-agent: Meta-ExternalFetcher
+User-agent: MistralAI-User
+User-agent: DuckAssistBot
+User-agent: cohere-ai
+User-agent: YouBot
+Allow: /
+
+Sitemap: https://lastlooks.ca/sitemap-index.xml
