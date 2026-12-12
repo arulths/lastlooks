@@ -1,0 +1,247 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar data-astro-cid-g5ptsecz><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Delivery targets (presets) | LastLooks Docs</title><link rel="canonical" href="https://lastlooks.ca/docs/checks/presets/"/><link rel="sitemap" href="/sitemap-index.xml"/><link rel="shortcut icon" href="/icon.png" type="image/png"/><meta name="generator" content="Astro v7.5.1"/><meta name="generator" content="Starlight v0.43.3"/><meta property="og:title" content="Delivery targets (presets)"/><meta property="og:type" content="article"/><meta property="og:url" content="https://lastlooks.ca/docs/checks/presets/"/><meta property="og:locale" content="en"/><meta property="og:description" content="Loudness, true-peak, spec and timing thresholds of each LastLooks delivery target."/><meta property="og:site_name" content="LastLooks Docs"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="Loudness, true-peak, spec and timing thresholds of each LastLooks delivery target."/><link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt"><link rel="alternate" type="text/markdown" title="Markdown source" href="/docs/checks/presets.md"><script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Delivery targets (presets)","description":"Loudness, true-peak, spec and timing thresholds of each LastLooks delivery target.","url":"https://lastlooks.ca/docs/checks/presets/","mainEntityOfPage":"https://lastlooks.ca/docs/checks/presets/","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://lastlooks.ca/#website","name":"LastLooks","url":"https://lastlooks.ca/"},"about":{"@type":"SoftwareApplication","@id":"https://lastlooks.ca/#software","name":"LastLooks"},"encoding":{"@type":"MediaObject","encodingFormat":"text/markdown","contentUrl":"https://lastlooks.ca/docs/checks/presets.md"}}</script><script>
+  document.documentElement.dataset.theme = "dark";
+</script><link rel="stylesheet" href="/_astro/print.C9eyqPGL.css" media="print"><link rel="stylesheet" href="/_astro/structured-data.UvcPE-4s.css"><link rel="stylesheet" href="/_astro/common.Cz383d8W.css"><script type="module" src="/_astro/page.cNngjUgL.js"></script></head><body data-astro-cid-g5ptsecz><a class="sl-skip-link" href="#_top" data-astro-cid-qb7clj6f>Skip to content</a><div class="page sl-flex" data-astro-cid-yntsjkba><header class="header" data-astro-cid-yntsjkba><div class="header" data-astro-cid-by6fddyj><div class="title-wrapper sl-flex" data-astro-cid-by6fddyj><a href="/" class="site-title sl-flex" data-astro-cid-6rvad3va><img alt src="/_astro/icon.BoMtWgn6.png" width="256" height="256" data-astro-cid-6rvad3va><span translate="no" data-astro-cid-6rvad3va>LastLooks Docs</span></a></div><div class="sl-flex print:hidden" data-astro-cid-by6fddyj><site-search data-translations="{&quot;placeholder&quot;:&quot;Search&quot;}" data-astro-cid-b5kgnn7o="true"><button data-open-modal disabled aria-label="Search" aria-keyshortcuts="Control+K" data-astro-cid-b5kgnn7o><svg data-astro-cid-b5kgnn7o="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg><span class="sl-hidden md:sl-block" aria-hidden="true" data-astro-cid-b5kgnn7o>Search</span><kbd class="sl-hidden md:sl-flex" style="display: none" data-astro-cid-b5kgnn7o><kbd data-astro-cid-b5kgnn7o>Ctrl</kbd><kbd data-astro-cid-b5kgnn7o>K</kbd></kbd></button><dialog style="padding: 0" aria-label="Search" data-astro-cid-b5kgnn7o><div class="dialog-frame sl-flex" data-astro-cid-b5kgnn7o><button data-close-modal class="sl-flex md:sl-hidden" data-astro-cid-b5kgnn7o>Cancel</button><div class="search-container" data-astro-cid-b5kgnn7o><div id="starlight__search" data-astro-cid-b5kgnn7o></div></div></div></dialog></site-search><script>
+	(() => {
+		const openBtn = document.querySelector('button[data-open-modal]');
+		const shortcut = openBtn?.querySelector('kbd');
+		if (!openBtn || !(shortcut instanceof HTMLElement)) return;
+		const platformKey = shortcut.querySelector('kbd');
+		if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+			platformKey.textContent = '⌘';
+			openBtn.setAttribute('aria-keyshortcuts', 'Meta+K');
+		}
+		shortcut.style.display = '';
+	})();
+</script><script type="module" src="/_astro/Search.astro_astro_type_script_index_0_lang.CIcUPm-U.js"></script></div><div class="sl-hidden md:sl-flex print:hidden right-group" data-astro-cid-by6fddyj><div class="sl-flex social-icons" data-astro-cid-by6fddyj><nav aria-label="Site" class="ll-site-links sl-flex" data-astro-cid-dsy7zfrk><a href="/" class="ll-site-link" data-astro-cid-dsy7zfrk>lastlooks.ca</a><a href="/#download" class="ll-site-link ll-site-link--primary" data-astro-cid-dsy7zfrk>Download</a></nav><a href="https://github.com/arulths/lastlooks" rel="me" class="sl-flex" data-astro-cid-n2mnl6yq><span class="sr-only" data-astro-cid-n2mnl6yq>GitHub</span><svg data-astro-cid-n2mnl6yq="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg></a></div><script type="module">var e=class extends HTMLElement{constructor(){super();let e=this.querySelector(`select`);e&&(e.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=e.currentTarget.value)}),window.addEventListener(`pageshow`,t=>{if(!t.persisted)return;let n=e.querySelector(`option[selected]`)?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}};customElements.define(`starlight-lang-select`,e);</script></div></div></header><nav class="sidebar print:hidden" aria-label="Main" data-astro-cid-yntsjkba><button popovertarget="starlight__sidebar" class="sl-menu-button sl-flex md:sl-hidden print:hidden" data-astro-cid-r2osgdlg><svg class="open-menu" data-astro-cid-r2osgdlg="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg><svg class="close-menu" data-astro-cid-r2osgdlg="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg><span class="sr-only" data-astro-cid-r2osgdlg>Menu</span></button><script type="module">var e=class extends HTMLElement{constructor(){super();let e=matchMedia(`(min-width: 50em)`),t=()=>{this.popover=e.matches?null:`auto`};t(),e.addEventListener(`change`,()=>t()),this.addEventListener(`toggle`,({newState:e})=>this.trapFocus(e===`open`))}trapFocus(e){document.querySelectorAll(`.main-frame, .sl-skip-link`).forEach(t=>{t.toggleAttribute(`inert`,e)})}};customElements.define(`sl-sidebar-pane`,e);</script><sl-sidebar-pane popover id="starlight__sidebar" class="sidebar-pane" data-astro-cid-yntsjkba="true"><div class="sidebar-content sl-flex" data-astro-cid-yntsjkba><sl-sidebar-state-persist data-hash="11zkulc" data-astro-cid-ipdry5cl="true"><script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script><ul class="top-level" data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Start here</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="0"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/docs/start/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Introduction</span></a></li><li data-astro-cid-rmhv4bp6><a href="/docs/start/install/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Install</span></a></li><li data-astro-cid-rmhv4bp6><a href="/docs/start/quickstart-app/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Quickstart: desktop app</span></a></li><li data-astro-cid-rmhv4bp6><a href="/docs/start/quickstart-cli/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Quickstart: CLI</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Checks</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="1"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/docs/checks/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>All checks</span></a></li><li data-astro-cid-rmhv4bp6><a href="/docs/checks/presets/" aria-current="page" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Delivery targets (presets)</span></a></li><li data-astro-cid-rmhv4bp6><a href="/docs/checks/how-scans-work/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>How a scan works</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Workflows</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="2"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/docs/workflows/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Workflows overview</span></a></li><li data-astro-cid-rmhv4bp6><a href="/docs/workflows/markers-to-resolve/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Markers in DaVinci Resolve</span></a></li><li data-astro-cid-rmhv4bp6><a href="/docs/workflows/files-without-timecode/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Files without timecode</span></a></li><li data-astro-cid-rmhv4bp6><a href="/docs/workflows/project-config/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Project config (.videoqc.json)</span></a></li><li data-astro-cid-rmhv4bp6><a href="/docs/workflows/watch-folders/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Watch folders and batch scan</span></a></li><li data-astro-cid-rmhv4bp6><a href="/docs/workflows/delivery-checklist/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Delivery checklist and client profiles</span></a></li><li data-astro-cid-rmhv4bp6><a href="/docs/workflows/compare-versions/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Compare versions and end-card check</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>LastLooks AI</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="3"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/docs/ai/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>LastLooks AI</span></a></li><li data-astro-cid-rmhv4bp6><a href="/docs/ai/mcp-server/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>MCP server</span></a></li><li data-astro-cid-rmhv4bp6><a href="/docs/ai/for-ai-agents/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>For AI agents</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Reference</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="4"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/docs/reference/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Reference overview</span></a></li><li data-astro-cid-rmhv4bp6><a href="/docs/reference/cli/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>CLI reference</span></a></li><li data-astro-cid-rmhv4bp6><a href="/docs/reference/report-json/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Report JSON</span></a></li><li data-astro-cid-rmhv4bp6><a href="/docs/reference/config-file/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Config file (.videoqc.json)</span></a></li><li data-astro-cid-rmhv4bp6><a href="/docs/reference/marker-formats/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Marker formats</span></a></li><li data-astro-cid-rmhv4bp6><a href="/docs/reference/faq/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>FAQ</span></a></li><li data-astro-cid-rmhv4bp6><a href="/docs/reference/status/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Feature status</span></a></li><li data-astro-cid-rmhv4bp6><a href="/changelog/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Changelog</span></a></li></ul></details></li></ul><script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script></sl-sidebar-state-persist><div class="md:sl-hidden"><div class="mobile-preferences sl-flex" data-astro-cid-p4azlveh><div class="social-icons" data-astro-cid-p4azlveh><nav aria-label="Site" class="ll-site-links sl-flex" data-astro-cid-dsy7zfrk><a href="/" class="ll-site-link" data-astro-cid-dsy7zfrk>lastlooks.ca</a><a href="/#download" class="ll-site-link ll-site-link--primary" data-astro-cid-dsy7zfrk>Download</a></nav><a href="https://github.com/arulths/lastlooks" rel="me" class="sl-flex" data-astro-cid-n2mnl6yq><span class="sr-only" data-astro-cid-n2mnl6yq>GitHub</span><svg data-astro-cid-n2mnl6yq="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg></a></div></div></div></div></sl-sidebar-pane></nav><div class="main-frame" data-astro-cid-yntsjkba><script type="module">var e=document.getElementById(`starlight__sidebar`),t=e?.querySelector(`sl-sidebar-state-persist`),n=`sl-sidebar-state`,r=()=>{let r=[],i=t?.dataset.hash||``;try{let e=sessionStorage.getItem(n),t=JSON.parse(e||`{}`);Array.isArray(t.open)&&t.hash===i&&(r=t.open)}catch{}return{hash:i,open:r,scroll:e?.scrollTop||0}},i=e=>{try{sessionStorage.setItem(n,JSON.stringify(e))}catch{}},a=()=>i(r()),o=(e,t)=>{let n=r();n.open[t]=e,i(n)};t?.addEventListener(`click`,e=>{if(!(e.target instanceof Element))return;let t=e.target.closest(`summary`)?.closest(`details`);if(!t)return;let n=t.querySelector(`sl-sidebar-restore`),r=parseInt(n?.dataset.index||``);isNaN(r)||o(!t.open,r)}),addEventListener(`visibilitychange`,()=>{document.visibilityState===`hidden`&&a()});</script><div class="lg:sl-flex" data-astro-cid-lrzkfocr><aside class="right-sidebar-container print:hidden" data-astro-cid-lrzkfocr><div class="right-sidebar" data-astro-cid-lrzkfocr><div class="lg:sl-hidden" data-astro-cid-qok35upx><mobile-starlight-toc data-min-h="2" data-max-h="3" data-astro-cid-66cqc7ze="true"><nav aria-labelledby="starlight__on-this-page--mobile" data-astro-cid-66cqc7ze><details id="starlight__mobile-toc" data-astro-cid-66cqc7ze><summary id="starlight__on-this-page--mobile" class="sl-flex" data-astro-cid-66cqc7ze><span class="toggle sl-flex" data-astro-cid-66cqc7ze>On this page<svg class="caret" data-astro-cid-66cqc7ze="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current" data-astro-cid-66cqc7ze></span></summary><div class="dropdown" data-astro-cid-66cqc7ze><ul class="isMobile" style="--depth: 0;" data-astro-cid-jugkfwgx><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#_top" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Overview</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#loudness-and-spec" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Loudness and spec</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#timing-thresholds" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Timing thresholds</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#the-custom-preset" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>The custom preset</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#overriding-a-preset" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Overriding a preset</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#listing-presets" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Listing presets</span></a></li></ul></div></details></nav></mobile-starlight-toc><script type="module" src="/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.C3fM4Kra.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block" data-astro-cid-qok35upx><div class="sl-container" data-astro-cid-qok35upx><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul style="--depth: 0;" data-astro-cid-jugkfwgx><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#_top" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Overview</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#loudness-and-spec" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Loudness and spec</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#timing-thresholds" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Timing thresholds</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#the-custom-preset" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>The custom preset</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#overriding-a-preset" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Overriding a preset</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#listing-presets" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Listing presets</span></a></li></ul></nav></starlight-toc><script type="module" src="/_astro/TableOfContents.astro_astro_type_script_index_0_lang.BpJaGz7G.js"></script></div></div></div></aside><div class="main-pane" data-astro-cid-lrzkfocr><main data-pagefind-body lang="en" dir="ltr" data-astro-cid-g5ptsecz><div class="content-panel" data-astro-cid-a7po4psb><div class="sl-container" data-astro-cid-a7po4psb><h1 id="_top" data-astro-cid-bebwqqxs>Delivery targets (presets)</h1><div class="ll-page-actions not-content" aria-label="Page source" data-astro-cid-o5cuzwyp><button type="button" class="ll-page-action" data-ll-copy-md="/docs/checks/presets.md" title="Copy this page as Markdown" data-astro-cid-o5cuzwyp><svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-o5cuzwyp><rect x="9" y="9" width="13" height="13" rx="2" data-astro-cid-o5cuzwyp></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" data-astro-cid-o5cuzwyp></path></svg><span data-ll-label data-astro-cid-o5cuzwyp>Copy page</span></button><a class="ll-page-action" href="/docs/checks/presets.md" type="text/markdown" title="Open the raw Markdown source of this page" data-astro-cid-o5cuzwyp><svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-o5cuzwyp><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" data-astro-cid-o5cuzwyp></path><path d="M14 2v6h6" data-astro-cid-o5cuzwyp></path></svg><span data-astro-cid-o5cuzwyp>View as Markdown</span></a></div><script type="module">async function e(e){let t=e.dataset.llCopyMd,n=e.querySelector(`[data-ll-label]`);if(!t||!n)return;let r=()=>fetch(t).then(e=>{if(!e.ok)throw Error(String(e.status));return e.text()}),i=e=>{n.textContent=e,setTimeout(()=>n.textContent=`Copy page`,1800)},a=r();a.catch(()=>{});try{if(typeof ClipboardItem<`u`&&navigator.clipboard?.write){let e=a.then(e=>new Blob([e],{type:`text/plain`}));await navigator.clipboard.write([new ClipboardItem({"text/plain":e})])}else await navigator.clipboard.writeText(await a);i(`Copied`)}catch{try{let e=document.createElement(`textarea`);e.value=await a,e.setAttribute(`readonly`,``),e.style.cssText=`position:fixed;top:0;left:0;opacity:0`,document.body.appendChild(e),e.select();let t=document.execCommand(`copy`);e.remove(),i(t?`Copied`:`Copy failed`)}catch{i(`Copy failed`)}}}document.addEventListener(`click`,t=>{let n=t.target?.closest(`[data-ll-copy-md]`);n&&e(n)});</script></div></div><div class="content-panel" data-astro-cid-a7po4psb><div class="sl-container" data-astro-cid-a7po4psb><div class="sl-markdown-content"><p>A preset sets the loudness target, true-peak ceiling, required specs and timing thresholds. Pick one in the app, with <code dir="auto">--preset</code> (CLI), <code dir="auto">preset</code> (MCP) or in <code dir="auto">.videoqc.json</code>. Default: <code dir="auto">youtube</code>.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="loudness-and-spec">Loudness and spec</h2><a class="sl-anchor-link" href="#loudness-and-spec"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Loudness and spec”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Preset ID</th>
+<th>Name</th>
+<th>Integrated loudness</th>
+<th>Tolerance</th>
+<th>True-peak ceiling</th>
+<th>Sample rate</th>
+<th>Color range</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">youtube</code></td>
+<td>YouTube / Social</td>
+<td>-14 LUFS</td>
+<td>±2 LU</td>
+<td>-1 dBTP</td>
+<td>48000 Hz</td>
+<td>not checked</td>
+</tr>
+<tr>
+<td><code dir="auto">client_review</code></td>
+<td>Client Review / Agency Cut</td>
+<td>-16 LUFS</td>
+<td>±4 LU</td>
+<td>-1 dBTP</td>
+<td>48000 Hz</td>
+<td>not checked</td>
+</tr>
+<tr>
+<td><code dir="auto">broadcast_r128</code></td>
+<td>Broadcast EBU R128</td>
+<td>-23 LUFS</td>
+<td>±0.5 LU</td>
+<td>-1 dBTP</td>
+<td>48000 Hz</td>
+<td><code dir="auto">tv</code> (limited)</td>
+</tr>
+<tr>
+<td><code dir="auto">broadcast_a85</code></td>
+<td>Broadcast ATSC A/85</td>
+<td>-24 LKFS</td>
+<td>±2 LU</td>
+<td>-2 dBTP</td>
+<td>48000 Hz</td>
+<td><code dir="auto">tv</code> (limited)</td>
+</tr>
+<tr>
+<td><code dir="auto">screencast</code></td>
+<td>Slides / Screencast</td>
+<td>-14 LUFS</td>
+<td>±3 LU</td>
+<td>-1 dBTP</td>
+<td>48000 Hz</td>
+<td>not checked</td>
+</tr>
+</tbody>
+</table>
+<p>App button labels: YouTube, Client Review, EBU R128, ATSC A/85, Slides. Presets never require pixel format or resolution; set those in <a href="/docs/reference/config-file/"><code dir="auto">.videoqc.json</code></a>.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="timing-thresholds">Timing thresholds</h2><a class="sl-anchor-link" href="#timing-thresholds"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Timing thresholds”</span></a></div>
+<p>Seconds.</p>
+<table>
+<thead>
+<tr>
+<th>Preset ID</th>
+<th>Head/tail grace</th>
+<th>Black tail warning</th>
+<th>Min freeze</th>
+<th>End-card grace</th>
+<th>Min silence</th>
+<th>Min dead channel</th>
+<th>Min phase</th>
+<th>Letterbox crop</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">youtube</code></td>
+<td>2.5</td>
+<td>4.0</td>
+<td>1.5</td>
+<td>10.0</td>
+<td>2.0</td>
+<td>1.5</td>
+<td>1.0</td>
+<td>on</td>
+</tr>
+<tr>
+<td><code dir="auto">client_review</code></td>
+<td>3.0</td>
+<td>4.0</td>
+<td>2.0</td>
+<td>none</td>
+<td>2.0</td>
+<td>1.5</td>
+<td>1.0</td>
+<td>on</td>
+</tr>
+<tr>
+<td><code dir="auto">broadcast_r128</code></td>
+<td>1.0</td>
+<td>2.0</td>
+<td>1.5</td>
+<td>none</td>
+<td>2.0</td>
+<td>1.5</td>
+<td>1.0</td>
+<td>on</td>
+</tr>
+<tr>
+<td><code dir="auto">broadcast_a85</code></td>
+<td>1.0</td>
+<td>2.0</td>
+<td>1.5</td>
+<td>none</td>
+<td>2.0</td>
+<td>1.5</td>
+<td>1.0</td>
+<td>on</td>
+</tr>
+<tr>
+<td><code dir="auto">screencast</code></td>
+<td>2.5</td>
+<td>4.0</td>
+<td>1.5</td>
+<td>none</td>
+<td>2.5</td>
+<td>1.5</td>
+<td>1.0</td>
+<td>off</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Config field</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Head/tail grace</td>
+<td><code dir="auto">ignore_head_tail_sec</code></td>
+<td>Black (and silence) at the very start or end up to this length is a normal fade and is suppressed</td>
+</tr>
+<tr>
+<td>Black tail warning</td>
+<td>none</td>
+<td>A black tail at least this long is reported as <code dir="auto">black_gap</code></td>
+</tr>
+<tr>
+<td>Min freeze</td>
+<td>none</td>
+<td>Shortest freeze that is reported</td>
+</tr>
+<tr>
+<td>End-card grace</td>
+<td>none</td>
+<td>A freeze reaching the end that starts within this many seconds of the end is <code dir="auto">info</code>, not a warning</td>
+</tr>
+<tr>
+<td>Min silence</td>
+<td>none</td>
+<td>Shortest full silence that is reported</td>
+</tr>
+<tr>
+<td>Min dead channel</td>
+<td>none</td>
+<td>Shortest one-sided silence that is reported</td>
+</tr>
+<tr>
+<td>Min phase</td>
+<td>none</td>
+<td>Shortest phase inversion that is reported</td>
+</tr>
+<tr>
+<td>Letterbox crop</td>
+<td><code dir="auto">auto_crop_letterbox</code></td>
+<td>Detects black bars and checks only the active picture</td>
+</tr>
+</tbody>
+</table>
+<p><code dir="auto">screencast</code> turns <code dir="auto">freeze_frame</code> off; all other checks keep the defaults on <a href="/docs/checks/">All checks</a>.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="the-custom-preset">The <code dir="auto">custom</code> preset</h2><a class="sl-anchor-link" href="#the-custom-preset"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “The custom preset”</span></a></div>
+<p>Accepted in <code dir="auto">.videoqc.json</code> and MCP <code dir="auto">qc_scan_file</code>, not CLI <code dir="auto">--preset</code>. Starts from <code dir="auto">youtube</code> thresholds, to be overridden field by field in <code dir="auto">.videoqc.json</code>.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="overriding-a-preset">Overriding a preset</h2><a class="sl-anchor-link" href="#overriding-a-preset"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Overriding a preset”</span></a></div>
+<p>Resolution order:</p>
+<ol>
+<li><strong>Base preset</strong>: <code dir="auto">--preset</code> (CLI) or <code dir="auto">preset</code> (MCP); else <code dir="auto">preset</code> in <code dir="auto">.videoqc.json</code>; else <code dir="auto">youtube</code>.</li>
+<li><strong>Project config</strong>: <code dir="auto">audio.*</code>, <code dir="auto">video.*</code>, <code dir="auto">ignore_head_tail_sec</code>, <code dir="auto">auto_crop_letterbox</code>, <code dir="auto">rules</code> and <code dir="auto">ignore_ranges</code> in <code dir="auto">.videoqc.json</code> replace the base values, even when the preset came from the CLI.</li>
+<li><strong>Grace override</strong>: <code dir="auto">--ignore-head-tail</code> (CLI) or <code dir="auto">ignore_head_tail_sec</code> (MCP) applies last.</li>
+</ol>
+<p>Example: EBU R128 timing with a -24 LUFS ±1 LU target:</p>
+<div class="expressive-code"><link rel="stylesheet" href="/_astro/ec.w36nc.css"><script type="module" src="/_astro/ec.0vx5m.js"></script><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="json"><code><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">{</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#096E72">"preset"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">broadcast_r128</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#096E72">"audio"</span><span style="--0:#D6DEEB;--1:#403F53">: { </span><span style="--0:#7FDBCA;--1:#096E72">"target_lufs"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#F78C6C;--1:#AA0982">-24.0</span><span style="--0:#D6DEEB;--1:#403F53">, </span><span style="--0:#7FDBCA;--1:#096E72">"lufs_tolerance"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#F78C6C;--1:#AA0982">1.0</span><span style="--0:#D6DEEB;--1:#403F53"> }</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">}</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="{  &quot;preset&quot;: &quot;broadcast_r128&quot;,  &quot;audio&quot;: { &quot;target_lufs&quot;: -24.0, &quot;lufs_tolerance&quot;: 1.0 }}"><div></div></button></div></figure></div>
+<div class="sl-heading-wrapper level-h2"><h2 id="listing-presets">Listing presets</h2><a class="sl-anchor-link" href="#listing-presets"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Listing presets”</span></a></div>
+<p><code dir="auto">lastlooks presets --json</code>, or MCP <code dir="auto">qc_list_presets</code> (which also returns every check code with label and description).</p>
+</div><footer class="sl-flex" data-astro-cid-ddtxxk7k><div class="meta sl-flex" data-astro-cid-ddtxxk7k></div><div class="pagination-links print:hidden" dir="ltr" data-astro-cid-b5raizh3><a href="/docs/checks/" rel="prev" data-astro-cid-b5raizh3><svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg><span data-astro-cid-b5raizh3>Previous<br data-astro-cid-b5raizh3><span class="link-title" data-astro-cid-b5raizh3>All checks</span></span></a><a href="/docs/checks/how-scans-work/" rel="next" data-astro-cid-b5raizh3><svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg><span data-astro-cid-b5raizh3>Next<br data-astro-cid-b5raizh3><span class="link-title" data-astro-cid-b5raizh3>How a scan works</span></span></a></div></footer></div></div></main></div></div></div></div></body></html>

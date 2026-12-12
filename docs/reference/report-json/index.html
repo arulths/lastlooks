@@ -1,0 +1,436 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar data-astro-cid-g5ptsecz><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Report JSON | LastLooks Docs</title><link rel="canonical" href="https://lastlooks.ca/docs/reference/report-json/"/><link rel="sitemap" href="/sitemap-index.xml"/><link rel="shortcut icon" href="/icon.png" type="image/png"/><meta name="generator" content="Astro v7.5.1"/><meta name="generator" content="Starlight v0.43.3"/><meta property="og:title" content="Report JSON"/><meta property="og:type" content="article"/><meta property="og:url" content="https://lastlooks.ca/docs/reference/report-json/"/><meta property="og:locale" content="en"/><meta property="og:description" content="Every field of the scan report from lastlooks scan --json and MCP qc_scan_file."/><meta property="og:site_name" content="LastLooks Docs"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="Every field of the scan report from lastlooks scan --json and MCP qc_scan_file."/><link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt"><link rel="alternate" type="text/markdown" title="Markdown source" href="/docs/reference/report-json.md"><script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Report JSON","description":"Every field of the scan report from lastlooks scan --json and MCP qc_scan_file.","url":"https://lastlooks.ca/docs/reference/report-json/","mainEntityOfPage":"https://lastlooks.ca/docs/reference/report-json/","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://lastlooks.ca/#website","name":"LastLooks","url":"https://lastlooks.ca/"},"about":{"@type":"SoftwareApplication","@id":"https://lastlooks.ca/#software","name":"LastLooks"},"encoding":{"@type":"MediaObject","encodingFormat":"text/markdown","contentUrl":"https://lastlooks.ca/docs/reference/report-json.md"}}</script><script>
+  document.documentElement.dataset.theme = "dark";
+</script><link rel="stylesheet" href="/_astro/print.C9eyqPGL.css" media="print"><link rel="stylesheet" href="/_astro/structured-data.UvcPE-4s.css"><link rel="stylesheet" href="/_astro/common.Cz383d8W.css"><script type="module" src="/_astro/page.cNngjUgL.js"></script></head><body data-astro-cid-g5ptsecz><a class="sl-skip-link" href="#_top" data-astro-cid-qb7clj6f>Skip to content</a><div class="page sl-flex" data-astro-cid-yntsjkba><header class="header" data-astro-cid-yntsjkba><div class="header" data-astro-cid-by6fddyj><div class="title-wrapper sl-flex" data-astro-cid-by6fddyj><a href="/" class="site-title sl-flex" data-astro-cid-6rvad3va><img alt src="/_astro/icon.BoMtWgn6.png" width="256" height="256" data-astro-cid-6rvad3va><span translate="no" data-astro-cid-6rvad3va>LastLooks Docs</span></a></div><div class="sl-flex print:hidden" data-astro-cid-by6fddyj><site-search data-translations="{&quot;placeholder&quot;:&quot;Search&quot;}" data-astro-cid-b5kgnn7o="true"><button data-open-modal disabled aria-label="Search" aria-keyshortcuts="Control+K" data-astro-cid-b5kgnn7o><svg data-astro-cid-b5kgnn7o="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg><span class="sl-hidden md:sl-block" aria-hidden="true" data-astro-cid-b5kgnn7o>Search</span><kbd class="sl-hidden md:sl-flex" style="display: none" data-astro-cid-b5kgnn7o><kbd data-astro-cid-b5kgnn7o>Ctrl</kbd><kbd data-astro-cid-b5kgnn7o>K</kbd></kbd></button><dialog style="padding: 0" aria-label="Search" data-astro-cid-b5kgnn7o><div class="dialog-frame sl-flex" data-astro-cid-b5kgnn7o><button data-close-modal class="sl-flex md:sl-hidden" data-astro-cid-b5kgnn7o>Cancel</button><div class="search-container" data-astro-cid-b5kgnn7o><div id="starlight__search" data-astro-cid-b5kgnn7o></div></div></div></dialog></site-search><script>
+	(() => {
+		const openBtn = document.querySelector('button[data-open-modal]');
+		const shortcut = openBtn?.querySelector('kbd');
+		if (!openBtn || !(shortcut instanceof HTMLElement)) return;
+		const platformKey = shortcut.querySelector('kbd');
+		if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+			platformKey.textContent = '⌘';
+			openBtn.setAttribute('aria-keyshortcuts', 'Meta+K');
+		}
+		shortcut.style.display = '';
+	})();
+</script><script type="module" src="/_astro/Search.astro_astro_type_script_index_0_lang.CIcUPm-U.js"></script></div><div class="sl-hidden md:sl-flex print:hidden right-group" data-astro-cid-by6fddyj><div class="sl-flex social-icons" data-astro-cid-by6fddyj><nav aria-label="Site" class="ll-site-links sl-flex" data-astro-cid-dsy7zfrk><a href="/" class="ll-site-link" data-astro-cid-dsy7zfrk>lastlooks.ca</a><a href="/#download" class="ll-site-link ll-site-link--primary" data-astro-cid-dsy7zfrk>Download</a></nav><a href="https://github.com/arulths/lastlooks" rel="me" class="sl-flex" data-astro-cid-n2mnl6yq><span class="sr-only" data-astro-cid-n2mnl6yq>GitHub</span><svg data-astro-cid-n2mnl6yq="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg></a></div><script type="module">var e=class extends HTMLElement{constructor(){super();let e=this.querySelector(`select`);e&&(e.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=e.currentTarget.value)}),window.addEventListener(`pageshow`,t=>{if(!t.persisted)return;let n=e.querySelector(`option[selected]`)?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}};customElements.define(`starlight-lang-select`,e);</script></div></div></header><nav class="sidebar print:hidden" aria-label="Main" data-astro-cid-yntsjkba><button popovertarget="starlight__sidebar" class="sl-menu-button sl-flex md:sl-hidden print:hidden" data-astro-cid-r2osgdlg><svg class="open-menu" data-astro-cid-r2osgdlg="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg><svg class="close-menu" data-astro-cid-r2osgdlg="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg><span class="sr-only" data-astro-cid-r2osgdlg>Menu</span></button><script type="module">var e=class extends HTMLElement{constructor(){super();let e=matchMedia(`(min-width: 50em)`),t=()=>{this.popover=e.matches?null:`auto`};t(),e.addEventListener(`change`,()=>t()),this.addEventListener(`toggle`,({newState:e})=>this.trapFocus(e===`open`))}trapFocus(e){document.querySelectorAll(`.main-frame, .sl-skip-link`).forEach(t=>{t.toggleAttribute(`inert`,e)})}};customElements.define(`sl-sidebar-pane`,e);</script><sl-sidebar-pane popover id="starlight__sidebar" class="sidebar-pane" data-astro-cid-yntsjkba="true"><div class="sidebar-content sl-flex" data-astro-cid-yntsjkba><sl-sidebar-state-persist data-hash="11zkulc" data-astro-cid-ipdry5cl="true"><script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script><ul class="top-level" data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Start here</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="0"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/docs/start/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Introduction</span></a></li><li data-astro-cid-rmhv4bp6><a href="/docs/start/install/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Install</span></a></li><li data-astro-cid-rmhv4bp6><a href="/docs/start/quickstart-app/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Quickstart: desktop app</span></a></li><li data-astro-cid-rmhv4bp6><a href="/docs/start/quickstart-cli/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Quickstart: CLI</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Checks</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="1"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/docs/checks/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>All checks</span></a></li><li data-astro-cid-rmhv4bp6><a href="/docs/checks/presets/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Delivery targets (presets)</span></a></li><li data-astro-cid-rmhv4bp6><a href="/docs/checks/how-scans-work/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>How a scan works</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Workflows</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="2"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/docs/workflows/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Workflows overview</span></a></li><li data-astro-cid-rmhv4bp6><a href="/docs/workflows/markers-to-resolve/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Markers in DaVinci Resolve</span></a></li><li data-astro-cid-rmhv4bp6><a href="/docs/workflows/files-without-timecode/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Files without timecode</span></a></li><li data-astro-cid-rmhv4bp6><a href="/docs/workflows/project-config/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Project config (.videoqc.json)</span></a></li><li data-astro-cid-rmhv4bp6><a href="/docs/workflows/watch-folders/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Watch folders and batch scan</span></a></li><li data-astro-cid-rmhv4bp6><a href="/docs/workflows/delivery-checklist/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Delivery checklist and client profiles</span></a></li><li data-astro-cid-rmhv4bp6><a href="/docs/workflows/compare-versions/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Compare versions and end-card check</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>LastLooks AI</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="3"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/docs/ai/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>LastLooks AI</span></a></li><li data-astro-cid-rmhv4bp6><a href="/docs/ai/mcp-server/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>MCP server</span></a></li><li data-astro-cid-rmhv4bp6><a href="/docs/ai/for-ai-agents/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>For AI agents</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Reference</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="4"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/docs/reference/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Reference overview</span></a></li><li data-astro-cid-rmhv4bp6><a href="/docs/reference/cli/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>CLI reference</span></a></li><li data-astro-cid-rmhv4bp6><a href="/docs/reference/report-json/" aria-current="page" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Report JSON</span></a></li><li data-astro-cid-rmhv4bp6><a href="/docs/reference/config-file/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Config file (.videoqc.json)</span></a></li><li data-astro-cid-rmhv4bp6><a href="/docs/reference/marker-formats/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Marker formats</span></a></li><li data-astro-cid-rmhv4bp6><a href="/docs/reference/faq/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>FAQ</span></a></li><li data-astro-cid-rmhv4bp6><a href="/docs/reference/status/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Feature status</span></a></li><li data-astro-cid-rmhv4bp6><a href="/changelog/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Changelog</span></a></li></ul></details></li></ul><script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script></sl-sidebar-state-persist><div class="md:sl-hidden"><div class="mobile-preferences sl-flex" data-astro-cid-p4azlveh><div class="social-icons" data-astro-cid-p4azlveh><nav aria-label="Site" class="ll-site-links sl-flex" data-astro-cid-dsy7zfrk><a href="/" class="ll-site-link" data-astro-cid-dsy7zfrk>lastlooks.ca</a><a href="/#download" class="ll-site-link ll-site-link--primary" data-astro-cid-dsy7zfrk>Download</a></nav><a href="https://github.com/arulths/lastlooks" rel="me" class="sl-flex" data-astro-cid-n2mnl6yq><span class="sr-only" data-astro-cid-n2mnl6yq>GitHub</span><svg data-astro-cid-n2mnl6yq="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg></a></div></div></div></div></sl-sidebar-pane></nav><div class="main-frame" data-astro-cid-yntsjkba><script type="module">var e=document.getElementById(`starlight__sidebar`),t=e?.querySelector(`sl-sidebar-state-persist`),n=`sl-sidebar-state`,r=()=>{let r=[],i=t?.dataset.hash||``;try{let e=sessionStorage.getItem(n),t=JSON.parse(e||`{}`);Array.isArray(t.open)&&t.hash===i&&(r=t.open)}catch{}return{hash:i,open:r,scroll:e?.scrollTop||0}},i=e=>{try{sessionStorage.setItem(n,JSON.stringify(e))}catch{}},a=()=>i(r()),o=(e,t)=>{let n=r();n.open[t]=e,i(n)};t?.addEventListener(`click`,e=>{if(!(e.target instanceof Element))return;let t=e.target.closest(`summary`)?.closest(`details`);if(!t)return;let n=t.querySelector(`sl-sidebar-restore`),r=parseInt(n?.dataset.index||``);isNaN(r)||o(!t.open,r)}),addEventListener(`visibilitychange`,()=>{document.visibilityState===`hidden`&&a()});</script><div class="lg:sl-flex" data-astro-cid-lrzkfocr><aside class="right-sidebar-container print:hidden" data-astro-cid-lrzkfocr><div class="right-sidebar" data-astro-cid-lrzkfocr><div class="lg:sl-hidden" data-astro-cid-qok35upx><mobile-starlight-toc data-min-h="2" data-max-h="3" data-astro-cid-66cqc7ze="true"><nav aria-labelledby="starlight__on-this-page--mobile" data-astro-cid-66cqc7ze><details id="starlight__mobile-toc" data-astro-cid-66cqc7ze><summary id="starlight__on-this-page--mobile" class="sl-flex" data-astro-cid-66cqc7ze><span class="toggle sl-flex" data-astro-cid-66cqc7ze>On this page<svg class="caret" data-astro-cid-66cqc7ze="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current" data-astro-cid-66cqc7ze></span></summary><div class="dropdown" data-astro-cid-66cqc7ze><ul class="isMobile" style="--depth: 0;" data-astro-cid-jugkfwgx><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#_top" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Overview</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#example" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Example</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#top-level" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Top level</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#file" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>file</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#summary" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>summary</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#audio_metrics" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>audio_metrics</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#issues" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>issues[]</span></a><ul class="isMobile" style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#details-by-code" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>details by code</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#suppressed_issues" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>suppressed_issues[]</span></a></li></ul></div></details></nav></mobile-starlight-toc><script type="module" src="/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.C3fM4Kra.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block" data-astro-cid-qok35upx><div class="sl-container" data-astro-cid-qok35upx><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul style="--depth: 0;" data-astro-cid-jugkfwgx><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#_top" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Overview</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#example" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Example</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#top-level" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Top level</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#file" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>file</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#summary" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>summary</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#audio_metrics" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>audio_metrics</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#issues" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>issues[]</span></a><ul style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#details-by-code" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>details by code</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#suppressed_issues" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>suppressed_issues[]</span></a></li></ul></nav></starlight-toc><script type="module" src="/_astro/TableOfContents.astro_astro_type_script_index_0_lang.BpJaGz7G.js"></script></div></div></div></aside><div class="main-pane" data-astro-cid-lrzkfocr><main data-pagefind-body lang="en" dir="ltr" data-astro-cid-g5ptsecz><div class="content-panel" data-astro-cid-a7po4psb><div class="sl-container" data-astro-cid-a7po4psb><h1 id="_top" data-astro-cid-bebwqqxs>Report JSON</h1><div class="ll-page-actions not-content" aria-label="Page source" data-astro-cid-o5cuzwyp><button type="button" class="ll-page-action" data-ll-copy-md="/docs/reference/report-json.md" title="Copy this page as Markdown" data-astro-cid-o5cuzwyp><svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-o5cuzwyp><rect x="9" y="9" width="13" height="13" rx="2" data-astro-cid-o5cuzwyp></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" data-astro-cid-o5cuzwyp></path></svg><span data-ll-label data-astro-cid-o5cuzwyp>Copy page</span></button><a class="ll-page-action" href="/docs/reference/report-json.md" type="text/markdown" title="Open the raw Markdown source of this page" data-astro-cid-o5cuzwyp><svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-o5cuzwyp><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" data-astro-cid-o5cuzwyp></path><path d="M14 2v6h6" data-astro-cid-o5cuzwyp></path></svg><span data-astro-cid-o5cuzwyp>View as Markdown</span></a></div><script type="module">async function e(e){let t=e.dataset.llCopyMd,n=e.querySelector(`[data-ll-label]`);if(!t||!n)return;let r=()=>fetch(t).then(e=>{if(!e.ok)throw Error(String(e.status));return e.text()}),i=e=>{n.textContent=e,setTimeout(()=>n.textContent=`Copy page`,1800)},a=r();a.catch(()=>{});try{if(typeof ClipboardItem<`u`&&navigator.clipboard?.write){let e=a.then(e=>new Blob([e],{type:`text/plain`}));await navigator.clipboard.write([new ClipboardItem({"text/plain":e})])}else await navigator.clipboard.writeText(await a);i(`Copied`)}catch{try{let e=document.createElement(`textarea`);e.value=await a,e.setAttribute(`readonly`,``),e.style.cssText=`position:fixed;top:0;left:0;opacity:0`,document.body.appendChild(e),e.select();let t=document.execCommand(`copy`);e.remove(),i(t?`Copied`:`Copy failed`)}catch{i(`Copy failed`)}}}document.addEventListener(`click`,t=>{let n=t.target?.closest(`[data-ll-copy-md]`);n&&e(n)});</script></div></div><div class="content-panel" data-astro-cid-a7po4psb><div class="sl-container" data-astro-cid-a7po4psb><div class="sl-markdown-content"><p>One JSON object per scan, from <code dir="auto">lastlooks scan --json</code>, MCP <code dir="auto">qc_scan_file</code> (<code dir="auto">structuredContent</code>) or the app’s JSON export. Schema: <code dir="auto">schemas/qc-scan-report.schema.json</code> (JSON Schema draft 2020-12), <code dir="auto">schema_version</code> <code dir="auto">1.1.0</code>.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="example">Example</h2><a class="sl-anchor-link" href="#example"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Example”</span></a></div>
+<div class="expressive-code"><link rel="stylesheet" href="/_astro/ec.w36nc.css"><script type="module" src="/_astro/ec.0vx5m.js"></script><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="json"><code><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">{</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#096E72">"schema_version"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">1.1.0</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#096E72">"rules_version"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">2026.11</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#096E72">"file"</span><span style="--0:#D6DEEB;--1:#403F53">: {</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7FDBCA;--1:#096E72">"path"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">/Users/me/Exports/Spot_30s_EN_16x9_v3.mov</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7FDBCA;--1:#096E72">"container"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">mov,mp4,m4a,3gp,3g2,mj2</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7FDBCA;--1:#096E72">"video_codec"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">prores</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7FDBCA;--1:#096E72">"pix_fmt"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">yuv422p10le</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7FDBCA;--1:#096E72">"resolution"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">1920x1080</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7FDBCA;--1:#096E72">"fps"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">23.976</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7FDBCA;--1:#096E72">"drop_frame"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#FF6A83;--1:#A24848">false</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7FDBCA;--1:#096E72">"start_timecode"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">01:00:00:00</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7FDBCA;--1:#096E72">"timecode_source"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">embedded</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7FDBCA;--1:#096E72">"embedded_timecode"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">01:00:00:00</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7FDBCA;--1:#096E72">"uses_ignore_ranges"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#FF6A83;--1:#A24848">false</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7FDBCA;--1:#096E72">"is_vfr"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#FF6A83;--1:#A24848">false</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7FDBCA;--1:#096E72">"duration_sec"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#F78C6C;--1:#AA0982">30.03</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7FDBCA;--1:#096E72">"audio_streams"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#F78C6C;--1:#AA0982">1</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7FDBCA;--1:#096E72">"audio_topology"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">stereo</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7FDBCA;--1:#096E72">"audio_sample_rate"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#F78C6C;--1:#AA0982">48000</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7FDBCA;--1:#096E72">"audio_channels"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#F78C6C;--1:#AA0982">2</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7FDBCA;--1:#096E72">"color_range"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">tv</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7FDBCA;--1:#096E72">"color_transfer"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">bt709</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7FDBCA;--1:#096E72">"active_crop"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#FF6A83;--1:#A24848">null</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">},</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#096E72">"preset"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">youtube</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#096E72">"verdict"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">fail</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#096E72">"summary"</span><span style="--0:#D6DEEB;--1:#403F53">: {</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7FDBCA;--1:#096E72">"error_count"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#F78C6C;--1:#AA0982">1</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7FDBCA;--1:#096E72">"warning_count"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#F78C6C;--1:#AA0982">0</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7FDBCA;--1:#096E72">"info_count"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#F78C6C;--1:#AA0982">0</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7FDBCA;--1:#096E72">"suppressed_false_positives"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#F78C6C;--1:#AA0982">2</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7FDBCA;--1:#096E72">"scan_time_ms"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#F78C6C;--1:#AA0982">6420</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">},</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#096E72">"audio_metrics"</span><span style="--0:#D6DEEB;--1:#403F53">: {</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7FDBCA;--1:#096E72">"integrated_lufs"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#F78C6C;--1:#AA0982">-14.3</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7FDBCA;--1:#096E72">"loudness_range_lu"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#F78C6C;--1:#AA0982">6.1</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7FDBCA;--1:#096E72">"true_peak_dbtp"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#F78C6C;--1:#AA0982">-1.6</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7FDBCA;--1:#096E72">"target_lufs"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#F78C6C;--1:#AA0982">-14.0</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7FDBCA;--1:#096E72">"max_true_peak_dbtp"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#F78C6C;--1:#AA0982">-1.0</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">},</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#096E72">"issues"</span><span style="--0:#D6DEEB;--1:#403F53">: [</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">    </span></span><span style="--0:#D6DEEB;--1:#403F53">{</span></div></div><div class="ec-line"><div class="code"><span class="indent">      </span><span style="--0:#7FDBCA;--1:#096E72">"id"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">iss_001</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">      </span><span style="--0:#7FDBCA;--1:#096E72">"code"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">flash_frame_black</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">      </span><span style="--0:#7FDBCA;--1:#096E72">"scope"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">interval</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">      </span><span style="--0:#7FDBCA;--1:#096E72">"severity"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">error</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">      </span><span style="--0:#7FDBCA;--1:#096E72">"confidence"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#F78C6C;--1:#AA0982">0.96</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">      </span><span style="--0:#7FDBCA;--1:#096E72">"start_sec"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#F78C6C;--1:#AA0982">12.179</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">      </span><span style="--0:#7FDBCA;--1:#096E72">"end_sec"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#F78C6C;--1:#AA0982">12.221</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">      </span><span style="--0:#7FDBCA;--1:#096E72">"duration_sec"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#F78C6C;--1:#AA0982">0.042</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">      </span><span style="--0:#7FDBCA;--1:#096E72">"start_frame"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#F78C6C;--1:#AA0982">292</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">      </span><span style="--0:#7FDBCA;--1:#096E72">"duration_frames"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#F78C6C;--1:#AA0982">1</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">      </span><span style="--0:#7FDBCA;--1:#096E72">"timecode_in"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">01:00:12:04</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">      </span><span style="--0:#7FDBCA;--1:#096E72">"timecode_out"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">01:00:12:05</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">      </span><span style="--0:#7FDBCA;--1:#096E72">"marker_color"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">Red</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">      </span><span style="--0:#7FDBCA;--1:#096E72">"message"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">1-frame black flash at 01:00:12:04 — almost certainly an accidental timeline gap.</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">      </span><span style="--0:#7FDBCA;--1:#096E72">"suggested_action"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">Jump to this timecode in your NLE and close the gap between clips.</span><span style="--0:#D9F5DD;--1:#111111">"</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">    </span></span><span style="--0:#D6DEEB;--1:#403F53">}</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">]</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">}</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="{  &quot;schema_version&quot;: &quot;1.1.0&quot;,  &quot;rules_version&quot;: &quot;2026.11&quot;,  &quot;file&quot;: {    &quot;path&quot;: &quot;/Users/me/Exports/Spot_30s_EN_16x9_v3.mov&quot;,    &quot;container&quot;: &quot;mov,mp4,m4a,3gp,3g2,mj2&quot;,    &quot;video_codec&quot;: &quot;prores&quot;,    &quot;pix_fmt&quot;: &quot;yuv422p10le&quot;,    &quot;resolution&quot;: &quot;1920x1080&quot;,    &quot;fps&quot;: &quot;23.976&quot;,    &quot;drop_frame&quot;: false,    &quot;start_timecode&quot;: &quot;01:00:00:00&quot;,    &quot;timecode_source&quot;: &quot;embedded&quot;,    &quot;embedded_timecode&quot;: &quot;01:00:00:00&quot;,    &quot;uses_ignore_ranges&quot;: false,    &quot;is_vfr&quot;: false,    &quot;duration_sec&quot;: 30.03,    &quot;audio_streams&quot;: 1,    &quot;audio_topology&quot;: &quot;stereo&quot;,    &quot;audio_sample_rate&quot;: 48000,    &quot;audio_channels&quot;: 2,    &quot;color_range&quot;: &quot;tv&quot;,    &quot;color_transfer&quot;: &quot;bt709&quot;,    &quot;active_crop&quot;: null  },  &quot;preset&quot;: &quot;youtube&quot;,  &quot;verdict&quot;: &quot;fail&quot;,  &quot;summary&quot;: {    &quot;error_count&quot;: 1,    &quot;warning_count&quot;: 0,    &quot;info_count&quot;: 0,    &quot;suppressed_false_positives&quot;: 2,    &quot;scan_time_ms&quot;: 6420  },  &quot;audio_metrics&quot;: {    &quot;integrated_lufs&quot;: -14.3,    &quot;loudness_range_lu&quot;: 6.1,    &quot;true_peak_dbtp&quot;: -1.6,    &quot;target_lufs&quot;: -14.0,    &quot;max_true_peak_dbtp&quot;: -1.0  },  &quot;issues&quot;: [    {      &quot;id&quot;: &quot;iss_001&quot;,      &quot;code&quot;: &quot;flash_frame_black&quot;,      &quot;scope&quot;: &quot;interval&quot;,      &quot;severity&quot;: &quot;error&quot;,      &quot;confidence&quot;: 0.96,      &quot;start_sec&quot;: 12.179,      &quot;end_sec&quot;: 12.221,      &quot;duration_sec&quot;: 0.042,      &quot;start_frame&quot;: 292,      &quot;duration_frames&quot;: 1,      &quot;timecode_in&quot;: &quot;01:00:12:04&quot;,      &quot;timecode_out&quot;: &quot;01:00:12:05&quot;,      &quot;marker_color&quot;: &quot;Red&quot;,      &quot;message&quot;: &quot;1-frame black flash at 01:00:12:04 — almost certainly an accidental timeline gap.&quot;,      &quot;suggested_action&quot;: &quot;Jump to this timecode in your NLE and close the gap between clips.&quot;    }  ]}"><div></div></button></div></figure></div>
+<p>Values are illustrative; <code dir="auto">container</code>, <code dir="auto">video_codec</code>, <code dir="auto">pix_fmt</code>, <code dir="auto">color_range</code> and <code dir="auto">color_transfer</code> use FFprobe’s names.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="top-level">Top level</h2><a class="sl-anchor-link" href="#top-level"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Top level”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">schema_version</code></td>
+<td>string</td>
+<td>Version of this JSON shape, <code dir="auto">MAJOR.MINOR.PATCH</code></td>
+</tr>
+<tr>
+<td><code dir="auto">rules_version</code></td>
+<td>string</td>
+<td>Version of the detection rules, for example <code dir="auto">2026.11</code></td>
+</tr>
+<tr>
+<td><code dir="auto">file</code></td>
+<td>object</td>
+<td>File properties</td>
+</tr>
+<tr>
+<td><code dir="auto">preset</code></td>
+<td>string</td>
+<td>Preset used: <code dir="auto">youtube</code>, <code dir="auto">client_review</code>, <code dir="auto">broadcast_r128</code>, <code dir="auto">broadcast_a85</code>, <code dir="auto">screencast</code>, <code dir="auto">custom</code></td>
+</tr>
+<tr>
+<td><code dir="auto">verdict</code></td>
+<td>string</td>
+<td><code dir="auto">pass</code>, <code dir="auto">warn</code> or <code dir="auto">fail</code></td>
+</tr>
+<tr>
+<td><code dir="auto">summary</code></td>
+<td>object</td>
+<td>Counts</td>
+</tr>
+<tr>
+<td><code dir="auto">audio_metrics</code></td>
+<td>object or null</td>
+<td>Loudness measurements; <code dir="auto">null</code> when the file has no audio</td>
+</tr>
+<tr>
+<td><code dir="auto">issues</code></td>
+<td>array</td>
+<td>Findings, sorted errors first, then by start time</td>
+</tr>
+<tr>
+<td><code dir="auto">suppressed_issues</code></td>
+<td>array</td>
+<td>Only present with <code dir="auto">--include-suppressed</code> / <code dir="auto">include_suppressed: true</code></td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="file"><code dir="auto">file</code></h2><a class="sl-anchor-link" href="#file"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “file”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">path</code></td>
+<td>string</td>
+<td>The path that was scanned</td>
+</tr>
+<tr>
+<td><code dir="auto">container</code></td>
+<td>string</td>
+<td>Container format name</td>
+</tr>
+<tr>
+<td><code dir="auto">video_codec</code></td>
+<td>string</td>
+<td>Video codec name</td>
+</tr>
+<tr>
+<td><code dir="auto">pix_fmt</code></td>
+<td>string</td>
+<td>Pixel format, for example <code dir="auto">yuv420p</code></td>
+</tr>
+<tr>
+<td><code dir="auto">resolution</code></td>
+<td>string</td>
+<td><code dir="auto">WIDTHxHEIGHT</code></td>
+</tr>
+<tr>
+<td><code dir="auto">fps</code></td>
+<td>string</td>
+<td>Frame rate, for example <code dir="auto">23.976</code>, <code dir="auto">29.97</code>, <code dir="auto">25</code></td>
+</tr>
+<tr>
+<td><code dir="auto">drop_frame</code></td>
+<td>boolean</td>
+<td>Timecodes in this report are drop-frame</td>
+</tr>
+<tr>
+<td><code dir="auto">start_timecode</code></td>
+<td>string</td>
+<td>Timeline start used for all timecodes</td>
+</tr>
+<tr>
+<td><code dir="auto">timecode_source</code></td>
+<td>string</td>
+<td><code dir="auto">embedded</code>, <code dir="auto">config</code>, <code dir="auto">user_set</code> or <code dir="auto">assumed</code>. Markers cannot be exported while <code dir="auto">assumed</code></td>
+</tr>
+<tr>
+<td><code dir="auto">embedded_timecode</code></td>
+<td>string or null</td>
+<td>The file’s own start timecode, even when overridden</td>
+</tr>
+<tr>
+<td><code dir="auto">uses_ignore_ranges</code></td>
+<td>boolean</td>
+<td><code dir="auto">true</code> if the scan used <code dir="auto">ignore_ranges</code>; changing the start timecode then needs a rescan</td>
+</tr>
+<tr>
+<td><code dir="auto">is_vfr</code></td>
+<td>boolean</td>
+<td>Variable frame rate detected</td>
+</tr>
+<tr>
+<td><code dir="auto">duration_sec</code></td>
+<td>number</td>
+<td>Duration in seconds</td>
+</tr>
+<tr>
+<td><code dir="auto">audio_streams</code></td>
+<td>integer</td>
+<td>Number of audio streams</td>
+</tr>
+<tr>
+<td><code dir="auto">audio_topology</code></td>
+<td>string</td>
+<td><code dir="auto">none</code>, <code dir="auto">mono</code>, <code dir="auto">stereo</code>, <code dir="auto">dual_mono</code>, <code dir="auto">multichannel</code></td>
+</tr>
+<tr>
+<td><code dir="auto">audio_sample_rate</code></td>
+<td>integer or null</td>
+<td>Hz</td>
+</tr>
+<tr>
+<td><code dir="auto">audio_channels</code></td>
+<td>integer</td>
+<td>Channel count</td>
+</tr>
+<tr>
+<td><code dir="auto">color_range</code></td>
+<td>string or null</td>
+<td><code dir="auto">tv</code>, <code dir="auto">pc</code>, <code dir="auto">unknown</code> or <code dir="auto">null</code></td>
+</tr>
+<tr>
+<td><code dir="auto">color_transfer</code></td>
+<td>string or null</td>
+<td>Transfer characteristic, for example <code dir="auto">bt709</code></td>
+</tr>
+<tr>
+<td><code dir="auto">active_crop</code></td>
+<td>object or null</td>
+<td><code dir="auto">{ width, height, x, y }</code> of the active picture when letterboxing was detected</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="summary"><code dir="auto">summary</code></h2><a class="sl-anchor-link" href="#summary"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “summary”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">error_count</code></td>
+<td>integer</td>
+<td>Number of <code dir="auto">error</code> findings</td>
+</tr>
+<tr>
+<td><code dir="auto">warning_count</code></td>
+<td>integer</td>
+<td>Number of <code dir="auto">warning</code> findings</td>
+</tr>
+<tr>
+<td><code dir="auto">info_count</code></td>
+<td>integer</td>
+<td>Number of <code dir="auto">info</code> findings</td>
+</tr>
+<tr>
+<td><code dir="auto">suppressed_false_positives</code></td>
+<td>integer</td>
+<td>Candidates filtered out by the rules engine (always counted, even when not listed)</td>
+</tr>
+<tr>
+<td><code dir="auto">scan_time_ms</code></td>
+<td>integer</td>
+<td>Wall-clock scan time; varies between runs</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="audio_metrics"><code dir="auto">audio_metrics</code></h2><a class="sl-anchor-link" href="#audio_metrics"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “audio_metrics”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">integrated_lufs</code></td>
+<td>number or null</td>
+<td>Integrated loudness, LUFS</td>
+</tr>
+<tr>
+<td><code dir="auto">loudness_range_lu</code></td>
+<td>number or null</td>
+<td>Loudness range, LU</td>
+</tr>
+<tr>
+<td><code dir="auto">true_peak_dbtp</code></td>
+<td>number or null</td>
+<td>Maximum true peak, dBTP</td>
+</tr>
+<tr>
+<td><code dir="auto">target_lufs</code></td>
+<td>number</td>
+<td>Target used for this scan</td>
+</tr>
+<tr>
+<td><code dir="auto">max_true_peak_dbtp</code></td>
+<td>number</td>
+<td>Ceiling used for this scan</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="issues"><code dir="auto">issues[]</code></h2><a class="sl-anchor-link" href="#issues"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “issues[]”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">id</code></td>
+<td>string</td>
+<td><code dir="auto">iss_001</code>, <code dir="auto">iss_002</code>, … in sorted order</td>
+</tr>
+<tr>
+<td><code dir="auto">code</code></td>
+<td>string</td>
+<td>Issue code; see <a href="/docs/checks/">All checks</a></td>
+</tr>
+<tr>
+<td><code dir="auto">scope</code></td>
+<td>string</td>
+<td><code dir="auto">file</code> (whole file, no timecode) or <code dir="auto">interval</code> (has a time range)</td>
+</tr>
+<tr>
+<td><code dir="auto">severity</code></td>
+<td>string</td>
+<td><code dir="auto">error</code>, <code dir="auto">warning</code> or <code dir="auto">info</code></td>
+</tr>
+<tr>
+<td><code dir="auto">confidence</code></td>
+<td>number</td>
+<td>0 to 1, fixed per kind of finding</td>
+</tr>
+<tr>
+<td><code dir="auto">start_sec</code>, <code dir="auto">end_sec</code>, <code dir="auto">duration_sec</code></td>
+<td>number or null</td>
+<td>Position in seconds from the start of the file; <code dir="auto">null</code> for file scope</td>
+</tr>
+<tr>
+<td><code dir="auto">start_frame</code>, <code dir="auto">duration_frames</code></td>
+<td>integer or null</td>
+<td>Position in frames from the start of the file; used to re-label timecodes</td>
+</tr>
+<tr>
+<td><code dir="auto">timecode_in</code>, <code dir="auto">timecode_out</code></td>
+<td>string or null</td>
+<td>SMPTE timecodes on the timeline; <code dir="auto">timecode_out</code> is the first frame after the problem</td>
+</tr>
+<tr>
+<td><code dir="auto">marker_color</code></td>
+<td>string</td>
+<td><code dir="auto">Red</code>, <code dir="auto">Yellow</code>, <code dir="auto">Blue</code>, <code dir="auto">Cyan</code>, <code dir="auto">Green</code> or <code dir="auto">Purple</code></td>
+</tr>
+<tr>
+<td><code dir="auto">message</code></td>
+<td>string</td>
+<td>Plain-English description</td>
+</tr>
+<tr>
+<td><code dir="auto">suggested_action</code></td>
+<td>string</td>
+<td>How to fix it</td>
+</tr>
+<tr>
+<td><code dir="auto">details</code></td>
+<td>object</td>
+<td>Optional, per code (below)</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h3"><h3 id="details-by-code"><code dir="auto">details</code> by code</h3><a class="sl-anchor-link" href="#details-by-code"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “details by code”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Keys</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">vfr_detected</code></td>
+<td><code dir="auto">r_frame_rate</code>, <code dir="auto">avg_frame_rate</code>, <code dir="auto">vfrdet_ratio</code> (if measured)</td>
+</tr>
+<tr>
+<td><code dir="auto">stream_duration_mismatch</code></td>
+<td><code dir="auto">audio_streams</code> (no audio) or <code dir="auto">video_duration_sec</code>, <code dir="auto">audio_duration_sec</code>, <code dir="auto">delta_sec</code></td>
+</tr>
+<tr>
+<td><code dir="auto">delivery_spec_violation</code></td>
+<td><code dir="auto">field</code> (<code dir="auto">audio_sample_rate</code>, <code dir="auto">color_range</code>, <code dir="auto">pix_fmt</code>, <code dir="auto">resolution</code>), <code dir="auto">expected</code>, <code dir="auto">actual</code></td>
+</tr>
+<tr>
+<td><code dir="auto">dead_audio_channel</code></td>
+<td><code dir="auto">channel</code> (0 or 1), <code dir="auto">channel_name</code> (<code dir="auto">Left</code> or <code dir="auto">Right</code>)</td>
+</tr>
+<tr>
+<td><code dir="auto">loudness_out_of_range</code></td>
+<td><code dir="auto">integrated_lufs</code>, <code dir="auto">target_lufs</code>, <code dir="auto">tolerance_lu</code></td>
+</tr>
+<tr>
+<td><code dir="auto">true_peak_exceeded</code></td>
+<td><code dir="auto">true_peak_dbtp</code>, <code dir="auto">max_true_peak_dbtp</code></td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="suppressed_issues"><code dir="auto">suppressed_issues[]</code></h2><a class="sl-anchor-link" href="#suppressed_issues"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “suppressed_issues[]”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">code</code></td>
+<td>string</td>
+<td>The code the candidate would have had</td>
+</tr>
+<tr>
+<td><code dir="auto">scope</code></td>
+<td>string</td>
+<td>Always <code dir="auto">interval</code></td>
+</tr>
+<tr>
+<td><code dir="auto">start_sec</code>, <code dir="auto">end_sec</code></td>
+<td>number</td>
+<td>Position in seconds</td>
+</tr>
+<tr>
+<td><code dir="auto">timecode_in</code>, <code dir="auto">timecode_out</code></td>
+<td>string</td>
+<td>Timeline timecodes</td>
+</tr>
+<tr>
+<td><code dir="auto">suppression_reason</code></td>
+<td>string</td>
+<td>Why it was filtered; see <a href="/docs/checks/#suppressed-candidates">Suppressed candidates</a></td>
+</tr>
+</tbody>
+</table>
+</div><footer class="sl-flex" data-astro-cid-ddtxxk7k><div class="meta sl-flex" data-astro-cid-ddtxxk7k></div><div class="pagination-links print:hidden" dir="ltr" data-astro-cid-b5raizh3><a href="/docs/reference/cli/" rel="prev" data-astro-cid-b5raizh3><svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg><span data-astro-cid-b5raizh3>Previous<br data-astro-cid-b5raizh3><span class="link-title" data-astro-cid-b5raizh3>CLI reference</span></span></a><a href="/docs/reference/config-file/" rel="next" data-astro-cid-b5raizh3><svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg><span data-astro-cid-b5raizh3>Next<br data-astro-cid-b5raizh3><span class="link-title" data-astro-cid-b5raizh3>Config file (.videoqc.json)</span></span></a></div></footer></div></div></main></div></div></div></div></body></html>
