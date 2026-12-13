@@ -1,0 +1,144 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vqc.local/schemas/videoqc-config.schema.json",
+  "title": "VQC Project Config (.videoqc.json)",
+  "description": "Project-level configuration and rule overrides for Video QC Linter (vqc).",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "$comment": {
+      "type": "string"
+    },
+    "preset": {
+      "type": "string",
+      "enum": [
+        "youtube",
+        "client_review",
+        "broadcast_r128",
+        "broadcast_a85",
+        "screencast",
+        "custom"
+      ]
+    },
+    "start_timecode": {
+      "type": ["string", "null"],
+      "pattern": "^([01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d[:;]\\d{2}$",
+      "description": "Timeline start for files with no embedded timecode: HH:MM:SS:FF (non-drop) or HH:MM:SS;FF (drop-frame). Skipped if it doesn't suit the file's frame rate."
+    },
+    "ignore_head_tail_sec": {
+      "type": "number",
+      "minimum": 0
+    },
+    "auto_crop_letterbox": {
+      "type": "boolean"
+    },
+    "video": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "required_color_range": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "tv",
+            "pc",
+            null
+          ]
+        },
+        "required_pix_fmt": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "required_resolution": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^\\d+x\\d+$"
+        }
+      }
+    },
+    "audio": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "target_lufs": {
+          "type": "number"
+        },
+        "lufs_tolerance": {
+          "type": "number",
+          "minimum": 0
+        },
+        "max_true_peak_dbtp": {
+          "type": "number"
+        },
+        "required_sample_rate": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        }
+      }
+    },
+    "rules": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "vfr_detected": { "$ref": "#/$defs/rule_severity" },
+        "stream_duration_mismatch": { "$ref": "#/$defs/rule_severity" },
+        "delivery_spec_violation": { "$ref": "#/$defs/rule_severity" },
+        "flash_frame_black": { "$ref": "#/$defs/rule_severity" },
+        "black_gap": { "$ref": "#/$defs/rule_severity" },
+        "freeze_frame": { "$ref": "#/$defs/rule_severity" },
+        "silence_gap": { "$ref": "#/$defs/rule_severity" },
+        "dead_audio_channel": { "$ref": "#/$defs/rule_severity" },
+        "loudness_out_of_range": { "$ref": "#/$defs/rule_severity" },
+        "true_peak_exceeded": { "$ref": "#/$defs/rule_severity" },
+        "phase_cancellation": { "$ref": "#/$defs/rule_severity" }
+      }
+    },
+    "ignore_ranges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "start_tc",
+          "end_tc"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "start_tc": {
+            "type": "string",
+            "pattern": "^\\d{2}:\\d{2}:\\d{2}[:;]\\d{2}$"
+          },
+          "end_tc": {
+            "type": "string",
+            "pattern": "^\\d{2}:\\d{2}:\\d{2}[:;]\\d{2}$"
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "rule_severity": {
+      "type": "string",
+      "enum": [
+        "error",
+        "warning",
+        "info",
+        "off"
+      ]
+    }
+  }
+}

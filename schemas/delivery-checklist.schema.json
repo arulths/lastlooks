@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lastlooks.app/schemas/delivery-checklist.schema.json",
+  "title": "LastLooks delivery checklist",
+  "description": "Deliverables a client expects. Unknown fields are preserved.",
+  "type": "object",
+  "required": ["deliverables"],
+  "properties": {
+    "name": { "type": "string" },
+    "profile": { "type": "string", "description": "Path to a client profile JSON, relative to this file." },
+    "deliverables": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "filename": { "type": "string", "description": "Exact filename, or a stem without extension." },
+          "pattern": { "type": "string", "description": "Case-insensitive glob (* and ?)." },
+          "duration_sec": { "type": "number", "minimum": 0 },
+          "duration_tol_frames": { "type": "integer", "minimum": 0, "default": 1 },
+          "width": { "type": "integer", "minimum": 1 },
+          "height": { "type": "integer", "minimum": 1 },
+          "aspect": { "type": "string", "pattern": "^\\d+(\\.\\d+)?:\\d+(\\.\\d+)?$", "examples": ["9:16", "16:9"] },
+          "fps": { "type": "number", "exclusiveMinimum": 0 },
+          "language": { "type": "string" },
+          "lufs": { "type": "number" },
+          "lufs_tol": { "type": "number", "minimum": 0, "default": 1 },
+          "max_true_peak": { "type": "number" },
+          "tags": { "type": "object", "additionalProperties": { "type": "string" } },
+          "rules": { "type": "array", "description": "Text rules for an AI host; passed through untouched." },
+          "inferred": { "type": "boolean", "description": "Proposed from existing filenames." }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,39 @@
+{
+  "$schema": "./videoqc-config.schema.json",
+  "$comment": "Save as .videoqc.json in your project or render root folder to override default preset thresholds.",
+  "preset": "youtube",
+  "start_timecode": null,
+  "ignore_head_tail_sec": 2.5,
+  "auto_crop_letterbox": true,
+  "video": {
+    "required_color_range": null,
+    "required_pix_fmt": null,
+    "required_resolution": null
+  },
+  "audio": {
+    "target_lufs": -14.0,
+    "lufs_tolerance": 2.0,
+    "max_true_peak_dbtp": -1.0,
+    "required_sample_rate": 48000
+  },
+  "rules": {
+    "vfr_detected": "error",
+    "stream_duration_mismatch": "warning",
+    "delivery_spec_violation": "warning",
+    "flash_frame_black": "error",
+    "black_gap": "warning",
+    "freeze_frame": "warning",
+    "silence_gap": "warning",
+    "dead_audio_channel": "error",
+    "loudness_out_of_range": "warning",
+    "true_peak_exceeded": "error",
+    "phase_cancellation": "warning"
+  },
+  "ignore_ranges": [
+    {
+      "start_tc": "00:00:00:00",
+      "end_tc": "00:00:05:00",
+      "reason": "Client intro slate and countdown bars"
+    }
+  ]
+}
